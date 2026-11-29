@@ -1,0 +1,345 @@
+{
+  "ok": true,
+  "city": "杭州",
+  "pois": [
+    {
+      "id": "2147",
+      "name": "三潭印月",
+      "address": "浙江省杭州市西湖区西湖街道龙井路1号杭州西湖风景名胜区内(东北角)",
+      "category": "自然风光",
+      "description": "三潭印月是西湖十景之一，被誉为“西湖第一胜境”。三潭印月是西湖中最大的岛屿，风景秀丽、景色清幽，尤三潭印明月的景观享誉中外。三潭印月岛与湖心亭、阮公墩鼎足而立合称“湖中三岛”，犹如我国古代传说中的蓬莱三岛，故又称小瀛洲。俯瞰整个小瀛洲犹如一个硕大的“田”字。小瀛洲上有开网亭、亭亭亭、九狮石、闲放台、迎翠轩、我心相印亭等园林建筑点缀其间。绿树掩映、花木扶疏。湖岸垂柳拂波，水面亭榭倒影;园林富于空间层次变化，造成“湖中湖”、“岛中岛”、“园中园”的境界。",
+      "mainPic": "https://img.alicdn.com/tfscom/TB1XCOOKpP7gK0jSZFjSuw5aXXa",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2eSYII",
+      "lat": 30.238845,
+      "lng": 120.145369,
+      "rank": ""
+    },
+    {
+      "id": "202864",
+      "name": "鼓楼堂",
+      "address": "浙江省杭州市上城区清波街道中河中路1号(近鼓楼)",
+      "category": "宗教场所",
+      "description": "杭州清河坊以鼓楼、吴山天风为中心，依托胡庆余堂、南宋御街、杭州碑林等历史古迹和景区。 鼓楼位于杭州吴山东面，南接十五奎巷，北临大井巷，东迎中河路，西靠伍公山，是清河坊历史街区东南面的起始点。始建于五代时期的南朝，距今约1400年左右，曾经是南宋皇帝的一座宫殿“福临殿”，民间俗称鼓楼。六十年代时拆除，2003年重建，巨幅东阳木雕作品《清明上河图》、《鼓楼形胜图》安装在展示厅上方。 二楼城楼上的大鼓直径达两米，世纪平安钟被饭防御观景台上，可供游客击鼓鸣钟以助游兴，引发思古之幽情。 杭州舞宋文化艺术策划有限公司创办于2010年，总部位于河坊街繁华地带，是一家专业从事各种文化演出策划，活动演出，商务礼仪接待的文艺策划公司，并拥有专业的广告策划、营销团队。拥有包括杭州鼓楼在内的多项旅游资源并以南宋“福临殿”作为中心，辐射至灵隐、千岛景区经营业务，尽可能的还原南宋风貌路线，使游客体验“千年风景瞬间倒流”的特殊风味。 杭州的鼓楼是根据宋代画家张择端的“清明上河图”中城门的样式仿建而成，依托“福临殿”这座临时行宫，献上4D实景真人秀《梦回南宋》歌舞，通过最具专业表演能力的数百名专业演员，专业舞美设计、道具设计、灯光设计、音响调节师，倾情演绎 “瓦子献艺”、“印度风情”、“袖水雅韵”、“红瓷茶都”、“东方佛国”、“书墨逸风”、“烟雨江南”等大宋炫彩的歌舞，一切的一切都让人如同在梦中一样。",
+      "mainPic": "https://img.alicdn.com/tfscom/TB1dL9ueIbI8KJjy1zdSuve1VXa",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3MgWcJ",
+      "lat": 30.238696,
+      "lng": 120.171676,
+      "rank": ""
+    },
+    {
+      "id": "14307279",
+      "name": "黄龙洞",
+      "address": "浙江省杭州市西湖区北山街道黄龙商圈曙光路69号(黄龙洞地铁站C口步行100米)",
+      "category": "自然风光",
+      "description": "黄龙洞很有古意，进门但见松篁交翠，山径幽深。主景有池，池后 有山，水石交融。其山虽由人作，但却宛若天开，山崖之上饰有一龙头，泉水由龙嘴泻入池中，地中立石，上刻“有龙则灵”，洞边岩石上刻有“水不在深”，这是一座叠理很好的水假山，池边有亭有廊，可满足游人“常倚曲栏贪看水”的心理。鹤止亭、香雪亭依山傍水，错落有致。池的对面有一组小庭院，植有各种竹类植物，其中以方竹最为著称，是一种名贵的观赏竹。池右假山的半腰有一人工造就的山洞即黄龙古洞，过去洞内有一座石刻的黄龙祖师像，即为慧开和尚。沿山径而上可至卧云洞，洞壑宽敞，常有雾气弥漫，因名卧云洞。\n\"",
+      "mainPic": "https://img.alicdn.com/tfscom/TB1Dbkyg63z9KJjy0FmSutiwXXa",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F32fwvQ",
+      "lat": 30.264511,
+      "lng": 120.138594,
+      "rank": ""
+    },
+    {
+      "id": "140714606",
+      "name": "梅石园",
+      "address": "浙江省杭州市上城区小营街道佑圣观路93号(江城路地铁站E口步行360米)",
+      "category": "",
+      "description": "梅石园是梅花碑的旧址，大有来历。梅花碑始建于南宋年间， 藏于德寿宫后花园，以奇石古梅著称，树有梅石双清碑。后乾隆帝将碑移入北京圆明园。今园中梅花碑是为继承优秀的民族文化传统，丰富杭城旅游景观而复建的。 园内小桥流水回廊幽深，休闲好去处。",
+      "mainPic": "https://img.alicdn.com/imgextra/i4/O1CN01e7qLLX1ysQ5Hmw4Vw_!!0-travel.jpg",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1qxspJ",
+      "lat": 30.241906,
+      "lng": 120.174578,
+      "rank": ""
+    },
+    {
+      "id": "1892",
+      "name": "平湖秋月",
+      "address": "杭州市西湖区孤山后山路1号",
+      "category": "自然风光",
+      "description": "平湖秋月景区位于白堤西端，孤山南麓，是一片狭长的沿湖园林。这里三面临水，御碑亭、水面平台、四面厅、八角亭等景观沿湖展开。伸出水面的观景平台视野开阔，是西子湖畔的赏月胜地，白天也适合品茗赏景。南宋时平湖秋月并无固定景址，现在的平湖秋月景址是康熙三十八年确定下来的。当时将这里原有的龙王堂改为御书楼，楼前铺建挑出湖面的石平台，并悬挂康熙御题“平湖秋月”匾额。景点附近有几株樱花树，每年三月时分，满树樱花一片绚烂，也是西湖美景之一。",
+      "mainPic": "https://img.alicdn.com/tfscom/TB1V7eMKxz1gK0jSZSgSuuvwpXa",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3IAX98",
+      "lat": 30.252178,
+      "lng": 120.146136,
+      "rank": ""
+    },
+    {
+      "id": "1884",
+      "name": "九溪烟树",
+      "address": "浙江省杭州市西湖区西湖街道龙井村杭州西湖风景名胜区内(近九溪路)",
+      "category": "自然风光",
+      "description": "九溪烟树俗称“九溪十八涧”，位于西湖西边群山中的鸡冠垅下。九溪是由众多小溪流汇合而成的“Y”字形溪涧，“九溪烟树”即是每逢雨后，附近八觉山上的树林烟雾升腾，满谷迷蒙，形成好看的“烟树”景观。整个九溪长约5.5公里，沿着溪流是葱茏的树木和大片的茶园，顺着沿溪的林荫路悠闲地走走，有种人在画中游的感觉，非常享受。尤其天气暖的时候，还会看见不少在溪边玩水的大人和小孩。换上凉拖，踏进齐踝的溪水中，你会感到一阵清凉通透全身。九溪有三个出入口，即“Y”字左上的、右上的杨梅岭（附近），以及下方的九溪路。中间交汇的地方，叫做“溪中溪”，这里也是整个九溪的中心区域，九溪烟树公园、理安寺、瀑布等景点都集中在这里，当然还有那块着名的刻着“九溪烟树”的大石头，许多游客在这儿与之合影。三条步行路线走起来都比较轻松，可以自行选择出入的方式：九溪路-溪中溪：走的人比较多，因为九溪路的交通最为方便，而且这一段是修得很好的柏油路。龙井村-溪中溪：是一段平坦、没有坡度的石板路，非常幽静，龙井村沿路有不少小茶馆，坐下来喝喝龙井茶也惬意得很。但不建议在这里买龙井，比较贵。杨梅岭-溪中溪：是唯一没有树荫的一条，而且景色一般，不建议将这里作为出口，因为这样会是上坡石板路，比较难走。不过，这段路上的理安寺附近有一条小路可以通到虎跑，杨梅岭也是个喝茶的地方。比较推荐的走法是九溪路-溪中溪-龙井村。除步行外，九溪路-溪中溪-杨梅岭路段可以自驾，景区内有停车场，只是道路较窄，人多时容易堵塞。如果是租的免费自行车骑行，景区也有还车点。",
+      "mainPic": "https://img.alicdn.com/tfscom/TB1kOXfeL2H8KJjy1zkSutr7pXa",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2NEv1B",
+      "lat": 30.202395,
+      "lng": 120.11335,
+      "rank": ""
+    },
+    {
+      "id": "14303823",
+      "name": "千岛湖梅峰岛",
+      "address": "浙江省杭州市淳安县界首乡千岛湖镇千岛湖风景区内(西侧)",
+      "category": "自然风光",
+      "description": "锁岛是浙江省千岛湖湖心岛，岛形似巨锁。千岛湖是浙江周边的一处旅游风景名胜之地。拥有“天下第一秀水”的称号。千岛湖碧水之中的五龙景区是千岛湖旅游线路的名胜风景区。地处千岛湖的中心湖面。五龙景区内的锁岛是千岛湖旅游线路中的第一个景点。岛上展示了以锁为主要内容的具有特别内涵的一种文化。游客通过挂放开心锁、连心锁、同心锁、友谊锁、吉祥锁、功德锁等参与活动，把人们对生活的美好祝愿留在锁上，留在美丽的千岛湖，成为一种特殊的历史记载，故得“锁岛聊心”之称。",
+      "mainPic": "https://img.alicdn.com/imgextra/i2/O1CN01M3drg21YKMcnXPVL9_!!0-travel.jpg",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3PxxnU",
+      "lat": 29.58666,
+      "lng": 118.921941,
+      "rank": ""
+    },
+    {
+      "id": "337164",
+      "name": "月光岛(五龙岛)",
+      "address": "浙江省杭州市淳安县金峰乡梦姑路千岛湖景区内",
+      "category": "自然风光",
+      "description": "月光岛位于千岛湖中心湖区，原名五龙岛，是沿用水下五龙桥之旧地名，由锁岛，鸟岛，真趣园，奇石岛四个部分組成，为千岛湖较早开发的景点之一。后改名为“月光岛”，岛名来自于湖中五座岛屿所组成的“月亮湾”的外形。月光岛的五座小岛中，4个主题岛屿分别命名为“情园”、“系园”、“心园”和“梦园”，还有一个无名岛则被称为超然世外的“逸园”。整个岛凸显爱情文化主题，以情为线、以景为依托，具有诗意浪漫和独特韵味。",
+      "mainPic": "https://img.alicdn.com/tfscom/TB1OlL5ciqAXuNjy1XdSuuYcVXa",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0ZJ8qe",
+      "lat": 29.612521,
+      "lng": 119.006571,
+      "rank": ""
+    },
+    {
+      "id": "2370",
+      "name": "千岛湖森林氧吧",
+      "address": "浙江省杭州市淳安县千岛湖镇青田村羊角湾新村",
+      "category": "自然风光",
+      "description": "千岛湖森林氧吧位于千岛湖东部，这里植被茂盛、空气清新，是森林吸氧洗肺的好地方。景区内随处可见溪涧、瀑布，可以在林中走绳桥、荡秋千、和孔雀合影，或是坐滑草，玩滑道，在享受森林浴的同时享受各种山间野趣。 千岛湖森林氧吧景区的山虽不高，却有着千岛湖地区好的空气质量。在景区内缓步走走，尽情吐纳这里带有植物清香的空气，是对身体内部的一次洗涤，走累了，还可在景区内的茶舍或咖吧小憩。夏季来嬉水消暑，也是非常值得推荐的选择。",
+      "mainPic": "https://img.alicdn.com/tfscom/TB1mVxpeL2H8KJjy1zkSutr7pXa",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0WKsX8",
+      "lat": 29.58946,
+      "lng": 119.218206,
+      "rank": ""
+    },
+    {
+      "id": "146861184",
+      "name": "龙坞茶园",
+      "address": "浙江省杭州市西湖区转塘街道龙门坎村小和山路55号以东100米",
+      "category": "自然风光",
+      "description": "龙坞茶村位于杭州市西湖区转塘镇上城埭村，距杭州市中心 15 公里 ，与之江国家旅游度假区相邻，西面主要是大斗山、小斗山森林野生区，南面和北面都是大片的茶园，茶园连绵起伏，青翠连天，呈现出一幅清新自然的茶村风光，是杭州市政府认定的西湖龙井茶保护基地，同时也是西湖区龙坞镇白龙潭风景区的重要组成部分。 2005 年 11 月被杭州市旅委授予杭州市乡村旅游示范点。",
+      "mainPic": "https://img.alicdn.com/bao/uploaded/i1/2200714237295/O1CN01AhjMyN23l9t402ceo_!!2200714237295.jpg",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F103bKn",
+      "lat": 30.194691,
+      "lng": 120.032329,
+      "rank": ""
+    },
+    {
+      "id": "15830",
+      "name": "千岛湖钓渔岛",
+      "address": "浙江省杭州市淳安县千岛湖镇环湖北路1210号",
+      "category": "自然风光",
+      "description": "千岛湖钓鱼岛位于淳安县城——千岛湖镇的东面，紧邻千岛湖景观大道，距离市中心仅5分钟车程，交通十分便捷。整体建筑依山傍水，环境绝佳，是千岛湖目前面积最大、功能最全、设施最豪华的休闲垂钓基地，也是千岛湖旅游国际化的又一佳作。 千岛湖钓鱼岛以千岛湖的天然水体为依托，充分利用千岛湖的渔业资源优势，将放鱼、钓鱼、品鱼、购鱼、鱼拓制作、水上休闲运动等融为一体，力求营造以体验钓鱼生活为核心内容的全新旅游方式，建设国际一流的垂钓比赛赛场，打造休闲垂钓第一品牌，不断满足人们休闲旅游的愿望。",
+      "mainPic": "https://img.alicdn.com/tfscom/TB1ElWjfbZnBKNjSZFKSuwGOVXa",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3o8p8g",
+      "lat": 29.604644,
+      "lng": 119.092655,
+      "rank": ""
+    },
+    {
+      "id": "15728465",
+      "name": "径山花海",
+      "address": "浙江省杭州市余杭区径山镇龙皇路99号",
+      "category": "自然风光",
+      "description": "径山花海是一个以鲜花为主题，提供鲜花采摘、观赏、特色鲜花饮、鲜花宴、鲜花护肤品等鲜花全产业链多感官体验的特色休闲地，也是大径山国家森林公园的重要组成部分。景区所处位置地势平坦、三面环山，里面种植了向日葵、千日红、香莲花、波斯菊、美女樱、马鞭草等多个品种的花卉。为了让花海达到与远处群山环环相连、层层推进的效果，花海部分特意筑起了几米高的低丘缓坡，绵延的缓坡近处与花、溪水衔接，远处与周边的群山遥相呼应、两两相望。站在缓坡之上，花海的一草一木、一石一景尽收眼底。径山花海拥有一个超大的香水莲花种植园，具有一系列香水莲花深加工产品的专利研发证书，可在园内体验“天上之花”的美丽与神奇。同时，这里还有中国“药食同源”南园，园内栽种不仅具有观赏价值，更有药用价值的花卉、果蔬、树木。",
+      "mainPic": "https://img.alicdn.com/imgextra/i1/O1CN011lNeS3afg1C0ePw_!!0-travel.jpg",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1oIjuD",
+      "lat": 30.380273,
+      "lng": 119.861367,
+      "rank": ""
+    }
+  ],
+  "hotels": [
+    {
+      "id": "10613102",
+      "name": "汉庭杭州西湖湖滨吴山广场酒店",
+      "address": "上城区惠民路81号",
+      "price": "¥2xx",
+      "star": "舒适型",
+      "mainPic": "https://img.alicdn.com/imgextra/i2/6000000003497/O1CN01ZAKYeT1bhg85ADuGu_!!6000000003497-2-hotel.png",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2yQPMU",
+      "nearby": "近杭州西湖风景名胜区"
+    },
+    {
+      "id": "10022277",
+      "name": "杭州香格里拉饭店",
+      "address": "北山路78号 ，近岳庙",
+      "price": "¥7xx",
+      "star": "豪华型",
+      "mainPic": "https://img.alicdn.com/imgextra/i2/6000000007768/O1CN01FgHVma27FnTnn44dD_!!6000000007768-2-hotel.png",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1HlMxj",
+      "nearby": "近黄龙体育中心(体育馆)"
+    },
+    {
+      "id": "50304183",
+      "name": "杭州78号紫薇精品小院",
+      "address": "三台山路78号",
+      "price": "¥4xx",
+      "star": "舒适型",
+      "mainPic": "https://img.alicdn.com/imgextra/i4/6000000007483/O1CN01lwMf6z259GOOKiWbC_!!6000000007483-0-hotel.jpg",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0mPN8l",
+      "nearby": "近太子湾公园"
+    },
+    {
+      "id": "79203009",
+      "name": "如家精选-杭州西湖湖滨银泰in77店",
+      "address": "湖滨街道延安路135号",
+      "price": "¥3xx",
+      "star": "舒适型",
+      "mainPic": "https://img.alicdn.com/imgextra/i1/6000000007551/O1CN01WxwBXg25ePobkqyh4_!!6000000007551-2-hotel.png",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3Ftnt1",
+      "nearby": "近杭州西湖风景名胜区"
+    },
+    {
+      "id": "58674065",
+      "name": "杭州他她它民宿(西湖太子湾店)",
+      "address": "西湖区赤山苑23号，近西湖太子湾，动物园",
+      "price": "¥2xx",
+      "star": "经济型",
+      "mainPic": "https://img.alicdn.com/imgextra/i4/6000000001208/O1CN01rCSkrh1KnJ4f0sHaa_!!6000000001208-0-hotel.jpg",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1PWN4k",
+      "nearby": "近太子湾公园"
+    },
+    {
+      "id": "83420069",
+      "name": "花妖钱塘酒店(杭州西湖湖滨定安路地铁站店)",
+      "address": "杭州上城区延安路135号涌金广场三楼",
+      "price": "¥1xx",
+      "star": "经济型",
+      "mainPic": "https://img.alicdn.com/imgextra/i1/6000000005512/O1CN01J6XXdLE8A2J2OPrc_!!6000000005512-0-hotel.jpg",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2S09td",
+      "nearby": "近杭州西湖风景名胜区"
+    }
+  ],
+  "flights": [
+    {
+      "airline": "东航",
+      "flightNo": "MU6339",
+      "depTime": "23:30",
+      "arrTime": "00:50",
+      "price": "250.00",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F4XsZ0W"
+    },
+    {
+      "airline": "春秋",
+      "flightNo": "9C6773",
+      "depTime": "13:10",
+      "arrTime": "20:50",
+      "price": "310.00",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0npPvk"
+    },
+    {
+      "airline": "东航",
+      "flightNo": "MU2544",
+      "depTime": "22:15",
+      "arrTime": "10:00",
+      "price": "250.00",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3Gq7qq"
+    },
+    {
+      "airline": "南航",
+      "flightNo": "CZ3544",
+      "depTime": "22:05",
+      "arrTime": "10:00",
+      "price": "260.00",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2tdyCV"
+    },
+    {
+      "airline": "南航",
+      "flightNo": "CZ3580",
+      "depTime": "18:45",
+      "arrTime": "10:00",
+      "price": "309.00",
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0Vj6zq"
+    }
+  ],
+  "plan": {
+    "title": "杭州自然风光与美食三日游",
+    "summary": "三天串联西湖、千岛湖与茶园花海，在湖光山色中品味杭州自然之美与地道美食。",
+    "days": [
+      {
+        "date": "第一天",
+        "theme": "西湖经典环湖自然风光",
+        "stops": [
+          {
+            "name": "三潭印月",
+            "time": "09:00",
+            "note": "乘船登岛，欣赏西湖标志性景观，感受湖中有岛的独特韵味。",
+            "poiId": "2147"
+          },
+          {
+            "name": "平湖秋月",
+            "time": "11:30",
+            "note": "沿白堤漫步至孤山，在平湖秋月观景平台远眺西湖，午餐可品尝楼外楼西湖醋鱼。",
+            "poiId": "1892"
+          },
+          {
+            "name": "黄龙洞",
+            "time": "14:30",
+            "note": "探访西湖边幽静洞景与园林，体验自然与人文交融的雅致。",
+            "poiId": "14307279"
+          },
+          {
+            "name": "龙坞茶园",
+            "time": "16:30",
+            "note": "深入龙坞茶村，在茶园中品龙井茶、尝农家菜，享受自然与美食的完美结合。",
+            "poiId": "146861184"
+          }
+        ]
+      },
+      {
+        "date": "第二天",
+        "theme": "九溪烟树与千岛湖自然探秘",
+        "stops": [
+          {
+            "name": "九溪烟树",
+            "time": "08:30",
+            "note": "清晨漫步九溪，溪水潺潺、烟树朦胧，是杭州最富野趣的自然步道。",
+            "poiId": "1884"
+          },
+          {
+            "name": "千岛湖森林氧吧",
+            "time": "13:00",
+            "note": "午后前往千岛湖，在森林氧吧中徒步呼吸清新空气，感受湖山环抱的宁静。",
+            "poiId": "2370"
+          },
+          {
+            "name": "千岛湖钓渔岛",
+            "time": "16:00",
+            "note": "傍晚在钓渔岛体验湖上休闲，品尝千岛湖有机鱼头，享受渔家风味。",
+            "poiId": "15830"
+          }
+        ]
+      },
+      {
+        "date": "第三天",
+        "theme": "千岛湖岛屿风光与径山花海",
+        "stops": [
+          {
+            "name": "千岛湖梅峰岛",
+            "time": "08:30",
+            "note": "登梅峰岛观景台，俯瞰千岛湖星罗棋布的岛屿全景，是摄影绝佳地。",
+            "poiId": "14303823"
+          },
+          {
+            "name": "月光岛(五龙岛)",
+            "time": "11:00",
+            "note": "乘船游览月光岛，感受湖中岛屿的浪漫与静谧，午餐可在岛上品尝湖鲜。",
+            "poiId": "337164"
+          },
+          {
+            "name": "径山花海",
+            "time": "15:30",
+            "note": "返回杭州途中游览径山花海，四季花田与远山相映，为旅程画上自然绚烂的句号。",
+            "poiId": "15728465"
+          }
+        ]
+      }
+    ]
+  },
+  "planner": "model",
+  "degraded": [],
+  "demo": {
+    "capturedAt": "2026-11-21 16:31",
+    "provider": "moma",
+    "model": "deepseekv41flash-auto-b"
+  }
+}

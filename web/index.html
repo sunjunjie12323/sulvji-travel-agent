@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>旅行绘本 · Live 贴纸手账</title>
+<link rel="preload" href="fonts/lxgw_wenkai.woff2" as="font" type="font/woff2" crossorigin>
+<!-- book_hero.webp 只被 .desk-backdrop 用，而它 @media(min-width:520px) 才显示：
+     手机（主场景）上这张 132KB 是纯死下载。用 media 限定预载只在宽屏生效。 -->
+<!-- 样式层只剩三层（2026-10-26 全面升级）：
+     app.css    页面布局与书本/相机/地图专属样式
+     design.css 唯一的设计令牌与通用组件来源
+     motion.css 转场/入场/按压节奏
+     原先的 color/design/components/book/sticker/camera-premium 六个"叠加美化层"
+     与 genshin.css 已整体退役——它们的 654 条规则里只有 148 条命中真实 DOM，
+     其余全是写给已删除结构的死选择器，却用 !important 把配色拖回金棕/暗夜蓝。 -->
+<link rel="stylesheet" href="app.css?v=20261110b">
+<link rel="stylesheet" href="design.css?v=20261102a">
+<link rel="stylesheet" href="motion.css?v=20261029a">
+<link rel="stylesheet" href="workspace-3d.css?v=20261120b">
+<link rel="stylesheet" href="ai.css?v=20261128d">
+<link rel="stylesheet" href="trip.css?v=20261129b">
+<link rel="stylesheet" href="ai-plus.css?v=20261128b">
+
+<link rel="stylesheet" href="light.css?v=20261129i">
+<link rel="stylesheet" href="ai-chat.css?v=20261129j">
+</head>
+<body>
+<div id="workspace-3d" aria-hidden="false"></div>
+<div class="room-identity"><span class="room-monogram"><i data-icon="book-open" data-size="21"></i></span><div><b>旅行绘本</b><span>READING ROOM</span></div></div>
+<div id="room-render-error" hidden role="status">三维书屋暂时没有打开，请刷新页面重试。手账和相册仍然可以使用。</div>
+<div class="room-tools" aria-label="书屋氛围">
+  <button id="room-overview" type="button" aria-label="环顾整个书屋" aria-pressed="false"><i data-icon="compass" data-size="17"></i><span>环顾</span></button>
+  <button id="room-music" type="button" aria-label="关闭书屋音乐" aria-pressed="true"><span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="room-music-label">音乐开</span></button>
+</div>
+<div id="room-status" class="sr-only" role="status" aria-live="polite"></div>
+
+<!-- 宽屏两侧的"桌面虚化"背景（只在 min-width:520px 显示，见 app.css）。
+     用真元素而不是 body::after —— ::after 已经被 design.css 拿去画暖奶油暗角了。 -->
+<div class="desk-backdrop" aria-hidden="true"></div>
+
+<!-- 引导页（draft03/01/15） -->
+<div id="view-onboarding" class="view">
+  <span class="ob-skip" onclick="OB.skip()">跳过 ›</span>
+  <div class="ob-stage" id="ob-stage"></div>
+  <div class="ob-dots" id="ob-dots"></div>
+  <div class="ob-actions">
+    <button class="btn btn-orange" id="ob-next">下一步</button>
+  </div>
+</div>
+
+<!-- 首页（draft11） -->
+<div id="view-home" class="view">
+  <div class="room-space room-space-desk" data-room-space="desk" aria-hidden="true">
+  </div>
+  <div class="room-space-copy" aria-hidden="true"><span>TRAVEL ROOM / 01</span><b>书桌 · 今日手账</b><em>把路上的光，留在桌面上</em></div>
+  <div class="home-head">
+    <div class="brand"><b>旅行绘本</b><span>Live 贴纸手账</span></div>
+    <span class="head-ico" onclick="Home.openDesk()" style="position:relative"><i data-icon="folder-open" data-size="20"></i><span class="badge-n" id="bell-badge" style="display:none"></span></span>
+    <span class="head-ico" onclick="App.go('profile')"><i data-icon="user" data-size="20"></i></span>
+  </div>
+  <div class="home-book-wrap" id="home-book-wrap">
+    <canvas id="book3d-canvas"></canvas>
+    <!-- 桌角吉祥物：开书后由 CSS 淡出（body.book-mode） -->
+    <img class="desk-mascot" src="assets/mascot_pine.png" alt="" aria-hidden="true" draggable="false">
+  </div>
+
+  <div class="home-sheet" id="home-sheet">
+    <button class="hs-handle" id="hs-handle" type="button" aria-controls="home-sheet" aria-expanded="true" aria-label="收起旅行面板"><i aria-hidden="true"></i></button>
+    <div class="hs-head">
+      <div class="hs-title">
+        <h1 id="trip-title">本次旅行</h1>
+        <div class="sub" id="trip-sub">还没有记录，拍下第一段回忆吧</div>
+      </div>
+      <span class="crumb-pill" id="trip-badge" onclick="Book.open()"><i data-icon="map-pin" data-size="13"></i> 我的手账</span>
+    </div>
+    <div id="trip-now"></div>
+    <div id="recall-slot"></div>
+    <div class="recent-row" id="recent-row"></div>
+    <div class="home-actions">
+      <button class="btn btn-orange" onclick="Camera.open()"><i data-icon="camera" data-size="19"></i> 拍下回忆</button>
+      <button class="btn-link" onclick="Book.open()">打开手账 ›</button>
+    </div>
+    <div class="ai-quicklinks"><button type="button" data-ai-entry="guide" onclick="Guide.open()"><i data-icon="sparkles" data-size="15"></i>AI 导游</button><button type="button" data-ai-entry="explore" onclick="Explore.open()"><i data-icon="compass" data-size="15"></i>目的地探索</button><button type="button" data-ai-entry="trips" onclick="TripCenter.open()"><i data-icon="map-pin" data-size="15"></i>我的行程</button></div>
+    <div class="room-quicklinks"><button type="button" onclick="App.go('map')"><i data-icon="map" data-size="15"></i>旅行地图</button><button type="button" onclick="App.go('square')"><i data-icon="users" data-size="15"></i>朋友的本子</button></div>
+  </div>
+  <div class="home-mini" id="home-mini">
+    <span class="hm-cta" onclick="Camera.open()"><i data-icon="camera" data-size="18"></i> 拍一段</span>
+    <button class="hm-exp" type="button" aria-label="展开旅行面板" onclick="HomeSheet.toggle()"><i data-icon="chevron-left" data-size="16"></i></button>
+  </div>
+
+  <!-- 桌上那本旅行绘本的按键标牌：告诉人这一处可以点开 -->
+  <div class="book-hint" aria-hidden="true"><span class="key">E</span><span class="txt"><i data-icon="book-open" data-size="13"></i>翻开旅行绘本</span></div>
+
+  <!-- 悬浮入口条：五个入口并成一条，让桌面和桌上的旅行绘本露出来。
+       原 .home-sheet 面板保留在 DOM 里（数据与提醒仍由它渲染），只是不再占屏。 -->
+  <div class="home-dock" id="home-dock" role="toolbar" aria-label="旅行入口">
+    <button type="button" onclick="TripCenter.create()" aria-label="计划下一次旅行"><i data-icon="plus" data-size="17"></i><span>计划</span></button>
+    <button type="button" onclick="Nearby.open()" aria-label="抬眼看看，附近有什么"><i data-icon="compass" data-size="17"></i><span>抬眼看看</span></button>
+    <button type="button" data-ai-entry="guide" onclick="Guide.open()" aria-label="AI 私人讲解"><i data-icon="sparkles" data-size="17"></i><span>AI 导游</span></button>
+    <button type="button" data-ai-entry="explore" onclick="Explore.open()" aria-label="目的地探索"><i data-icon="map" data-size="17"></i><span>探索</span></button>
+    <button type="button" data-ai-entry="trips" onclick="TripCenter.open()" aria-label="我的行程"><i data-icon="map-pin" data-size="17"></i><span>行程</span></button>
+  </div>
+
+  <!-- 书本模式覆盖层（单页，右侧 ">" 贴纸盘） -->
+  <div id="book-overlays">
+    <div class="ov-top">
+      <span class="ov-close" onclick="Book.close()"><i data-icon="chevron-left" data-size="22"></i></span>
+      <span class="vol-nav" id="vol-nav">
+        <b data-act="toc" class="on" onclick="Book.backToToc()">目录</b><b data-act="chapter" style="display:none" onclick="Book.openPages()" aria-label="打开章节"></b><b data-act="sort" onclick="ChapterSort.open()">排序</b>
+      </span>
+      <span class="ov-pager">
+        <button class="pbtn disabled" id="btn-prev" onclick="Book.flipPrev()">上一页</button>
+        <span class="pg-status" id="pg-status">1</span>
+        <button class="pbtn" id="btn-next" onclick="Book.flipNext()">下一页</button>
+      </span>
+    </div>
+    <div class="sticker-tray" id="sticker-tray">
+      <div class="tray-label">贴纸</div>
+      <div class="tray-row" id="tray-row"></div>
+      <div class="tray-label">图案贴纸</div>
+      <div class="tray-row patterns" id="tray-patterns"></div>
+    </div>
+    <!-- 书内工具：右侧竖排轨道（设计稿 draft_02 的语言）+ 底部大居中药丸主行动 -->
+    <div class="book-rail" id="book-rail">
+      <button class="rail-btn" onclick="Book.addText()"><i data-icon="type" data-size="20"></i><b>文字</b></button>
+      <button class="rail-btn" onclick="Showcase.open()"><i data-icon="heart" data-size="20"></i><b>展示柜</b></button>
+      <button class="rail-btn" onclick="Booklet.export(Trip.current())"><i data-icon="download" data-size="20"></i><b>导出</b></button>
+      <button class="rail-btn" onclick="Print.open()"><i data-icon="printer" data-size="20"></i><b>打印</b></button>
+    </div>
+    <button class="book-cta" id="book-cta" onclick="Book.arrange()"><i data-icon="shapes" data-size="20"></i> 整理这一页</button>
+    <div class="book-hint" id="book-hint"><i data-icon="sparkles" data-size="14"></i> 拖动贴纸到绘本，也可以写字和贴表情</div>
+    <div class="emoji-row" id="emoji-row" style="display:none"></div>
+  </div>
+  <canvas id="draw-layer"></canvas>
+</div>
+
+<!-- 拍摄（draft13） -->
+<div id="view-camera" class="view">
+  <div class="room-space room-space-camera" data-room-space="camera" aria-hidden="true">
+  </div>
+  <div class="room-space-copy" aria-hidden="true"><span>TRAVEL ROOM / 02</span><b>相机柜 · 捕捉此刻</b><em>取下相机，给这一刻留一张底片</em></div>
+  <video id="cam-video" autoplay playsinline muted poster="assets/room/cabinet-poster.webp"></video>
+  <!-- 相机拿不到画面时的兜底：手机用 http+IP 直连时浏览器根本不给 getUserMedia，
+       以前这里只弹一句"请在设置里允许相机权限"就把人踢回首页——死路。现在留一条相册通路。 -->
+  <div class="cam-bottom">
+  <div class="cam-fallback" id="cam-fallback" hidden>
+    <div class="cfb-ico"><i data-icon="image" data-size="26"></i></div>
+    <h3 id="cam-fb-title">这台浏览器不给用相机</h3>
+    <p id="cam-fb-body"></p>
+    <div class="cfb-acts">
+      <button class="cfb-primary" id="cam-fb-pick" type="button" onclick="Camera.pickFile()">从相册选一张</button>
+      <button class="cfb-ghost" id="cam-fb-retry" type="button" onclick="Camera.retry()">重试相机</button>
+    </div>
+    <button class="cfb-back" type="button" onclick="Camera.close()">先不拍，回去逛逛</button>
+  </div>
+  <div class="cam-top">
+    <span class="cam-x" onclick="Camera.close()"><i data-icon="x" data-size="22"></i></span>
+    <span class="cam-loc" onclick="Camera.pickLoc()"><i data-icon="map-pin" data-size="14"></i> 未定位 <em>⌄</em></span>
+    <div class="cam-mode cam-mode-top">
+      <b data-m="photo" onclick="Camera.setMode('photo')">照片</b><b data-m="live" class="on" onclick="Camera.setMode('live')">Live</b>
+    </div>
+    <span class="cam-flash" id="cam-flash" onclick="Camera.toggleTorch()"><i data-icon="zap" data-size="19"></i></span>
+  </div>
+    <div class="cam-seg" id="mode-wheel">
+      <b data-m="frame" class="on">相框</b><b data-m="cutout">抠图</b>
+    </div>
+    <div class="cam-strip" id="style-wheel"></div>
+    <div class="cam-import-status" id="cam-import-status" hidden>
+      <span role="status" aria-live="polite">正在准备照片…</span>
+      <button type="button" onclick="Camera.cancelImport(true)">取消</button>
+    </div>
+    <div class="cam-controls">
+      <div class="cam-library">
+        <div class="cam-recent" id="cam-recent" onclick="Camera.openRecent()"><span>最近</span></div>
+        <button type="button" class="cam-album" id="cam-album" onclick="Camera.pickFile()" aria-label="从相册导入照片"><i data-icon="image" data-size="20"></i><span>相册</span></button>
+      </div>
+      <div id="shutter" onclick="Camera.shoot()"><i data-icon="camera" data-size="30"></i></div>
+      <div class="cam-flip" onclick="Camera.flip()"><i data-icon="refresh-cw" data-size="22"></i><span>翻转</span></div>
+    </div>
+    <div class="cam-hint">拍摄后自动生成贴纸</div>
+  </div>
+</div>
+
+<!-- 拍后确认条（§3.1：不打断连续拍摄，可向下滑走） -->
+<div id="cf-bar" class="cf-bar">
+  <div class="cf-head">
+    <img class="cf-thumb" id="cf-thumb" alt="">
+    <div class="cf-title"><b>贴好啦</b><span id="cf-sub">可以继续拍，回来再补也行</span></div>
+    <span class="cf-x" id="cf-x"><i data-icon="x" data-size="16"></i></span>
+  </div>
+  <div class="cf-rows">
+    <div class="cf-row" onclick="ConfirmBar.pickPlace()"><i data-icon="map-pin" data-size="15"></i><span class="k">地点</span><span class="v" id="cf-place">—</span><em>改</em></div>
+    <div class="cf-row cf-fix" id="cf-fix" hidden><i data-icon="pen-tool" data-size="15"></i><span class="k">轮廓</span><span class="v" id="cf-fix-v">自动抠的，切坏了可以自己补</span><em>修一修</em></div>
+    <div class="cf-row"><i data-icon="users" data-size="15"></i><span class="k">人物</span><div class="cf-chips" id="cf-persons"></div></div>
+    <div class="cf-row"><i data-icon="sparkles" data-size="15"></i><span class="k">画风</span><div class="cf-style-row" id="cf-styles"></div></div>
+    <div class="cf-row"><i data-icon="pencil" data-size="15"></i><span class="k">寄语</span><input class="cf-msg" id="cf-msg" maxlength="200" placeholder=""></div>
+    <div class="cf-row" id="cf-guide-row" onclick="Guide.fromPending()"><i data-icon="sparkles" data-size="15"></i><span class="k">AI 导游</span><span class="v">听懂这一景</span><em>讲一讲</em></div>
+  </div>
+</div>
+
+<!-- 广场 -->
+<div id="view-square" class="view">
+  <div class="page-body" id="square-body"></div>
+</div>
+
+<!-- 相册：照片都在这里，拍照是相册里的一个动作 -->
+<div id="view-album" class="view">
+  <div class="album-body" id="album-body"></div>
+</div>
+
+<!-- 我的（draft16） -->
+<div id="view-profile" class="view">
+  <div class="room-space room-space-mirror" data-room-space="mirror" aria-hidden="true">
+    <div class="mirror-prop" aria-hidden="true"><div class="mirror-sheen"></div></div>
+  </div>
+  <div class="room-space-copy" aria-hidden="true"><span>TRAVEL ROOM / 03</span><b>镜前 · 回望旅程</b><em>收藏、整理，再回望那些走过的地方</em></div>
+  <button type="button" id="mirror-control" aria-label="打开我的选项" aria-expanded="false" aria-controls="profile-body" title="我的选项"></button>
+  <div class="page-body" id="profile-body"></div>
+</div>
+
+<!-- 旅行地图（打卡地图 iframe） -->
+<div id="view-map" class="view">
+  <div class="page-body" id="map-body"><div class="pv-wrap"><canvas id="pv-canvas"></canvas></div>
+  <div id="map-extra"></div></div>
+</div>
+
+<!-- 公开范围（draft14） -->
+<div id="view-privacy" class="view">
+  <div class="page-body" id="privacy-body"></div>
+</div>
+
+<!-- 我的贵州（§5 v2.0） -->
+<div id="view-guizhou" class="view">
+  <div class="page-body" id="guizhou-body"></div>
+</div>
+
+<!-- 设置（§5） -->
+<div id="view-settings" class="view">
+  <div class="page-body" id="settings-body"></div>
+</div>
+
+<div id="view-guide" class="view">
+  <div class="page-body">
+    <div class="map-title"><span class="back" onclick="Guide.close()"><i data-icon="chevron-left" data-size="24"></i></span>AI 随身讲解</div>
+    <div id="guide-body"></div>
+  </div>
+</div>
+<div id="view-explore" class="view">
+  <div class="page-body">
+    <div class="map-title"><span class="back" onclick="App.go('home')"><i data-icon="chevron-left" data-size="24"></i></span>目的地探索</div>
+    <div id="explore-body"></div>
+  </div>
+</div>
+<!-- 抬眼看看：以当前位置为圆心，附近有什么、多远、在哪个方向（空间感知） -->
+<div id="view-nearby" class="view">
+  <div class="page-body">
+    <div class="map-title"><span class="back" onclick="Nearby.close()"><i data-icon="chevron-left" data-size="24"></i></span>抬眼看看</div>
+    <div id="nearby-body"></div>
+  </div>
+</div>
+<div id="view-trips" class="view">
+  <header class="trip-top" id="trip-top"></header>
+  <div class="page-body" id="trip-scroller">
+    <div id="trip-body"></div>
+  </div>
+  <div class="trip-dock" id="trip-dock" hidden></div>
+</div>
+
+<!-- 打印 -->
+<div id="view-print" class="view">
+  <div class="book-top"><span class="back" onclick="Print.close()"><i data-icon="chevron-left" data-size="20"></i></span><b style="font-size:19px">打印手账</b></div>
+  <div class="page-body" id="print-body"></div>
+</div>
+
+<!-- 贴纸详情（draft10/12） -->
+<div id="card-mask" class="card-mask" style="display:none" onclick="if(event.target===this)Card.close()">
+  <div class="sticker-dialog" id="card-dialog"></div>
+</div>
+
+<!-- 放置预览（draft02） -->
+<div id="place-overlay" class="place-overlay" style="display:none">
+  <div class="place-box" id="place-box"></div>
+</div>
+<div id="place-bar" class="place-bar" style="display:none">
+  <p>拖动贴纸 · 双指缩放 · 旋转调整</p>
+  <div class="place-btns">
+    <button class="btn btn-ghost btn-sm" onclick="Place.cancel()">取消</button>
+    <button class="btn btn-orange btn-sm" onclick="Place.confirm()">确认放置</button>
+  </div>
+</div>
+
+<img id="drag-ghost">
+
+<!-- 首页固定旅行胶囊：当前行程的主入口，拇指区可点 -->
+<button id="trip-pill" class="trip-pill" type="button" onclick="TripCenter.openPill()">
+  <span class="tp-dot"></span><span class="tp-main"></span><span class="tp-go">查看</span>
+</button>
+
+<!-- 底栏 -->
+<nav class="tabbar" id="tabbar">
+  <button type="button" class="tab on" data-tab="home" aria-current="page" onclick="App.go('home')"><i data-icon="book-open" data-size="21"></i>首页</button>
+  <button type="button" class="tab" data-tab="square" onclick="App.go('square')"><i data-icon="users" data-size="21"></i>广场</button>
+  <button type="button" class="tab" data-tab="album" onclick="Album.open()"><i data-icon="image" data-size="21"></i>相册</button>
+  <button type="button" class="tab" data-tab="profile" onclick="App.go('profile')"><i data-icon="user" data-size="21"></i>我的</button>
+  </nav>
+
+
+<script src="icons.js?v=20260829f"></script>
+<script src="idb.js?v=20261029c"></script>
+<script src="cutout.js?v=20261031b"></script>
+<script src="cutout-editor.js?v=20261031b"></script>
+<script src="diecut.js?v=20261101a"></script>
+<script>if (window.DieCut) DieCut.install();</script>
+<script src="book-stage.js?v=20261110e"></script>
+<script src="province-map.js?v=20261029a"></script>
+<script src="domain.js?v=20261120b"></script>
+<script src="motion.js?v=20261120a"></script>
+<script src="room-navigator.js?v=20261120a"></script>
+<script src="room-stage.js?v=20261120a"></script>
+<script src="sticker-premium.js?v=20261024a"></script>
+<script src="cloud-sync.js?v=20261121a"></script>
+<!-- AI 模块必须先于 app.js 加载：App.boot() 在 app.js 末尾同步执行依赖注入 -->
+<script src="booking-links.js?v=20261129b"></script>
+<script src="ai-store.js?v=20261128b"></script>
+<script src="ai-guide.js?v=20261129f"></script>
+<script src="ai-explore.js?v=20261129g"></script>
+<!-- 行中三件套：行中旅伴（下一站距离/出发提醒）与抬眼看看（附近检索） -->
+<script src="companion.js?v=20261128b"></script>
+<script src="nearby.js?v=20261128c"></script>
+<script src="trip-center.js?v=20261129e"></script><script src="cityArchive.js?v=20261129c"></script>
+<script src="community.js?v=20261129j"></script>
+<script src="album.js?v=20261129b"></script>
+<script src="shared-trip.js?v=20261122e"></script>
+<script src="app.js?v=20261129e"></script>
+<script src="a11y.js?v=20261024a"></script>
+<script src="workspace-audio.js?v=20261110d"></script>
+<script type="module" src="workspace-3d.js?v=20261129a"></script>
+</body>
+</html>

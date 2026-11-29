@@ -1,0 +1,14 @@
+{
+  "slug": "doc-example",
+  "taskId": 8474896,
+  "prompt": "生成一个高质量的3D木椅模型",
+  "style": "photorealistic",
+  "version": "G1",
+  "faces": 300000,
+  "source": "aholo-lux3d",
+  "createdAt": "2026-11-19T15:02:01Z",
+  "urls": {
+    "zip": "https://tx-qhfpm-1258830046.cos.ap-shanghai.myqcloud.com/lux3d/658925654/result.zip?sign=q-sign-algorithm%3Dsha1%26q-ak%3DAKIDTmpb6KIzPZS5RWKr76oGRKwHL8etrYw4%26q-sign-time%3D1795100504%3B1795107704%26q-key-time%3D1795100504%3B1795107704%26q-header-list%3D%26q-url-param-list%3D%26q-signature%3D4b3272676ff65d0d05cc1b815e7aac1403399520",
+    "glb": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/22dbe6c6f0db487a8a77381a5e1b627f/textured.glb"
+  }
+}

@@ -1,0 +1,464 @@
+{
+  "upAxis": "Z",
+  "bboxBlender": {
+    "min": [
+      -9.6,
+      -9.5,
+      -1.68
+    ],
+    "max": [
+      8.5,
+      5.5,
+      5.35
+    ]
+  },
+  "interiorBlender": {
+    "min": [
+      -8.2,
+      -9.1,
+      -1.62
+    ],
+    "max": [
+      8.4,
+      2.45,
+      5.2
+    ]
+  },
+  "views": [
+    {
+      "file": "01-station-desk.png",
+      "name": "station-desk",
+      "posThree": [
+        -2.94,
+        4.55,
+        5.9
+      ],
+      "targetThree": [
+        -3.1,
+        1.0,
+        0.1
+      ],
+      "lens": 26.0
+    },
+    {
+      "file": "02-station-cabinet.png",
+      "name": "station-cabinet",
+      "posThree": [
+        2.4,
+        3.25,
+        7.5
+      ],
+      "targetThree": [
+        2.9,
+        1.2,
+        -0.55
+      ],
+      "lens": 26.0
+    },
+    {
+      "file": "03-station-vanity.png",
+      "name": "station-vanity",
+      "posThree": [
+        5.0,
+        2.9,
+        7.0
+      ],
+      "targetThree": [
+        6.1,
+        1.25,
+        -0.7
+      ],
+      "lens": 26.0
+    },
+    {
+      "file": "04-arc-desk-0.png",
+      "name": "arc-desk-0",
+      "posThree": [
+        -5.174926843218478,
+        1.25,
+        2.26874689842887
+      ],
+      "targetThree": [
+        -3.1,
+        1.0,
+        0.1
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "05-arc-desk-1.png",
+      "name": "arc-desk-1",
+      "posThree": [
+        -4.8452635671409405,
+        1.67,
+        3.663449426007722
+      ],
+      "targetThree": [
+        -3.1,
+        1.0,
+        0.1
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "06-arc-desk-2.png",
+      "name": "arc-desk-2",
+      "posThree": [
+        -3.5885924734217345,
+        2.09,
+        3.64344389098311
+      ],
+      "targetThree": [
+        -3.1,
+        1.0,
+        0.1
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "07-arc-desk-3.png",
+      "name": "arc-desk-3",
+      "posThree": [
+        -2.4476419424027913,
+        1.25,
+        4.24952416605876
+      ],
+      "targetThree": [
+        -3.1,
+        1.0,
+        0.1
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "08-arc-desk-4.png",
+      "name": "arc-desk-4",
+      "posThree": [
+        -1.653195532984703,
+        1.67,
+        3.129599061622166
+      ],
+      "targetThree": [
+        -3.1,
+        1.0,
+        0.1
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "09-arc-desk-5.png",
+      "name": "arc-desk-5",
+      "posThree": [
+        -0.5160810798537332,
+        2.09,
+        2.514058316631389
+      ],
+      "targetThree": [
+        -3.1,
+        1.0,
+        0.1
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "10-arc-cabinet-0.png",
+      "name": "arc-cabinet-0",
+      "posThree": [
+        0.8250731567815217,
+        1.25,
+        1.6187468984288698
+      ],
+      "targetThree": [
+        2.9,
+        1.2,
+        -0.55
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "11-arc-cabinet-1.png",
+      "name": "arc-cabinet-1",
+      "posThree": [
+        1.1547364328590597,
+        1.67,
+        3.0134494260077216
+      ],
+      "targetThree": [
+        2.9,
+        1.2,
+        -0.55
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "12-arc-cabinet-2.png",
+      "name": "arc-cabinet-2",
+      "posThree": [
+        2.4114075265782655,
+        2.09,
+        2.99344389098311
+      ],
+      "targetThree": [
+        2.9,
+        1.2,
+        -0.55
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "13-arc-cabinet-3.png",
+      "name": "arc-cabinet-3",
+      "posThree": [
+        3.5523580575972087,
+        1.25,
+        3.599524166058759
+      ],
+      "targetThree": [
+        2.9,
+        1.2,
+        -0.55
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "14-arc-cabinet-4.png",
+      "name": "arc-cabinet-4",
+      "posThree": [
+        4.346804467015297,
+        1.67,
+        2.479599061622166
+      ],
+      "targetThree": [
+        2.9,
+        1.2,
+        -0.55
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "15-arc-cabinet-5.png",
+      "name": "arc-cabinet-5",
+      "posThree": [
+        5.483918920146267,
+        2.09,
+        1.8640583166313887
+      ],
+      "targetThree": [
+        2.9,
+        1.2,
+        -0.55
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "16-arc-vanity-0.png",
+      "name": "arc-vanity-0",
+      "posThree": [
+        4.025073156781522,
+        1.25,
+        1.4687468984288699
+      ],
+      "targetThree": [
+        6.1,
+        1.25,
+        -0.7
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "17-arc-vanity-1.png",
+      "name": "arc-vanity-1",
+      "posThree": [
+        4.35473643285906,
+        1.67,
+        2.863449426007722
+      ],
+      "targetThree": [
+        6.1,
+        1.25,
+        -0.7
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "18-arc-vanity-2.png",
+      "name": "arc-vanity-2",
+      "posThree": [
+        5.611407526578265,
+        2.09,
+        2.84344389098311
+      ],
+      "targetThree": [
+        6.1,
+        1.25,
+        -0.7
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "19-arc-vanity-3.png",
+      "name": "arc-vanity-3",
+      "posThree": [
+        6.752358057597208,
+        1.25,
+        3.4495241660587594
+      ],
+      "targetThree": [
+        6.1,
+        1.25,
+        -0.7
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "20-arc-vanity-4.png",
+      "name": "arc-vanity-4",
+      "posThree": [
+        7.5468044670152965,
+        1.67,
+        2.329599061622166
+      ],
+      "targetThree": [
+        6.1,
+        1.25,
+        -0.7
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "21-arc-vanity-5.png",
+      "name": "arc-vanity-5",
+      "posThree": [
+        7.85,
+        2.09,
+        1.7140583166313887
+      ],
+      "targetThree": [
+        6.1,
+        1.25,
+        -0.7
+      ],
+      "lens": 28.0
+    },
+    {
+      "file": "22-overview-0.png",
+      "name": "overview-0",
+      "posThree": [
+        -7.2,
+        1.75,
+        7.6
+      ],
+      "targetThree": [
+        -3.1,
+        1.0,
+        0.1
+      ],
+      "lens": 22.0
+    },
+    {
+      "file": "23-overview-1.png",
+      "name": "overview-1",
+      "posThree": [
+        7.4,
+        1.75,
+        7.4
+      ],
+      "targetThree": [
+        2.9,
+        1.2,
+        -0.55
+      ],
+      "lens": 22.0
+    },
+    {
+      "file": "24-overview-2.png",
+      "name": "overview-2",
+      "posThree": [
+        0.0,
+        1.85,
+        8.2
+      ],
+      "targetThree": [
+        6.1,
+        1.25,
+        -0.7
+      ],
+      "lens": 20.0
+    },
+    {
+      "file": "25-overview-3.png",
+      "name": "overview-3",
+      "posThree": [
+        -7.4,
+        1.7,
+        -1.2
+      ],
+      "targetThree": [
+        -3.1,
+        1.0,
+        0.1
+      ],
+      "lens": 24.0
+    },
+    {
+      "file": "26-overview-4.png",
+      "name": "overview-4",
+      "posThree": [
+        7.6,
+        1.7,
+        -1.0
+      ],
+      "targetThree": [
+        2.9,
+        1.2,
+        -0.55
+      ],
+      "lens": 24.0
+    },
+    {
+      "file": "27-overview-5.png",
+      "name": "overview-5",
+      "posThree": [
+        0.4,
+        2.35,
+        4.2
+      ],
+      "targetThree": [
+        0.6,
+        1.35,
+        1.6
+      ],
+      "lens": 22.0
+    },
+    {
+      "file": "28-overview-6.png",
+      "name": "overview-6",
+      "posThree": [
+        -2.2,
+        1.55,
+        3.4
+      ],
+      "targetThree": [
+        0.6,
+        1.35,
+        1.6
+      ],
+      "lens": 26.0
+    },
+    {
+      "file": "29-overview-7.png",
+      "name": "overview-7",
+      "posThree": [
+        4.6,
+        1.55,
+        3.6
+      ],
+      "targetThree": [
+        0.6,
+        1.35,
+        1.6
+      ],
+      "lens": 26.0
+    }
+  ]
+}

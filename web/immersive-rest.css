@@ -1,0 +1,1664 @@
+/* ============================================================
+   6. 非 3D 页面：和首页 HUD 同一套深色玻璃语言
+   首页 / 相机页 / 镜前页有自己的 3D 背景，这里只接管其余内容页。
+   ============================================================ */
+
+body.room-3d-ready .view {
+  --card: rgba(247, 244, 234, .06) !important;
+  --paper: rgba(247, 244, 234, .04);
+  --paper-panel: rgba(247, 244, 234, .07);
+  --paper-edge: rgba(247, 244, 234, .16);
+  --cream: transparent;
+  --ink: #F7F4EA;
+  --caption: rgba(247, 244, 234, .58);
+  --line: rgba(247, 244, 234, .16);
+  --sage: rgba(247, 244, 234, .09);
+  --sage-dark: #F7F4EA;
+  --sage-deep: #F7F4EA;
+  --amber: rgba(247, 244, 234, .09);
+  --amber-light: rgba(247, 244, 234, .05);
+  --orange: #F7F4EA;
+  --orange-deep: #E9DCBE;
+  --blue: rgba(247, 244, 234, .58);
+  --c-ink: #F7F4EA;
+  --c-ink-2: rgba(247, 244, 234, .60);
+  --c-ink-3: rgba(247, 244, 234, .42);
+  --c-brand: #F7F4EA;
+  --c-brand-soft: rgba(247, 244, 234, .14);
+  --c-surface: rgba(247, 244, 234, .055);
+  --c-surface-2: rgba(247, 244, 234, .09);
+  --c-line: rgba(247, 244, 234, .13);
+  --caption: rgba(247, 244, 234, .58);
+  --shadow: none;
+  color: #F7F4EA;
+}
+
+body.room-3d-ready:not(.in-room) {
+  background: #070b09 !important;
+}
+
+body.room-3d-ready .view.active:not(#view-home):not(#view-camera):not(#view-profile) {
+  background: radial-gradient(130% 80% at 50% -8%, #1c2c23 0%, #0e1712 52%, #070b09 100%) !important;
+}
+
+/* ---------- 卡片：一层很薄的玻璃 + 一根细边 ---------- */
+body.room-3d-ready .view .map-card,
+body.room-3d-ready .view .map-city,
+body.room-3d-ready .view .xp-ask,
+body.room-3d-ready .view .guide-empty,
+body.room-3d-ready .view .list-card,
+body.room-3d-ready .view .stat-row,
+body.room-3d-ready .view .two-cards > * {
+  background: rgba(247, 244, 234, .055) !important;
+  border: 1px solid rgba(247, 244, 234, .13) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  color: #F7F4EA !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* ---------- 按钮 ---------- */
+body.room-3d-ready .view .btn-orange {
+  background: #F7F4EA !important;
+  color: #14201a !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+body.room-3d-ready .view .btn-blue {
+  background: rgba(247, 244, 234, .12) !important;
+  color: #F7F4EA !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready .view .btn-ghost {
+  background: rgba(247, 244, 234, .07) !important;
+  color: #F7F4EA !important;
+  border: 1px solid rgba(247, 244, 234, .18) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 表单 ---------- */
+body.room-3d-ready .view input,
+body.room-3d-ready .view select,
+body.room-3d-ready .view textarea {
+  background: rgba(247, 244, 234, .07) !important;
+  border: 1px solid rgba(247, 244, 234, .16) !important;
+  color: #F7F4EA !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready .view input::placeholder,
+body.room-3d-ready .view textarea::placeholder {
+  color: rgba(247, 244, 234, .40) !important;
+}
+body.room-3d-ready .view input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) opacity(.55);
+}
+
+/* ---------- 顶栏 ---------- */
+body.room-3d-ready .view .map-title {
+  color: #F7F4EA !important;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+body.room-3d-ready .view .map-title .back {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(247, 244, 234, .16) !important;
+  background: rgba(247, 244, 234, .06) !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  color: #F7F4EA !important;
+}
+body.room-3d-ready .view .map-title .back i,
+body.room-3d-ready .view .map-title .back svg {
+  color: #F7F4EA !important;
+}
+
+/* ---------- 说明文字 ---------- */
+body.room-3d-ready .view .page-body > p,
+body.room-3d-ready .view .xp-sub,
+body.room-3d-ready .view .nb-sub,
+body.room-3d-ready .view .guide-empty-note,
+body.room-3d-ready .view .xp-ask-alt {
+  background: transparent !important;
+  border: 0 !important;
+  color: rgba(247, 244, 234, .60) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 行程中心：trip.css 自带一套白卡，需要单独接管 ---------- */
+body.room-3d-ready #view-trips .trip-top {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(247, 244, 234, .12) !important;
+  color: #F7F4EA !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-trips .trip-top *,
+body.room-3d-ready #view-trips .trip-dock * {
+  color: #F7F4EA !important;
+}
+body.room-3d-ready #view-trips .trip-focus,
+body.room-3d-ready #view-trips .trip-row,
+body.room-3d-ready #view-trips .trip-today-panel,
+body.room-3d-ready #view-trips .trip-pill {
+  background: rgba(247, 244, 234, .055) !important;
+  border: 1px solid rgba(247, 244, 234, .13) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  color: #F7F4EA !important;
+}
+body.room-3d-ready #view-trips .tf-kicker,
+body.room-3d-ready #view-trips .tf-line {
+  color: rgba(247, 244, 234, .60) !important;
+}
+body.room-3d-ready #view-trips .tf-city {
+  color: #F7F4EA !important;
+}
+body.room-3d-ready #view-trips .tf-cta {
+  background: #F7F4EA !important;
+  color: #14201a !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 示例与标签 ---------- */
+body.room-3d-ready .view .xp-empty {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready .view .xp-empty p,
+body.room-3d-ready .view .xp-ask label {
+  color: rgba(247, 244, 234, .62) !important;
+}
+body.room-3d-ready .view .xp-ask label {
+  color: #F7F4EA !important;
+  font-weight: 600;
+}
+body.room-3d-ready .view .xp-example,
+body.room-3d-ready .view .xp-chip {
+  background: rgba(247, 244, 234, .06) !important;
+  border: 1px solid rgba(247, 244, 234, .14) !important;
+  color: rgba(247, 244, 234, .85) !important;
+  border-radius: 6px !important;
+}
+
+/* ---------- 抬眼看看 ---------- */
+body.room-3d-ready #view-trips .trip-top { background: #0b1410 !important; }
+
+body.room-3d-ready #trip-top,
+body.room-3d-ready #trip-top::before,
+body.room-3d-ready #trip-top::after,
+body.room-3d-ready #trip-top > * {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+body.room-3d-ready #view-nearby .nb-head,
+body.room-3d-ready #view-nearby .nb-here {
+  color: #F7F4EA !important;
+}
+body.room-3d-ready #view-nearby .nb-loading {
+  background: rgba(247, 244, 234, .055) !important;
+  border: 1px solid rgba(247, 244, 234, .13) !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-nearby .ai-skeleton {
+  background: linear-gradient(90deg, rgba(247,244,234,.10) 25%, rgba(247,244,234,.24) 40%, rgba(247,244,234,.10) 60%) !important;
+  background-size: 400% 100% !important;
+}
+body.room-3d-ready #view-nearby .nb-radius {
+  background: rgba(247, 244, 234, .07) !important;
+  border: 1px solid rgba(247, 244, 234, .14) !important;
+  color: rgba(247, 244, 234, .78) !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-nearby .nb-radius[aria-pressed="true"] {
+  background: #F7F4EA !important;
+  color: #14201a !important;
+  border-color: #F7F4EA !important;
+}
+body.room-3d-ready #view-nearby .nb-refresh {
+  background: rgba(247, 244, 234, .07) !important;
+  border: 1px solid rgba(247, 244, 234, .16) !important;
+  color: #F7F4EA !important;
+  box-shadow: none !important;
+}
+
+/* 附近卡片：条目本身是 --c-surface（已变深玻璃），但卡内四个动作钮还在用深绿字，
+   深绿压在深玻璃上等于看不见，所以主钮改米白实心、其余改细线玻璃。 */
+body.room-3d-ready #view-nearby .nb-item {
+  background: rgba(247, 244, 234, .055) !important;
+  border: 1px solid rgba(247, 244, 234, .13) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-nearby .nb-pic { border-radius: 8px !important; }
+body.room-3d-ready #view-nearby .nb-where b,
+body.room-3d-ready #view-nearby .nb-arrow { color: #F7F4EA !important; }
+body.room-3d-ready #view-nearby .nb-body h4 { color: #F7F4EA !important; }
+body.room-3d-ready #view-nearby .nb-cat { color: rgba(247, 244, 234, .45) !important; }
+body.room-3d-ready #view-nearby .nb-desc { color: rgba(247, 244, 234, .58) !important; }
+body.room-3d-ready #view-nearby .nb-act {
+  min-height: 32px !important;
+  border-radius: 6px !important;
+  background: rgba(247, 244, 234, .06) !important;
+  border: 1px solid rgba(247, 244, 234, .16) !important;
+  color: #F7F4EA !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-nearby .nb-act-main {
+  background: #F7F4EA !important;
+  border-color: #F7F4EA !important;
+  color: #14201a !important;
+}
+body.room-3d-ready #view-nearby .nb-act[aria-pressed="true"] {
+  background: rgba(247, 244, 234, .16) !important;
+  border-color: rgba(247, 244, 234, .26) !important;
+  color: #F7F4EA !important;
+}
+body.room-3d-ready #view-nearby .nb-foot { color: rgba(247, 244, 234, .4) !important; }
+body.room-3d-ready #view-nearby .nb-meta { color: rgba(247, 244, 234, .45) !important; }
+
+/* ---------- 镜前：左上角那枚房间标签 ---------- */
+body.room-3d-ready #view-profile .room-space-copy {
+  left: 20px !important;
+  top: 150px !important;
+  padding: 12px 16px !important;
+  background: rgba(9, 16, 12, .55) !important;
+  border: 1px solid rgba(251, 248, 239, .16) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  color: #FBF8EF !important;
+}
+body.room-3d-ready #view-profile .room-space-copy span {
+  color: rgba(251, 248, 239, .55) !important;
+}
+body.room-3d-ready #view-profile .room-space-copy b {
+  color: #FBF8EF !important;
+}
+body.room-3d-ready #view-profile .room-space-copy em {
+  color: rgba(251, 248, 239, .62) !important;
+  font-style: normal;
+}
+
+/* ---------- 我的：资料面板 ---------- */
+body.room-3d-ready #view-profile .pf-head .avatar {
+  background: rgba(247, 244, 234, .10) !important;
+  border: 1px solid rgba(251, 248, 239, .18) !important;
+}
+body.room-3d-ready #view-profile .pf-head b {
+  color: #FBF8EF !important;
+}
+body.room-3d-ready #view-profile .pf-head .settings,
+body.room-3d-ready #view-profile .profile-close {
+  background: rgba(247, 244, 234, .08) !important;
+  border: 1px solid rgba(251, 248, 239, .18) !important;
+  color: #FBF8EF !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-profile .stat-row,
+body.room-3d-ready #view-profile .stat-cell {
+  background: rgba(247, 244, 234, .06) !important;
+  border: 1px solid rgba(251, 248, 239, .13) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  color: #FBF8EF !important;
+}
+body.room-3d-ready #view-profile .st-label,
+body.room-3d-ready #view-profile .st-foot {
+  color: rgba(251, 248, 239, .58) !important;
+}
+body.room-3d-ready #view-profile .v,
+body.room-3d-ready #view-profile .t {
+  color: #FBF8EF !important;
+}
+
+/* ---------- 我的：资料面板（默认是封面图上的白纸，改成压在镜台上的一块玻璃） ---------- */
+body.room-3d-ready #view-profile {
+  background: transparent !important;
+}
+body.room-3d-ready #view-profile #profile-body {
+  margin-top: 44vh !important;
+  padding: 20px 18px 96px !important;
+  background: rgba(8, 14, 11, .80) !important;
+  border-top: 1px solid rgba(251, 248, 239, .16) !important;
+  border-radius: 18px 18px 0 0 !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.1);
+  backdrop-filter: blur(26px) saturate(1.1);
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, .35) !important;
+}
+
+body.room-3d-ready #view-profile .list-row {
+  background: rgba(247, 244, 234, .06) !important;
+  border: 1px solid rgba(251, 248, 239, .12) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-profile .list-row,
+body.room-3d-ready #view-profile .list-row * {
+  color: #FBF8EF !important;
+}
+body.room-3d-ready #view-profile .list-card {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 相机柜 ---------- */
+body.room-3d-ready #view-camera .room-space-copy {
+  left: 20px !important;
+  top: 150px !important;
+  padding: 12px 16px !important;
+  background: rgba(9, 16, 12, .55) !important;
+  border: 1px solid rgba(251, 248, 239, .16) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  color: #FBF8EF !important;
+}
+body.room-3d-ready #view-camera .room-space-copy span { color: rgba(251, 248, 239, .55) !important; }
+body.room-3d-ready #view-camera .room-space-copy b { color: #FBF8EF !important; }
+
+/* ---------- 相机：一个框都不要 ----------
+   上一版拆了大面板，但每个控件还各自带着小玻璃底，等于把框缩小了。
+   这一版连那些小底也全部拆掉：只剩图标和字，靠一层投影从柜子的亮木里浮出来。
+   选中态用一条 2px 下划线表达，不用色块——所以「照片 / Live」「相框 / 抠图」
+   看起来是两行字，不是两个按钮。 */
+body.room-3d-ready #view-camera .cam-bottom {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  bottom: 104px !important;
+  width: min(340px, calc(100% - 24px)) !important;
+  align-items: stretch !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+/* 那条 120px 高的取景预览在这套皮肤里只是一块挡视线的图：
+   相机页的背景本身就是相机柜实景，人看到的就是要说拍下的画面。 */
+body.room-3d-ready #view-camera #cam-video { display: none !important; }
+
+body.room-3d-ready #view-camera .cam-loc,
+body.room-3d-ready #view-camera .cam-flash,
+body.room-3d-ready #view-camera .cam-mode-top,
+body.room-3d-ready #view-camera .cam-mode-top b,
+body.room-3d-ready #view-camera .cam-seg,
+body.room-3d-ready #view-camera .cam-seg b,
+body.room-3d-ready #view-camera .cam-strip,
+body.room-3d-ready #view-camera .cam-strip b,
+body.room-3d-ready #view-camera .cam-library,
+body.room-3d-ready #view-camera .cam-flip,
+body.room-3d-ready #view-camera .cam-recent,
+body.room-3d-ready #view-camera .cam-album {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  text-shadow: 0 1px 3px rgba(6, 12, 8, .92), 0 0 14px rgba(6, 12, 8, .55);
+}
+
+/* 第一行：定位 · 照片/Live · 闪光 */
+body.room-3d-ready #view-camera .cam-top {
+  display: block !important;
+  position: relative !important;
+  height: 46px !important;
+  margin: 0 0 22px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+body.room-3d-ready #view-camera .cam-loc {
+  position: absolute !important;
+  left: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 12px !important;
+  color: #FBF8EF !important;
+}
+body.room-3d-ready #view-camera .cam-loc em { color: rgba(251, 248, 239, .55) !important; }
+body.room-3d-ready #view-camera .cam-flash {
+  position: absolute !important;
+  right: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #FBF8EF !important;
+}
+body.room-3d-ready #view-camera .cam-mode-top {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  display: flex !important;
+  gap: 18px !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+}
+body.room-3d-ready #view-camera .cam-mode-top b {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  display: inline-block !important;
+  padding: 6px 0 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: .06em;
+  color: rgba(251, 248, 239, .66) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-camera .cam-mode-top b.on {
+  padding-bottom: 4px !important;
+  color: #FBF8EF !important;
+  background: transparent !important;
+  border-bottom-color: #FBF8EF !important;
+}
+
+/* 第二行：相框 / 抠图 */
+body.room-3d-ready #view-camera .cam-seg {
+  display: flex !important;
+  gap: 26px !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 0 0 16px !important;
+  padding: 0 !important;
+}
+body.room-3d-ready #view-camera .cam-seg b {
+  min-height: 0 !important;
+  display: inline-block !important;
+  padding: 6px 0 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: .06em;
+  color: rgba(251, 248, 239, .66) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-camera .cam-seg b.on {
+  padding-bottom: 4px !important;
+  color: #FBF8EF !important;
+  background: transparent !important;
+  border-bottom-color: #FBF8EF !important;
+}
+
+/* 风格轮（有内容时才出现）：同样只留字 */
+body.room-3d-ready #view-camera .cam-strip {
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+  gap: 22px !important;
+  justify-content: center !important;
+}
+body.room-3d-ready #view-camera .cam-strip b {
+  min-height: 0 !important;
+  padding: 5px 0 !important;
+  font-size: 12px !important;
+  color: rgba(251, 248, 239, .5) !important;
+  border-bottom: 2px solid transparent !important;
+}
+body.room-3d-ready #view-camera .cam-strip b.on {
+  color: #FBF8EF !important;
+  border-bottom-color: #FBF8EF !important;
+}
+
+/* 第三行：最近 / 相册 · 快门 · 翻转。格子对齐、三组各自居中 */
+body.room-3d-ready #view-camera .cam-controls {
+  grid-template-columns: 1fr auto 1fr !important;
+  justify-items: center !important;
+  align-items: end !important;
+  width: 100% !important;
+  margin: 4px 0 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+body.room-3d-ready #view-camera .cam-library {
+  display: flex !important;
+  gap: 20px !important;
+  justify-self: center !important;
+  align-items: flex-end !important;
+}
+body.room-3d-ready #view-camera .cam-recent,
+body.room-3d-ready #view-camera .cam-album {
+  width: auto !important;
+  min-width: 0 !important;
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  padding: 4px 0 !important;
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 5px !important;
+  color: #FBF8EF !important;
+  font-size: 11px !important;
+}
+body.room-3d-ready #view-camera .cam-flip {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 5px !important;
+  justify-self: center !important;
+  padding: 4px 0 !important;
+  color: #FBF8EF !important;
+  font-size: 11px !important;
+}
+body.room-3d-ready #view-camera .cam-flip .ico {
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  color: #FBF8EF !important;
+}
+body.room-3d-ready #view-camera .cam-album i,
+body.room-3d-ready #view-camera .cam-album svg,
+body.room-3d-ready #view-camera .cam-flip i,
+body.room-3d-ready #view-camera .cam-flip svg { color: #FBF8EF !important; }
+
+/* 快门是唯一还留着的圆——那是快门本身，不是框 */
+body.room-3d-ready #view-camera #shutter {
+  width: 72px !important;
+  height: 72px !important;
+  background: rgba(251, 248, 239, .94) !important;
+  color: #14201a !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: 0 8px 26px rgba(4, 9, 6, .42) !important;
+}
+body.room-3d-ready #view-camera #shutter i,
+body.room-3d-ready #view-camera #shutter svg { color: #14201a !important; }
+
+body.room-3d-ready #view-camera .cam-hint {
+  background: transparent !important;
+  color: rgba(251, 248, 239, .88) !important;
+  text-shadow: 0 1px 8px rgba(4, 9, 6, .75);
+  font-size: 11px !important;
+  margin-top: 12px !important;
+}
+
+/* 无相机兜底：它是一段要读的说明，单独给一块玻璃，别跟着面板一起透明 */
+body.room-3d-ready #view-camera .cam-fallback {
+  margin: 0 0 10px !important;
+  padding: 12px !important;
+  background: rgba(9, 16, 12, .78) !important;
+  border: 1px solid rgba(251, 248, 239, .16) !important;
+  border-radius: 12px !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+body.room-3d-ready #view-camera .cam-fallback h3,
+body.room-3d-ready #view-camera #cam-fb-body { color: #FBF8EF !important; }
+body.room-3d-ready #view-camera .cfb-primary {
+  background: #FBF8EF !important;
+  color: #14201a !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+}
+body.room-3d-ready #view-camera .cfb-ghost {
+  background: rgba(251, 248, 239, .07) !important;
+  border: 1px solid rgba(251, 248, 239, .18) !important;
+  border-radius: 8px !important;
+  color: #FBF8EF !important;
+}
+body.room-3d-ready #view-camera .cam-loc,
+body.room-3d-ready #view-camera .cam-library,
+body.room-3d-ready #view-camera .cam-recent,
+body.room-3d-ready #view-camera .cam-album,
+body.room-3d-ready #view-camera .cam-flip,
+body.room-3d-ready #view-camera .cam-hint,
+body.room-3d-ready #view-camera .cam-strip button {
+  color: #FBF8EF !important;
+}
+/* 左下角「最近」被自己的深绿字压得几乎看不见 */
+body.room-3d-ready #view-camera .cam-recent,
+body.room-3d-ready #view-camera .cam-recent span { color: #FBF8EF !important; }
+body.room-3d-ready #view-camera .cam-recent span { opacity: .8; }
+
+/* ============================================================
+   次级页：settings / privacy / guizhou / square / print / map
+   design.css 那套「纸色页 → 浅染带 → 白卡」在这里整层换成深色三层。
+   白卡上的字是深墨（#17231F 一类），改成深卡之后必须同时改成米白，
+   否则就是"白底白字"——这些页之前正好踩了这个坑。
+   ============================================================ */
+
+/* ---------- 设置 ---------- */
+body.room-3d-ready .view .st-group {
+  background: rgba(247, 244, 234, .055) !important;
+  border: 1px solid rgba(247, 244, 234, .13) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready .view .st-group .st-row {
+  border-top: 1px solid rgba(247, 244, 234, .09) !important;
+}
+body.room-3d-ready .view .st-row .t { color: #F7F4EA !important; }
+body.room-3d-ready .view .st-row .t.danger { color: #E79A8E !important; }
+body.room-3d-ready .view .st-row .v { color: rgba(247, 244, 234, .58) !important; }
+body.room-3d-ready .view .st-row i[data-icon] { color: rgba(247, 244, 234, .55) !important; }
+body.room-3d-ready .view .st-row:active { background: rgba(247, 244, 234, .04) !important; }
+body.room-3d-ready .view .st-label { color: rgba(247, 244, 234, .45) !important; }
+body.room-3d-ready .view .st-foot,
+body.room-3d-ready .view .st-hint { color: rgba(247, 244, 234, .45) !important; }
+body.room-3d-ready .view .st-row .sw { background: rgba(247, 244, 234, .14) !important; }
+body.room-3d-ready .view .st-row .sw::after { background: #F7F4EA !important; }
+body.room-3d-ready .view .st-row .sw.on { background: #F7F4EA !important; }
+body.room-3d-ready .view .st-row .sw.on::after { background: #14201a !important; }
+
+body.room-3d-ready #settings-body .st-hero {
+  border-bottom: 1px solid rgba(247, 244, 234, .13) !important;
+}
+body.room-3d-ready #settings-body .st-hero-cell,
+body.room-3d-ready #settings-body .st-hero-cell b { color: #F7F4EA !important; }
+body.room-3d-ready #settings-body .st-hero-cell span { color: rgba(247, 244, 234, .58) !important; }
+body.room-3d-ready #settings-body .settings-intro { color: rgba(247, 244, 234, .58) !important; }
+
+/* ---------- 隐私 ---------- */
+body.room-3d-ready #privacy-body .pv-card,
+body.room-3d-ready #privacy-body button.pv-card {
+  background: rgba(247, 244, 234, .055) !important;
+  border: 1px solid rgba(247, 244, 234, .13) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  color: #F7F4EA !important;
+}
+body.room-3d-ready #privacy-body .pv-card b { color: #F7F4EA !important; }
+body.room-3d-ready #privacy-body button.pv-card > span:not(.pv-check):not(.pv-ico) {
+  color: rgba(247, 244, 234, .58) !important;
+}
+body.room-3d-ready #privacy-body .pv-card .pv-ico { color: rgba(247, 244, 234, .7) !important; }
+body.room-3d-ready #privacy-body .pv-card .pv-check {
+  background: transparent !important;
+  border: 1px solid rgba(247, 244, 234, .24) !important;
+  color: transparent !important;
+}
+body.room-3d-ready #privacy-body .pv-card.on .pv-check {
+  background: #F7F4EA !important;
+  border-color: #F7F4EA !important;
+  color: #14201a !important;
+}
+body.room-3d-ready #privacy-body .pv-card.on .pv-check i,
+body.room-3d-ready #privacy-body .pv-card.on .pv-check svg { color: #14201a !important; }
+body.room-3d-ready #privacy-body .pv-local-note { color: rgba(247, 244, 234, .58) !important; }
+body.room-3d-ready #privacy-body .pv-hint { color: rgba(247, 244, 234, .5) !important; }
+body.room-3d-ready #privacy-body .pv-empty { color: rgba(247, 244, 234, .55) !important; }
+body.room-3d-ready #privacy-body .pv-ai-note,
+body.room-3d-ready #privacy-body .pv-local-note { background: transparent !important; border: 0 !important; }
+
+/* ---------- 广场 ---------- */
+body.room-3d-ready #square-body .sq-head .brand {
+  background: rgba(247, 244, 234, .06) !important;
+  border: 1px solid rgba(247, 244, 234, .16) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #square-body .sq-head .brand b { color: #F7F4EA !important; }
+body.room-3d-ready #square-body .sq-head .brand span { color: rgba(247, 244, 234, .55) !important; }
+body.room-3d-ready #square-body .sq-empty {
+  border-color: rgba(247, 244, 234, .16) !important;
+  border-radius: 10px !important;
+  color: rgba(247, 244, 234, .55) !important;
+}
+body.room-3d-ready #square-body .sq-title { color: #F7F4EA !important; }
+body.room-3d-ready #square-body .sq-sub { color: rgba(247, 244, 234, .58) !important; }
+body.room-3d-ready #square-body .friend-card {
+  background: rgba(247, 244, 234, .055) !important;
+  border: 1px solid rgba(247, 244, 234, .13) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #square-body .friend-card b,
+body.room-3d-ready #square-body .friend-card .fd-label { color: #F7F4EA !important; }
+body.room-3d-ready #square-body .friend-card span,
+body.room-3d-ready #square-body .friend-card em { color: rgba(247, 244, 234, .52) !important; font-style: normal; }
+body.room-3d-ready #square-body .fd-input {
+  background: rgba(247, 244, 234, .07) !important;
+  border: 1px solid rgba(247, 244, 234, .16) !important;
+  color: #F7F4EA !important;
+}
+
+/* ---------- 我的贵州 ---------- */
+body.room-3d-ready #view-guizhou .gz-head {
+  background: rgba(247, 244, 234, .055) !important;
+  border: 1px solid rgba(247, 244, 234, .13) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-guizhou .gz-head-top span:first-child { color: #F7F4EA !important; }
+body.room-3d-ready #view-guizhou .gz-head-top span,
+body.room-3d-ready #view-guizhou .gz-head-sub { color: rgba(247, 244, 234, .58) !important; }
+body.room-3d-ready #view-guizhou .gz-bar { background: rgba(247, 244, 234, .13) !important; }
+body.room-3d-ready #view-guizhou .gz-bar i { background: #F7F4EA !important; }
+body.room-3d-ready #view-guizhou .gz-list {
+  background: rgba(247, 244, 234, .055) !important;
+  border: 1px solid rgba(247, 244, 234, .13) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-guizhou .gz-row { border-bottom: 1px solid rgba(247, 244, 234, .09) !important; }
+body.room-3d-ready #view-guizhou .gz-row b { color: #F7F4EA !important; }
+body.room-3d-ready #view-guizhou .gz-row span { color: rgba(247, 244, 234, .5) !important; }
+body.room-3d-ready #view-guizhou .gz-row .gz-dot { background: rgba(247, 244, 234, .22) !important; }
+body.room-3d-ready #view-guizhou .gz-atlas-item {
+  background: rgba(247, 244, 234, .055) !important;
+  border: 1px solid rgba(247, 244, 234, .13) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-guizhou .gz-atlas-item b { color: #F7F4EA !important; }
+body.room-3d-ready #view-guizhou .gz-atlas-item span,
+body.room-3d-ready #view-guizhou .gz-atlas-item em {
+  color: rgba(247, 244, 234, .52) !important;
+  font-style: normal;
+}
+body.room-3d-ready #view-guizhou .gz-atlas-item.soon {
+  background: rgba(247, 244, 234, .03) !important;
+  opacity: .58 !important;
+}
+body.room-3d-ready #view-guizhou .gz-soon { color: rgba(247, 244, 234, .45) !important; }
+
+/* ---------- 打印 ---------- */
+body.room-3d-ready #print-body .print-card {
+  background: rgba(247, 244, 234, .055) !important;
+  border: 1px solid rgba(247, 244, 234, .13) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #print-body .pc-ico {
+  background: rgba(247, 244, 234, .08) !important;
+  color: #F7F4EA !important;
+  border-radius: 8px !important;
+}
+body.room-3d-ready #print-body .pc-text b { color: #F7F4EA !important; }
+body.room-3d-ready #print-body .pc-text span { color: rgba(247, 244, 234, .55) !important; }
+body.room-3d-ready #print-body #print-out p { color: rgba(247, 244, 234, .5) !important; }
+body.room-3d-ready #view-print .book-top .back {
+  width: 34px !important;
+  height: 34px !important;
+  background: rgba(247, 244, 234, .06) !important;
+  border: 1px solid rgba(247, 244, 234, .16) !important;
+  border-radius: 6px !important;
+  color: #F7F4EA !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-print .book-top .back i,
+body.room-3d-ready #view-print .book-top .back svg { color: #F7F4EA !important; }
+body.room-3d-ready #view-print .book-top b { color: #F7F4EA !important; }
+
+/* ---------- 旅行地图 ---------- */body.room-3d-ready #view-map .pv-wrap {
+  background: #0d1712 !important;
+  border: 1px solid rgba(247, 244, 234, .13) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-map .pv-modes b {
+  background: rgba(247, 244, 234, .07) !important;
+  border: 1px solid rgba(247, 244, 234, .14) !important;
+  color: rgba(247, 244, 234, .72) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-map .pv-modes b.on {
+  background: #F7F4EA !important;
+  border-color: #F7F4EA !important;
+  border-radius: 6px !important;
+  color: #14201a !important;
+}
+body.room-3d-ready #view-map .map-stats { color: #F7F4EA !important; }
+body.room-3d-ready #view-map .pv-legend,
+body.room-3d-ready #view-map .pv-legend span { color: rgba(247, 244, 234, .55) !important; }
+body.room-3d-ready #view-map .map-empty {
+  background: rgba(247, 244, 234, .04) !important;
+  border: 1px solid rgba(247, 244, 234, .13) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+body.room-3d-ready #view-map .map-empty b { color: #F7F4EA !important; }
+body.room-3d-ready #view-map .map-empty p,
+body.room-3d-ready #view-map .map-empty span { color: rgba(247, 244, 234, .55) !important; }
+body.room-3d-ready #view-map .map-empty i[data-icon] { color: rgba(247, 244, 234, .35) !important; }
+
+/* ---------- 引导页：只在首启动出现一次，但底色已经是深的，字与圆点要跟上 ---------- */
+body.room-3d-ready #view-onboarding { background: radial-gradient(130% 80% at 50% -8%, #1c2c23 0%, #0e1712 52%, #070b09 100%) !important; }
+body.room-3d-ready #view-onboarding .ob-stage h1 { color: #F7F4EA !important; }
+body.room-3d-ready #view-onboarding .ob-stage p { color: rgba(247, 244, 234, .6) !important; }
+body.room-3d-ready #view-onboarding .ob-stage p b { color: #F7F4EA !important; }
+body.room-3d-ready #view-onboarding .ob-chips span {
+  background: rgba(247, 244, 234, .07) !important;
+  border: 1px solid rgba(247, 244, 234, .16) !important;
+  box-shadow: none !important;
+  color: #F7F4EA !important;
+  border-radius: 6px !important;
+}
+body.room-3d-ready #view-onboarding .ob-chips .ico { color: #F7F4EA !important; opacity: .7; }
+body.room-3d-ready #view-onboarding .ob-chips span i,
+body.room-3d-ready #view-onboarding .ob-chips span b { color: #F7F4EA !important; }
+body.room-3d-ready #view-onboarding .ob-dots i { background: rgba(247, 244, 234, .18) !important; }
+body.room-3d-ready #view-onboarding .ob-dots i.on { background: #F7F4EA !important; }
+body.room-3d-ready #view-onboarding .ob-skip { color: rgba(247, 244, 234, .6) !important; }
+
+/* 引导页盖在 3D 房间上时，房间自己的浮层（左上角房名、右上角工具）要收起，
+   否则"跳过"会被"开启音乐"压住。 */
+body:has(#view-onboarding.active) .room-identity,
+body:has(#view-onboarding.active) .room-tools,
+body:has(#view-onboarding.active) .room-space-copy { display: none !important; }
+
+
+
+/* 票务外呼（深色皮肤）：主按钮是米白实心，字压深；次按钮细线玻璃 */
+body.room-3d-ready .xp-buy-main,
+body.room-3d-ready .trip-buy-main {
+  background: #F7F4EA !important;
+  border-color: #F7F4EA !important;
+  color: #14201a !important;
+}
+body.room-3d-ready .xp-buy-alt,
+body.room-3d-ready .trip-buy-alt {
+  background: rgba(247, 244, 234, .06) !important;
+  border: 1px solid rgba(247, 244, 234, .26) !important;
+  color: #F7F4EA !important;
+}
+
+/* ---------- 旅行广场：真信息流 ----------
+   深色皮肤：卡片是细线玻璃，不加投影；推广位用虚线边和「推广」小标，与游记区分开。 */
+body.room-3d-ready #square-body .cm-filters {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px;
+}
+body.room-3d-ready #square-body .cm-chip {
+  min-height: 30px; padding: 0 14px;
+  border: 1px solid rgba(247, 244, 234, .16);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(247, 244, 234, .66);
+  font-family: inherit; font-size: 12px;
+  cursor: pointer;
+}
+body.room-3d-ready #square-body .cm-chip.on {
+  border-color: rgba(247, 244, 234, .74);
+  color: #F7F4EA;
+  background: rgba(247, 244, 234, .10);
+}
+body.room-3d-ready #square-body .cm-chip-go {
+  margin-left: auto;
+  border-color: #F7F4EA; background: #F7F4EA; color: #14201a; font-weight: 600;
+}
+
+body.room-3d-ready #square-body .cm-card {
+  display: flex; gap: 12px; align-items: stretch;
+  margin-bottom: 10px; padding: 10px;
+  border: 1px solid rgba(247, 244, 234, .13);
+  border-radius: 6px;
+  background: rgba(247, 244, 234, .055);
+  cursor: pointer;
+}
+body.room-3d-ready #square-body .cm-cover {
+  flex: 0 0 84px; height: 84px;
+  border-radius: 4px;
+  background-size: cover; background-position: center;
+  background-color: rgba(247, 244, 234, .10);
+}
+body.room-3d-ready #square-body .cm-cover-plain {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; color: rgba(247, 244, 234, .34);
+  background: linear-gradient(150deg, rgba(247, 244, 234, .14), rgba(247, 244, 234, .04));
+}
+body.room-3d-ready #square-body .cm-card-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+body.room-3d-ready #square-body .cm-card-body b { font-size: 14px; color: #F7F4EA; }
+body.room-3d-ready #square-body .cm-card-body p { margin: 0; font-size: 12px; color: rgba(247, 244, 234, .62); line-height: 1.5; }
+body.room-3d-ready #square-body .cm-meta {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto;
+  font-size: 11px; color: rgba(247, 244, 234, .42);
+}
+body.room-3d-ready #square-body .cm-likes { margin-left: auto; color: rgba(247, 244, 234, .58); }
+
+body.room-3d-ready #square-body .cm-promo {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-bottom: 10px; padding: 10px 12px;
+  border: 1px dashed rgba(247, 244, 234, .22);
+  border-radius: 6px;
+  background: rgba(247, 244, 234, .02);
+}
+body.room-3d-ready #square-body .cm-promo-tag {
+  flex: 0 0 auto; padding: 2px 6px;
+  border: 1px solid rgba(247, 244, 234, .3);
+  border-radius: 2px;
+  font-size: 10px; letter-spacing: .12em; color: rgba(247, 244, 234, .62);
+}
+body.room-3d-ready #square-body .cm-promo-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+body.room-3d-ready #square-body .cm-promo-main b { font-size: 13px; color: #F7F4EA; }
+body.room-3d-ready #square-body .cm-promo-main span { font-size: 11.5px; color: rgba(247, 244, 234, .55); }
+body.room-3d-ready #square-body .cm-promo-main em { font-size: 10.5px; font-style: normal; color: rgba(247, 244, 234, .38); }
+body.room-3d-ready #square-body .cm-promo-go {
+  margin-left: auto; align-self: center; flex: 0 0 auto;
+  padding: 0 12px; min-height: 28px; line-height: 28px;
+  border: 1px solid rgba(247, 244, 234, .26); border-radius: 999px;
+  font-size: 11.5px; color: #F7F4EA; text-decoration: none;
+}
+
+body.room-3d-ready #square-body .cm-empty {
+  margin: 18px 0; padding: 22px 18px;
+  border: 1px solid rgba(247, 244, 234, .12);
+  border-radius: 6px; text-align: center;
+  background: rgba(247, 244, 234, .04);
+}
+body.room-3d-ready #square-body .cm-empty p { margin: 0 0 6px; font-size: 14px; color: #F7F4EA; }
+body.room-3d-ready #square-body .cm-empty span { font-size: 12px; color: rgba(247, 244, 234, .56); }
+body.room-3d-ready #square-body .cm-empty-go {
+  margin-top: 14px; min-height: 32px; padding: 0 16px;
+  border: 1px solid #F7F4EA; border-radius: 999px;
+  background: #F7F4EA; color: #14201a;
+  font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+body.room-3d-ready #square-body .cm-more {
+  width: 100%; margin: 6px 0 18px; min-height: 36px;
+  border: 1px solid rgba(247, 244, 234, .2); border-radius: 999px;
+  background: transparent; color: rgba(247, 244, 234, .72);
+  font-family: inherit; font-size: 12.5px; cursor: pointer;
+}
+body.room-3d-ready #square-body .cm-merchant {
+  display: flex; flex-direction: column; gap: 6px;
+  margin: 26px 0 8px; padding: 14px 16px;
+  border-top: 1px solid rgba(247, 244, 234, .12);
+}
+body.room-3d-ready #square-body .cm-merchant b { font-size: 13px; color: #F7F4EA; }
+body.room-3d-ready #square-body .cm-merchant span { font-size: 11.5px; color: rgba(247, 244, 234, .52); line-height: 1.6; }
+body.room-3d-ready #square-body .cm-merchant button {
+  align-self: flex-start; margin-top: 4px; min-height: 30px; padding: 0 14px;
+  border: 1px solid rgba(247, 244, 234, .26); border-radius: 999px;
+  background: transparent; color: #F7F4EA; font-family: inherit; font-size: 12px; cursor: pointer;
+}
+
+/* 详情页 */
+body.room-3d-ready #square-body .cm-bar {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 6px;
+}
+body.room-3d-ready #square-body .cm-back {
+  min-height: 30px; padding: 0 12px;
+  border: 1px solid rgba(247, 244, 234, .2); border-radius: 999px;
+  background: transparent; color: #F7F4EA;
+  font-family: inherit; font-size: 12px; cursor: pointer;
+}
+body.room-3d-ready #square-body .cm-bar-meta { font-size: 11.5px; color: rgba(247, 244, 234, .48); }
+body.room-3d-ready #square-body .cm-title { margin: 10px 0 4px; font-size: 20px; color: #F7F4EA; letter-spacing: .01em; }
+body.room-3d-ready #square-body .cm-sub { font-size: 12px; color: rgba(247, 244, 234, .52); }
+body.room-3d-ready #square-body .cm-summary { margin: 12px 0 0; font-size: 13px; line-height: 1.7; color: rgba(247, 244, 234, .74); }
+body.room-3d-ready #square-body .cm-plan {
+  margin: 18px 0; padding: 14px 0;
+  border-top: 1px solid rgba(247, 244, 234, .12);
+  border-bottom: 1px solid rgba(247, 244, 234, .12);
+}
+body.room-3d-ready #square-body .cm-plan h3 { margin: 0 0 10px; font-size: 13px; color: rgba(247, 244, 234, .58); font-weight: 500; letter-spacing: .08em; }
+body.room-3d-ready #square-body .cm-day { margin-bottom: 14px; }
+body.room-3d-ready #square-body .cm-day h4 { margin: 0 0 8px; font-size: 13px; color: #F7F4EA; }
+body.room-3d-ready #square-body .cm-stop { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; font-size: 12.5px; }
+body.room-3d-ready #square-body .cm-stop b { flex: 0 0 42px; font-weight: 500; color: rgba(247, 244, 234, .42); }
+body.room-3d-ready #square-body .cm-stop span { color: rgba(247, 244, 234, .82); }
+body.room-3d-ready #square-body .cm-stop em { font-style: normal; color: rgba(247, 244, 234, .44); font-size: 11.5px; }
+body.room-3d-ready #square-body .cm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+body.room-3d-ready #square-body .cm-main {
+  min-height: 38px; padding: 0 18px;
+  border: 1px solid #F7F4EA; border-radius: 999px;
+  background: #F7F4EA; color: #14201a;
+  font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+body.room-3d-ready #square-body .cm-alt {
+  min-height: 38px; padding: 0 16px;
+  border: 1px solid rgba(247, 244, 234, .24); border-radius: 999px;
+  background: transparent; color: #F7F4EA;
+  font-family: inherit; font-size: 12.5px; cursor: pointer;
+}
+body.room-3d-ready #square-body .cm-danger { border-color: rgba(214, 120, 96, .5); color: #E9A38C; }
+body.room-3d-ready #square-body .cm-note { margin: 12px 0 0; font-size: 11px; line-height: 1.6; color: rgba(247, 244, 234, .4); }
+
+/* 表单 */
+body.room-3d-ready #square-body .cm-form { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+body.room-3d-ready #square-body .cm-form label {
+  display: flex; flex-direction: column; gap: 6px;
+  font-size: 12px; color: rgba(247, 244, 234, .56);
+}
+body.room-3d-ready #square-body .cm-form input,
+body.room-3d-ready #square-body .cm-form select,
+body.room-3d-ready #square-body .cm-form textarea {
+  padding: 9px 12px;
+  border: 1px solid rgba(247, 244, 234, .18);
+  border-radius: 6px;
+  background: rgba(247, 244, 234, .05);
+  color: #F7F4EA;
+  font-family: inherit; font-size: 13px;
+}
+body.room-3d-ready #square-body .cm-form select option { background: #14201a; color: #F7F4EA; }
+body.room-3d-ready #square-body .cm-form textarea { resize: vertical; }
+
+body.room-3d-ready #square-body .cm-merchant-row {
+  display: flex; gap: 10px; align-items: flex-start;
+  margin-bottom: 8px; padding: 10px 12px;
+  border: 1px solid rgba(247, 244, 234, .13); border-radius: 6px;
+  background: rgba(247, 244, 234, .05);
+}
+body.room-3d-ready #square-body .cm-merchant-row-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+body.room-3d-ready #square-body .cm-merchant-row-main b { font-size: 13px; color: #F7F4EA; }
+body.room-3d-ready #square-body .cm-merchant-row-main span { font-size: 11.5px; color: rgba(247, 244, 234, .52); }
+body.room-3d-ready #square-body .cm-merchant-row-main em { font-size: 11.5px; font-style: normal; color: rgba(247, 244, 234, .42); }
+body.room-3d-ready #square-body .cm-merchant-row-side { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+body.room-3d-ready #square-body .cm-merchant-status { font-size: 11px; color: rgba(247, 244, 234, .62); }
+body.room-3d-ready #square-body .cm-merchant-status.st-approved { color: #A8C6A0; }
+body.room-3d-ready #square-body .cm-merchant-row-side button {
+  min-height: 26px; padding: 0 10px;
+  border: 1px solid rgba(247, 244, 234, .26); border-radius: 999px;
+  background: transparent; color: #F7F4EA; font-family: inherit; font-size: 11px; cursor: pointer;
+}
+
+/* ---------- 城市档案（重游回忆录） ----------
+   行程页顶部一张入口，点开是全屏档案：来过几次、几次分别在什么时候、去过哪些地方、
+   这次还没去的有哪些。整页是深玻璃，不做白卡。 */
+body.room-3d-ready .ca-entry {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; margin: 0 0 14px; padding: 12px 14px;
+  border: 1px solid rgba(247, 244, 234, .16);
+  border-radius: 6px;
+  background: rgba(247, 244, 234, .07);
+  font-family: inherit; text-align: left; cursor: pointer;
+}
+body.room-3d-ready .ca-entry-main { display: flex; flex-direction: column; gap: 3px; }
+body.room-3d-ready .ca-entry-main b { font-size: 14px; color: #F7F4EA; }
+body.room-3d-ready .ca-entry-main span { font-size: 11.5px; color: rgba(247, 244, 234, .52); }
+body.room-3d-ready .ca-entry i { margin-left: auto; color: rgba(247, 244, 234, .5); }
+
+.ca-mask {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(4, 8, 6, .72);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.ca-sheet {
+  width: min(420px, 100%);
+  max-height: 88vh; overflow-y: auto;
+  padding: 16px 20px 28px;
+  border-radius: 14px 14px 0 0;
+  background: #0b1410;
+  border: 1px solid rgba(247, 244, 234, .14);
+  border-bottom: 0;
+}
+.ca-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.ca-back {
+  min-height: 30px; padding: 0 12px;
+  border: 1px solid rgba(247, 244, 234, .2); border-radius: 999px;
+  background: transparent; color: #F7F4EA;
+  font-family: inherit; font-size: 12px; cursor: pointer;
+}
+.ca-head-city { font-size: 12px; letter-spacing: .14em; color: rgba(247, 244, 234, .48); }
+.ca-title { margin: 6px 0 12px; font-size: 21px; color: #F7F4EA; letter-spacing: .01em; }
+.ca-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+.ca-stats div {
+  padding: 10px; border: 1px solid rgba(247, 244, 234, .12); border-radius: 6px;
+  background: rgba(247, 244, 234, .05); text-align: center;
+}
+.ca-stats b { display: block; font-size: 19px; color: #F7F4EA; }
+.ca-stats span { font-size: 11px; color: rgba(247, 244, 234, .48); }
+.ca-h { margin: 18px 0 8px; font-size: 12.5px; font-weight: 500; letter-spacing: .1em; color: rgba(247, 244, 234, .58); }
+.ca-visit { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-bottom: 1px solid rgba(247, 244, 234, .08); }
+.ca-visit b { font-size: 12.5px; color: #F7F4EA; }
+.ca-visit span { font-size: 12px; color: rgba(247, 244, 234, .62); }
+.ca-visit em { font-size: 11.5px; font-style: normal; color: rgba(247, 244, 234, .42); }
+.ca-places { display: flex; flex-wrap: wrap; gap: 6px; }
+.ca-place {
+  padding: 5px 10px;
+  border: 1px solid rgba(247, 244, 234, .16); border-radius: 999px;
+  font-size: 11.5px; color: rgba(247, 244, 234, .74);
+}
+.ca-place-repeat { border-color: rgba(196, 165, 106, .4); color: #E4CBA0; }
+.ca-recs { display: flex; flex-direction: column; gap: 6px; }
+.ca-rec {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 9px 12px;
+  border: 1px solid rgba(247, 244, 234, .13); border-radius: 6px;
+  background: rgba(247, 244, 234, .04);
+  text-decoration: none;
+}
+.ca-rec b { font-size: 13px; color: #F7F4EA; }
+.ca-rec span { font-size: 11.5px; color: rgba(247, 244, 234, .5); }
+.ca-empty-line { margin: 4px 0; font-size: 12px; color: rgba(247, 244, 234, .44); }
+.ca-note { margin: 18px 0 0; font-size: 10.5px; line-height: 1.6; color: rgba(247, 244, 234, .36); }
+
+/* 探索结果头与卡片：深色下不能留白底（sticky 头原来是纸色，字又是米白，等于白底白字） */
+body.room-3d-ready #explore-body .xp-result-head {
+  background: #0b1410 !important;
+  border-bottom: 1px solid rgba(247, 244, 234, .1) !important;
+}
+body.room-3d-ready #explore-body .xp-result-head .xr-text b { color: #F7F4EA !important; }
+body.room-3d-ready #explore-body .xp-result-head .xr-text span { color: rgba(247, 244, 234, .58) !important; }
+body.room-3d-ready #explore-body .xp-card-body h4 { color: #F7F4EA !important; }
+body.room-3d-ready #explore-body .xp-card-body p { color: rgba(247, 244, 234, .62) !important; }
+body.room-3d-ready #explore-body .xp-card-body .xp-card-desc { color: rgba(247, 244, 234, .48) !important; }
+body.room-3d-ready #explore-body .xp-card h4 + p + p { color: rgba(247, 244, 234, .78) !important; }
+
+
+/* 探索结果里的推广位：和游记明显区分，标「推广」 */
+body.room-3d-ready .xp-promo { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 4px; padding: 12px 14px; border: 1px solid rgba(255,199,96,.28); border-radius: 14px; background: rgba(255,199,96,.06); }
+body.room-3d-ready .xp-promo-tag { flex: 0 0 auto; margin-top: 1px; padding: 1px 7px; border-radius: 5px; border: 1px solid rgba(255,199,96,.5); color: #FFC760; font-size: 11px; letter-spacing: .04em; }
+body.room-3d-ready .xp-promo-main { flex: 1 1 auto; min-width: 0; }
+body.room-3d-ready .xp-promo-main b { display: block; color: #F7F4EA; font-size: 14.5px; }
+body.room-3d-ready .xp-promo-main span { display: block; margin-top: 3px; color: rgba(247,244,234,.56); font-size: 12.5px; line-height: 1.5; }
+body.room-3d-ready .xp-promo-go { flex: 0 0 auto; align-self: center; padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255,199,96,.44); color: #FFC760; font-size: 12.5px; text-decoration: none; white-space: nowrap; }
+
+/* 商家区按钮组 + 投放数据看板 */
+body.room-3d-ready .cm-merchant-acts { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+body.room-3d-ready .cm-ghost { border: 1px solid rgba(247,244,234,.18) !important; background: transparent !important; color: rgba(247,244,234,.82) !important; }
+body.room-3d-ready .cm-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 10px; }
+body.room-3d-ready .cm-stats > div { padding: 16px 14px; border: 1px solid rgba(247,244,234,.12); border-radius: 14px; background: rgba(247,244,234,.04); }
+body.room-3d-ready .cm-stats b { display: block; color: #F7F4EA; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+body.room-3d-ready .cm-stats span { display: block; margin-top: 4px; color: rgba(247,244,234,.46); font-size: 12px; }
+body.room-3d-ready .cm-stats-line { margin: 6px 0 4px; color: rgba(247,244,234,.56); font-size: 12.5px; }
+body.room-3d-ready .cm-stats-block { margin-top: 18px; }
+body.room-3d-ready .cm-stats-block h3 { margin: 0 0 8px; color: rgba(247,244,234,.72); font-size: 13px; font-weight: 500; letter-spacing: .04em; }
+body.room-3d-ready .cm-stats-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(247,244,234,.08); color: rgba(247,244,234,.78); font-size: 13.5px; }
+body.room-3d-ready .cm-stats-row b { color: #FFC760; font-weight: 600; }
+
+/* 广场/商家表单：底部导航会盖住最后一屏，留出安全边距 */
+body.room-3d-ready #square-body { padding-bottom: 108px !important; }
+
+/* 结果头右上的「加入行程」是纸色实心，深色下必须压深字，否则白底白字 */
+body.room-3d-ready #explore-body .xp-result-head .xr-cta { background: #F7F4EA !important; color: #0b1410 !important; border-color: transparent !important; }
+body.room-3d-ready #explore-body .xp-result-head .xr-btn { color: rgba(247,244,234,.86) !important; border-color: rgba(247,244,234,.24) !important; background: transparent !important; }
+
+/* 底部 dock 原来是一块纸色浮条，深色下会把按钮区糊成白带 */
+body.room-3d-ready #explore-body .xp-dock { background: rgba(11,20,16,.88) !important; border-color: rgba(247,244,234,.1) !important; box-shadow: 0 -18px 40px rgba(0,0,0,.5) !important; }
+
+/* 行程底部「导航」是米白主按钮，深色皮肤下必须压深字，否则白底白字成空块 */
+body.room-3d-ready .trip-dock-primary { background: #F7F4EA !important; color: #0b1410 !important; border-color: transparent !important; }
+body.room-3d-ready .trip-dock .trip-dock-primary svg { fill: #0b1410 !important; stroke: #0b1410 !important; }
+body.room-3d-ready .trip-dock .trip-dock-btn { color: rgba(247,244,234,.86) !important; }
+
+/* 图标跟着按钮颜色走，别再写死 fill/stroke，会把 compass 这类描线图标糊成实心块 */
+body.room-3d-ready .trip-dock .trip-dock-primary i, body.room-3d-ready .trip-dock .trip-dock-primary svg { color: #0b1410 !important; fill: currentColor !important; stroke: none !important; }
+
+/* 上面那条 `.trip-dock *{color:米白}` 会把主按钮连字带图标刷白，主按钮单独压深 */
+body.room-3d-ready #view-trips .trip-dock .trip-dock-primary,
+body.room-3d-ready #view-trips .trip-dock .trip-dock-primary * { color: #0b1410 !important; fill: currentColor !important; stroke: none !important; }
+
+/* lucide 是描线图标：主按钮里必须给描边、留空填充，否则 compass 会糊成一个黑点 */
+body.room-3d-ready #view-trips .trip-dock .trip-dock-primary svg { fill: none !important; stroke: #0b1410 !important; stroke-width: 2 !important; }
+
+/* ----- 广场卡片重排：大封面、统一圆角、城市胶囊、推广同卡型 ----- */
+body.room-3d-ready #square-body .cm-card {
+  gap: 14px; padding: 12px; align-items: center;
+  border-radius: 16px;
+  border: 1px solid rgba(247,244,234,.10);
+  background: linear-gradient(160deg, rgba(247,244,234,.075), rgba(247,244,234,.032));
+  box-shadow: 0 10px 28px rgba(0,0,0,.22);
+  transition: transform .18s ease, border-color .18s ease;
+}
+body.room-3d-ready #square-body .cm-card:active { transform: scale(.985); border-color: rgba(247,244,234,.22); }
+body.room-3d-ready #square-body .cm-cover {
+  flex: 0 0 104px; height: 104px; border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.34);
+}
+body.room-3d-ready #square-body .cm-cover-plain { font-size: 40px; letter-spacing: .06em; color: rgba(247,244,234,.42); }
+body.room-3d-ready #square-body .cm-card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+body.room-3d-ready #square-body .cm-city {
+  padding: 1px 8px; border-radius: 999px;
+  border: 1px solid rgba(255,199,96,.38);
+  color: #FFC760; font-size: 11px;
+}
+body.room-3d-ready #square-body .cm-days { color: rgba(247,244,234,.44); font-size: 11px; }
+body.room-3d-ready #square-body .cm-card-body b { font-size: 16px; line-height: 1.35; }
+body.room-3d-ready #square-body .cm-card-body p { font-size: 12.5px; color: rgba(247,244,234,.6); }
+body.room-3d-ready #square-body .cm-meta { font-size: 11px; color: rgba(247,244,234,.42); }
+
+body.room-3d-ready #square-body .cm-cities {
+  display: flex; gap: 8px; margin: 2px 0 14px; overflow-x: auto; scrollbar-width: none;
+}
+body.room-3d-ready #square-body .cm-cities::-webkit-scrollbar { display: none; }
+body.room-3d-ready #square-body .cm-city-chip {
+  flex: 0 0 auto; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid rgba(247,244,234,.10);
+  background: rgba(247,244,234,.05);
+  color: rgba(247,244,234,.8); font-family: inherit; font-size: 12px; cursor: pointer;
+}
+
+body.room-3d-ready #square-body .cm-promo {
+  border: 1px solid rgba(247,244,234,.10) !important;
+  border-left: 3px solid rgba(255,199,96,.72) !important;
+  border-radius: 16px !important;
+  background: rgba(255,199,96,.05) !important;
+  padding: 12px 14px !important;
+}
+
+/* 城市行在 flex 列里 overflow 容器会被算成 0 高，给个确定高度 */
+body.room-3d-ready #square-body .cm-cities { height: 30px; min-height: 30px; align-items: center; }
+
+/* =====================================================================
+   旅行广场 · 小红书式浅色版
+   深色是房间的语言，旅行广场是「翻别人的旅行」的地方，得亮、得白。
+   只作用于 #view-square，其他页仍然是深色房间，互不干扰。
+   ===================================================================== */
+body.room-3d-ready #view-square.active { background: #F7F6F3 !important; padding-bottom: 0 !important; }
+body.room-3d-ready #view-square.active #square-body {
+  padding: 10px 14px 118px !important;
+  background: #F7F6F3 !important;
+  color: #1A1A1A;
+}
+
+/* 顶部：标题 + 红色发布 */
+#view-square #square-body .cm-top {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 12px; padding: 10px 2px 12px;
+}
+#view-square #square-body .cm-h1 {
+  margin: 0; font-size: 27px; line-height: 1.1; font-weight: 800;
+  letter-spacing: -0.02em; color: #171717;
+}
+#view-square #square-body .cm-h1-sub {
+  margin: 6px 0 0; font-size: 12px; color: #A6A29A; letter-spacing: .01em;
+}
+#view-square #square-body .cm-publish {
+  flex: 0 0 auto; height: 34px; padding: 0 18px;
+  border: 0; border-radius: 17px;
+  background: #FF2E4D; color: #fff;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  box-shadow: 0 8px 18px rgba(255, 46, 77, .26);
+  cursor: pointer;
+}
+#view-square #square-body .cm-publish:active { transform: scale(.96); }
+
+/* 分段页签：推荐 / 我的城市 */
+#view-square #square-body .cm-tabs {
+  display: flex; gap: 24px; margin: 2px 0 12px;
+  border-bottom: 1px solid #EDEAE4;
+}
+#view-square #square-body .cm-tab {
+  position: relative; padding: 6px 0 9px; border: 0; background: transparent;
+  font-family: inherit; font-size: 15px; color: #A6A29A; cursor: pointer;
+}
+#view-square #square-body .cm-tab.on { color: #171717; font-weight: 700; }
+#view-square #square-body .cm-tab.on::after {
+  content: ""; position: absolute; left: 50%; bottom: -1px;
+  width: 20px; height: 3px; margin-left: -10px;
+  border-radius: 2px; background: #171717;
+}
+
+/* 城市快捷 */
+#view-square #square-body .cm-cities {
+  display: flex; gap: 7px; height: 30px; min-height: 30px;
+  margin: 0 0 14px; overflow-x: auto; align-items: center;
+  scrollbar-width: none;
+}
+#view-square #square-body .cm-cities::-webkit-scrollbar { display: none; }
+#view-square #square-body .cm-city-chip {
+  flex: 0 0 auto; height: 26px; padding: 0 11px;
+  border: 1px solid #E9E5DE; border-radius: 999px;
+  background: #fff; color: #6E6B66;
+  font-family: inherit; font-size: 12px; cursor: pointer;
+}
+#view-square #square-body .cm-city-chip:active { background: #F1EEE8; }
+
+/* 瀑布流：两列 */
+#view-square #square-body .cm-feed { column-count: 2; column-gap: 10px; }
+#view-square #square-body .cm-card {
+  display: block; break-inside: avoid; -webkit-column-break-inside: avoid;
+  margin: 0 0 10px; padding: 0; overflow: hidden;
+  border: 1px solid #F0EDE7; border-radius: 14px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(23, 23, 23, .05);
+  cursor: pointer;
+}
+#view-square #square-body .cm-card:active { transform: scale(.985); }
+#view-square #square-body .cm-cover {
+  position: relative; width: 100%; height: auto;
+  border-radius: 0; box-shadow: none;
+  background-color: #EFEBE3; background-size: cover; background-position: center;
+  aspect-ratio: 1 / 1;
+}
+#view-square #square-body .cm-feed > .cm-card:nth-child(3n + 1) .cm-cover { aspect-ratio: 3 / 4; }
+#view-square #square-body .cm-feed > .cm-card:nth-child(3n + 3) .cm-cover { aspect-ratio: 4 / 5; }
+#view-square #square-body .cm-cover-plain {
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(150deg, #EFE9DE, #DFD6C6); color: #B7AE9D;
+  font-size: 44px; font-weight: 300; letter-spacing: .04em;
+}
+#view-square #square-body .cm-badge {
+  position: absolute; left: 8px; bottom: 8px;
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, .93); color: #3B3B3B;
+  font-size: 10px; font-style: normal; letter-spacing: .02em;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .10);
+}
+#view-square #square-body .cm-card-body {
+  display: block; padding: 9px 10px 10px; min-width: 0;
+}
+#view-square #square-body .cm-card-title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0; font-size: 13.5px; line-height: 1.42; font-weight: 600; color: #1A1A1A;
+}
+#view-square #square-body .cm-card-desc {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: #9A958C;
+}
+#view-square #square-body .cm-card-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 6px; margin-top: 9px;
+}
+#view-square #square-body .cm-author {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-width: 0; font-size: 10.5px; color: #A6A29A;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#view-square #square-body .cm-author i {
+  flex: 0 0 auto; display: grid; place-items: center;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #F1EEE8; color: #8C887F; font-size: 9px; font-style: normal;
+}
+#view-square #square-body .cm-likes { flex: 0 0 auto; font-size: 10.5px; color: #B4B0A8; }
+#view-square #square-body .cm-likes.on { color: #FF2E4D; }
+
+/* 推广卡：同一套卡型，只多一个「推广」小标和一条浅金边 */
+#view-square #square-body .cm-card-promo {
+  padding: 12px 12px 11px;
+  background: #FFFDF8; border-color: #F3E8D2;
+  box-shadow: 0 1px 3px rgba(201, 160, 90, .10);
+}
+#view-square #square-body .cm-promo-tag {
+  display: inline-block; margin: 0 0 7px; padding: 1px 6px;
+  border-radius: 4px; background: #FFF2E2; color: #C08944;
+  font-size: 9.5px; letter-spacing: .04em;
+  border: 0;
+}
+#view-square #square-body .cm-promo-go {
+  flex: 0 0 auto; font-size: 11px; font-weight: 600;
+  color: #FF2E4D; text-decoration: none;
+}
+#view-square #square-body .cm-promo-go.is-dim { color: #C4BFB6; font-weight: 400; }
+
+/* 空态 / 加载 / 更多 */
+#view-square #square-body .cm-empty {
+  margin: 6px 0 10px; padding: 26px 16px; text-align: center;
+  border: 1px solid #F0EDE7; border-radius: 14px; background: #fff;
+}
+#view-square #square-body .cm-empty p { margin: 0; font-size: 14px; font-weight: 600; color: #3B3B3B; }
+#view-square #square-body .cm-empty span { display: block; margin-top: 6px; font-size: 11.5px; color: #A6A29A; line-height: 1.6; }
+#view-square #square-body .cm-empty-go {
+  margin-top: 14px; height: 34px; padding: 0 18px; border: 0; border-radius: 17px;
+  background: #FF2E4D; color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 600;
+}
+#view-square #square-body .ai-skeleton { background: linear-gradient(90deg, #F1EEE8, #FAF8F4, #F1EEE8) !important; border-radius: 12px !important; }
+#view-square #square-body .cm-more {
+  display: block; width: 100%; height: 40px; margin-top: 4px;
+  border: 1px solid #E9E5DE; border-radius: 20px;
+  background: #fff; color: #6E6B66;
+  font-family: inherit; font-size: 12.5px;
+}
+
+/* ---------- 详情页 ---------- */
+#view-square #square-body .cm-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 6px 0 10px; border: 0;
+}
+#view-square #square-body .cm-back {
+  height: 30px; padding: 0 13px;
+  border: 1px solid #E7E2DA; border-radius: 999px;
+  background: #fff; color: #4A4A4A;
+  font-family: inherit; font-size: 12px; cursor: pointer;
+}
+#view-square #square-body .cm-bar-meta { font-size: 11px; color: #A6A29A; }
+#view-square #square-body .cm-title {
+  margin: 6px 0 6px; font-size: 22px; line-height: 1.35; font-weight: 800;
+  letter-spacing: -0.01em; color: #171717;
+}
+#view-square #square-body .cm-sub { font-size: 11.5px; color: #A6A29A; }
+#view-square #square-body .cm-summary {
+  margin: 10px 0 0; font-size: 13px; line-height: 1.7; color: #5E5A54;
+}
+#view-square #square-body .cm-plan {
+  margin-top: 14px; padding: 14px; border-radius: 14px;
+  background: #fff; border: 1px solid #F0EDE7;
+}
+#view-square #square-body .cm-plan h3 {
+  margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .05em; color: #8C887F;
+}
+#view-square #square-body .cm-day { padding-top: 8px; }
+#view-square #square-body .cm-day h4 {
+  margin: 8px 0 4px; font-size: 12.5px; font-weight: 700; color: #1A1A1A;
+}
+#view-square #square-body .cm-stop {
+  display: flex; gap: 10px; align-items: baseline;
+  padding: 6px 0; border-bottom: 1px solid #F6F3EE;
+  font-size: 12.5px; color: #2A2A2A;
+}
+#view-square #square-body .cm-day .cm-stop:last-child { border-bottom: 0; }
+#view-square #square-body .cm-stop b { flex: 0 0 40px; font-size: 10.5px; font-weight: 500; color: #B0ABA2; }
+#view-square #square-body .cm-stop span { font-weight: 500; }
+#view-square #square-body .cm-stop em { font-style: normal; font-size: 11.5px; color: #9A958C; }
+#view-square #square-body .cm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+#view-square #square-body .cm-main {
+  height: 42px; padding: 0 20px; border: 0; border-radius: 21px;
+  background: #FF2E4D; color: #fff;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  box-shadow: 0 8px 18px rgba(255, 46, 77, .22);
+}
+#view-square #square-body .cm-alt {
+  height: 42px; padding: 0 18px;
+  border: 1px solid #E7E2DA; border-radius: 21px;
+  background: #fff; color: #4A4A4A;
+  font-family: inherit; font-size: 13px;
+}
+#view-square #square-body .cm-danger { color: #C0392B; border-color: #F0DAD5; }
+#view-square #square-body .cm-note { margin-top: 12px; font-size: 11px; line-height: 1.65; color: #ADA89F; }
+#view-square #square-body .cm-empty-line { font-size: 12.5px; color: #A6A29A; }
+
+/* ---------- 发布页 ---------- */
+#view-square #square-body .cm-form label {
+  display: block; margin-bottom: 14px;
+  font-size: 12px; color: #8C887F;
+}
+#view-square #square-body .cm-form input,
+#view-square #square-body .cm-form select,
+#view-square #square-body .cm-form textarea {
+  display: block; width: 100%; margin-top: 7px;
+  border: 1px solid #E7E2DA; border-radius: 10px;
+  background: #fff; color: #1A1A1A;
+  font-family: inherit; font-size: 13px; line-height: 1.5;
+  padding: 0 12px; height: 42px;
+}
+#view-square #square-body .cm-form select { padding: 0 8px; }
+#view-square #square-body .cm-form textarea { height: auto; padding: 10px 12px; }
+#view-square #square-body .cm-form input::placeholder,
+#view-square #square-body .cm-form textarea::placeholder { color: #C4BFB6; }
+
+/* ---------- 底栏：广场页回到白瓷 ---------- */
+body.room-3d-ready #view-square.active ~ #tabbar {
+  left: 0 !important; right: 0 !important; bottom: 0 !important;
+  width: 100% !important; max-width: none !important; height: auto !important;
+  transform: none !important;
+  padding: 8px 0 calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  border: 0 !important; border-top: 1px solid #EDEAE4 !important;
+  border-radius: 0 !important;
+  background: rgba(255, 255, 255, .97) !important;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 -6px 20px rgba(23, 23, 23, .05) !important;
+}
+body.room-3d-ready #view-square.active ~ #tabbar button.tab { color: #A6A29A !important; background: transparent !important; }
+body.room-3d-ready #view-square.active ~ #tabbar button.tab.on {
+  color: #171717 !important; background: transparent !important;
+  font-weight: 700 !important;
+}
+body.room-3d-ready #view-square.active ~ #tabbar button.tab.on i { opacity: 1; }
+
+/* 详情页文字：压住深色皮的 `page-body > p` 与 `.cm-stop span` 继承色 */
+body.room-3d-ready #view-square.active #square-body > .cm-summary { color: #57534D !important; }
+body.room-3d-ready #view-square.active #square-body > .cm-note { color: #A19C92 !important; }
+body.room-3d-ready #view-square.active #square-body .cm-stop span { color: #1F1F1F !important; }
+body.room-3d-ready #view-square.active #square-body .cm-stop b { color: #B3AEA5 !important; }
+body.room-3d-ready #view-square.active #square-body .cm-stop em { color: #8F8A81 !important; font-size: 11.5px; }
+body.room-3d-ready #view-square.active #square-body .cm-plan h3 { color: #9A958C !important; }
+
+/* 详情页头图 */
+#view-square #square-body .cm-hero {
+  width: 100%; aspect-ratio: 4 / 3; margin: 4px 0 14px;
+  border-radius: 16px; background-color: #EFEBE3;
+  background-size: cover; background-position: center;
+  box-shadow: 0 6px 18px rgba(23, 23, 23, .07);
+}
+
+/* 发布页：压掉全局深色输入框与 sq-title/sq-sub 的 !important */
+body.room-3d-ready #view-square.active #square-body .sq-title {
+  color: #171717 !important; font-size: 24px !important; font-weight: 800 !important;
+  margin: 8px 0 6px !important; letter-spacing: -0.01em;
+}
+body.room-3d-ready #view-square.active #square-body .sq-sub {
+  color: #9A958C !important; font-size: 12px !important; line-height: 1.6;
+  margin: 0 0 18px !important;
+}
+body.room-3d-ready #view-square.active #square-body .cm-form label {
+  color: #8C887F !important; font-size: 12px !important; margin-bottom: 16px !important;
+}
+body.room-3d-ready #view-square.active #square-body .cm-form input,
+body.room-3d-ready #view-square.active #square-body .cm-form select,
+body.room-3d-ready #view-square.active #square-body .cm-form textarea {
+  background: #FFFFFF !important;
+  border: 1px solid #E7E2DA !important;
+  color: #1A1A1A !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  height: 42px !important;
+  padding: 0 12px !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+}
+body.room-3d-ready #view-square.active #square-body .cm-form select { padding: 0 8px !important; }
+body.room-3d-ready #view-square.active #square-body .cm-form textarea {
+  height: auto !important; min-height: 76px; padding: 10px 12px !important;
+}
+body.room-3d-ready #view-square.active #square-body .cm-form input::placeholder,
+body.room-3d-ready #view-square.active #square-body .cm-form textarea::placeholder {
+  color: #C4BFB6 !important;
+}
+body.room-3d-ready #view-square.active #square-body .cm-form select option {
+  background: #FFFFFF !important; color: #1A1A1A !important;
+}
+
+/* =====================================================================
+   相册 · 房间里的第三格
+   拍照不是一页，是相册里的第一个格子；照片按拍摄时间倒序落进来。
+   ===================================================================== */
+#view-album {
+  background:
+    radial-gradient(120% 70% at 50% 0%, #1e2c24 0%, #121b16 58%, #0b120e 100%) !important;
+}
+#view-album .album-body {
+  flex: 1; overflow-y: auto;
+  padding: 26px 16px calc(112px + env(safe-area-inset-bottom, 0px));
+  color: #F7F4EA;
+}
+#view-album .album-top {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+  margin-bottom: 8px;
+}
+#view-album .album-kicker {
+  display: block; font-size: 9px; letter-spacing: .26em; color: rgba(247, 244, 234, .38);
+}
+#view-album .album-title {
+  margin: 6px 0 4px; font-family: var(--font-disp), serif; font-weight: 400;
+  font-size: 32px; letter-spacing: .03em; color: #F7F4EA;
+}
+#view-album .album-sub { margin: 0; font-size: 11.5px; color: rgba(247, 244, 234, .52); }
+#view-album .album-shoot {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
+  height: 38px; padding: 0 16px; border: 0; border-radius: 19px;
+  background: #F7F4EA; color: #223026;
+  font-family: inherit; font-size: 12.5px; font-weight: 600;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .35); cursor: pointer;
+}
+#view-album .album-shoot:active { transform: scale(.96); }
+#view-album .album-shoot i { color: inherit; }
+
+#view-album .album-chips {
+  display: flex; gap: 7px; height: 32px; min-height: 32px;
+  margin: 18px 0 14px; overflow-x: auto; align-items: center;
+  scrollbar-width: none;
+}
+#view-album .album-chips::-webkit-scrollbar { display: none; }
+#view-album .album-chip {
+  flex: 0 0 auto; height: 27px; padding: 0 12px;
+  border: 1px solid rgba(247, 244, 234, .16); border-radius: 999px;
+  background: rgba(247, 244, 234, .06); color: rgba(247, 244, 234, .68);
+  font-family: inherit; font-size: 11.5px; cursor: pointer;
+}
+#view-album .album-chip.on { background: #F7F4EA; border-color: #F7F4EA; color: #223026; font-weight: 600; }
+
+#view-album .album-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
+}
+#view-album .album-cell {
+  position: relative; display: block; padding: 0; overflow: hidden;
+  aspect-ratio: 1 / 1; border: 1px solid rgba(247, 244, 234, .13); border-radius: 9px;
+  background: rgba(247, 244, 234, .05); cursor: pointer;
+}
+#view-album .album-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#view-album .album-cell em {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 16px 6px 4px; font-style: normal; font-size: 8.5px; letter-spacing: .02em;
+  color: rgba(255, 255, 255, .92); text-align: left;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .55));
+}
+#view-album .album-cell-shoot {
+  display: grid; place-items: center; align-content: center; gap: 6px;
+  border: 1px dashed rgba(247, 244, 234, .26); background: rgba(247, 244, 234, .03);
+  color: rgba(247, 244, 234, .62);
+}
+#view-album .album-cell-shoot span { font-size: 10.5px; letter-spacing: .04em; }
+#view-album .album-cell-shoot i { color: inherit; }
+
+#view-album .album-empty {
+  margin-top: 26px; padding: 34px 22px; text-align: center;
+  border: 1px solid rgba(247, 244, 234, .12); border-radius: 16px;
+  background: rgba(247, 244, 234, .04);
+}
+#view-album .album-empty-frame {
+  display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 14px;
+  border: 1px dashed rgba(247, 244, 234, .28); border-radius: 12px;
+  color: rgba(247, 244, 234, .5);
+}
+#view-album .album-empty b { display: block; font-size: 14px; font-weight: 600; color: #F7F4EA; }
+#view-album .album-empty p {
+  margin: 8px auto 16px; max-width: 250px;
+  font-size: 11.5px; line-height: 1.7; color: rgba(247, 244, 234, .5);
+}
+#view-album .album-shoot-lg { height: 40px; }

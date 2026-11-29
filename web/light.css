@@ -1,0 +1,533 @@
+/* ==========================================================================
+   light.css · 全站统一为纸白
+   房间里的一切界面语言：白纸、细线、近黑字；红色只给动作。
+   （从 immersive-rest.css 里搬出来的广场/相册浅色块 + 全站浅色统一）
+   ========================================================================== */
+
+body.room-3d-ready #square-body .cm-cities { height: 30px; min-height: 30px; align-items: center; }
+
+/* =====================================================================
+   旅行广场 · 小红书式浅色版
+   深色是房间的语言，旅行广场是「翻别人的旅行」的地方，得亮、得白。
+   只作用于 #view-square，其他页仍然是深色房间，互不干扰。
+   ===================================================================== */
+body.room-3d-ready #view-square.active { background: #F7F6F3 !important; padding-bottom: 0 !important; }
+body.room-3d-ready #view-square.active #square-body {
+  padding: 10px 14px 118px !important;
+  background: #F7F6F3 !important;
+  color: #1A1A1A;
+}
+
+/* 顶部：标题 + 红色发布 */
+#view-square #square-body .cm-top {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 12px; padding: 10px 2px 12px;
+}
+#view-square #square-body .cm-h1 {
+  margin: 0; font-size: 27px; line-height: 1.1; font-weight: 800;
+  letter-spacing: -0.02em; color: #171717;
+}
+#view-square #square-body .cm-h1-sub {
+  margin: 6px 0 0; font-size: 12px; color: #A6A29A; letter-spacing: .01em;
+}
+#view-square #square-body .cm-publish {
+  flex: 0 0 auto; height: 34px; padding: 0 18px;
+  border: 0; border-radius: 17px;
+  background: #FF2E4D; color: #fff;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  box-shadow: 0 8px 18px rgba(255, 46, 77, .26);
+  cursor: pointer;
+}
+#view-square #square-body .cm-publish:active { transform: scale(.96); }
+
+/* 分段页签：推荐 / 我的城市 */
+#view-square #square-body .cm-tabs {
+  display: flex; gap: 24px; margin: 2px 0 12px;
+  border-bottom: 1px solid #EDEAE4;
+}
+#view-square #square-body .cm-tab {
+  position: relative; padding: 6px 0 9px; border: 0; background: transparent;
+  font-family: inherit; font-size: 15px; color: #A6A29A; cursor: pointer;
+}
+#view-square #square-body .cm-tab.on { color: #171717; font-weight: 700; }
+#view-square #square-body .cm-tab.on::after {
+  content: ""; position: absolute; left: 50%; bottom: -1px;
+  width: 20px; height: 3px; margin-left: -10px;
+  border-radius: 2px; background: #171717;
+}
+
+/* 城市快捷 */
+#view-square #square-body .cm-cities {
+  display: flex; gap: 7px; height: 30px; min-height: 30px;
+  margin: 0 0 14px; overflow-x: auto; align-items: center;
+  scrollbar-width: none;
+}
+#view-square #square-body .cm-cities::-webkit-scrollbar { display: none; }
+#view-square #square-body .cm-city-chip {
+  flex: 0 0 auto; height: 26px; padding: 0 11px;
+  border: 1px solid #E9E5DE; border-radius: 999px;
+  background: #fff; color: #6E6B66;
+  font-family: inherit; font-size: 12px; cursor: pointer;
+}
+#view-square #square-body .cm-city-chip:active { background: #F1EEE8; }
+
+/* 瀑布流：两列 */
+#view-square #square-body .cm-feed { column-count: 2; column-gap: 10px; }
+#view-square #square-body .cm-card {
+  display: block; break-inside: avoid; -webkit-column-break-inside: avoid;
+  margin: 0 0 10px; padding: 0; overflow: hidden;
+  border: 1px solid #F0EDE7; border-radius: 14px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(23, 23, 23, .05);
+  cursor: pointer;
+}
+#view-square #square-body .cm-card:active { transform: scale(.985); }
+#view-square #square-body .cm-cover {
+  position: relative; width: 100%; height: auto;
+  border-radius: 0; box-shadow: none;
+  background-color: #EFEBE3; background-size: cover; background-position: center;
+  aspect-ratio: 1 / 1;
+}
+#view-square #square-body .cm-feed > .cm-card:nth-child(3n + 1) .cm-cover { aspect-ratio: 3 / 4; }
+#view-square #square-body .cm-feed > .cm-card:nth-child(3n + 3) .cm-cover { aspect-ratio: 4 / 5; }
+#view-square #square-body .cm-cover-plain {
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(150deg, #EFE9DE, #DFD6C6); color: #B7AE9D;
+  font-size: 44px; font-weight: 300; letter-spacing: .04em;
+}
+#view-square #square-body .cm-badge {
+  position: absolute; left: 8px; bottom: 8px;
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, .93); color: #3B3B3B;
+  font-size: 10px; font-style: normal; letter-spacing: .02em;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .10);
+}
+#view-square #square-body .cm-card-body {
+  display: block; padding: 9px 10px 10px; min-width: 0;
+}
+#view-square #square-body .cm-card-title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0; font-size: 13.5px; line-height: 1.42; font-weight: 600; color: #1A1A1A;
+}
+#view-square #square-body .cm-card-desc {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: #9A958C;
+}
+#view-square #square-body .cm-card-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 6px; margin-top: 9px;
+}
+#view-square #square-body .cm-author {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-width: 0; font-size: 10.5px; color: #A6A29A;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#view-square #square-body .cm-author i {
+  flex: 0 0 auto; display: grid; place-items: center;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #F1EEE8; color: #8C887F; font-size: 9px; font-style: normal;
+}
+#view-square #square-body .cm-likes { flex: 0 0 auto; font-size: 10.5px; color: #B4B0A8; }
+#view-square #square-body .cm-likes.on { color: #FF2E4D; }
+
+/* 推广卡：同一套卡型，只多一个「推广」小标和一条浅金边 */
+#view-square #square-body .cm-card-promo {
+  padding: 12px 12px 11px;
+  background: #FFFDF8; border-color: #F3E8D2;
+  box-shadow: 0 1px 3px rgba(201, 160, 90, .10);
+}
+#view-square #square-body .cm-promo-tag {
+  display: inline-block; margin: 0 0 7px; padding: 1px 6px;
+  border-radius: 4px; background: #FFF2E2; color: #C08944;
+  font-size: 9.5px; letter-spacing: .04em;
+  border: 0;
+}
+#view-square #square-body .cm-promo-go {
+  flex: 0 0 auto; font-size: 11px; font-weight: 600;
+  color: #FF2E4D; text-decoration: none;
+}
+#view-square #square-body .cm-promo-go.is-dim { color: #C4BFB6; font-weight: 400; }
+
+/* 空态 / 加载 / 更多 */
+#view-square #square-body .cm-empty {
+  margin: 6px 0 10px; padding: 26px 16px; text-align: center;
+  border: 1px solid #F0EDE7; border-radius: 14px; background: #fff;
+}
+#view-square #square-body .cm-empty p { margin: 0; font-size: 14px; font-weight: 600; color: #3B3B3B; }
+#view-square #square-body .cm-empty span { display: block; margin-top: 6px; font-size: 11.5px; color: #A6A29A; line-height: 1.6; }
+#view-square #square-body .cm-empty-go {
+  margin-top: 14px; height: 34px; padding: 0 18px; border: 0; border-radius: 17px;
+  background: #FF2E4D; color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 600;
+}
+#view-square #square-body .ai-skeleton { background: linear-gradient(90deg, #F1EEE8, #FAF8F4, #F1EEE8) !important; border-radius: 12px !important; }
+#view-square #square-body .cm-more {
+  display: block; width: 100%; height: 40px; margin-top: 4px;
+  border: 1px solid #E9E5DE; border-radius: 20px;
+  background: #fff; color: #6E6B66;
+  font-family: inherit; font-size: 12.5px;
+}
+
+/* ---------- 详情页 ---------- */
+#view-square #square-body .cm-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 6px 0 10px; border: 0;
+}
+#view-square #square-body .cm-back {
+  height: 30px; padding: 0 13px;
+  border: 1px solid #E7E2DA; border-radius: 999px;
+  background: #fff; color: #4A4A4A;
+  font-family: inherit; font-size: 12px; cursor: pointer;
+}
+#view-square #square-body .cm-bar-meta { font-size: 11px; color: #A6A29A; }
+#view-square #square-body .cm-title {
+  margin: 6px 0 6px; font-size: 22px; line-height: 1.35; font-weight: 800;
+  letter-spacing: -0.01em; color: #171717;
+}
+#view-square #square-body .cm-sub { font-size: 11.5px; color: #A6A29A; }
+#view-square #square-body .cm-summary {
+  margin: 10px 0 0; font-size: 13px; line-height: 1.7; color: #5E5A54;
+}
+#view-square #square-body .cm-plan {
+  margin-top: 14px; padding: 14px; border-radius: 14px;
+  background: #fff; border: 1px solid #F0EDE7;
+}
+#view-square #square-body .cm-plan h3 {
+  margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .05em; color: #8C887F;
+}
+#view-square #square-body .cm-day { padding-top: 8px; }
+#view-square #square-body .cm-day h4 {
+  margin: 8px 0 4px; font-size: 12.5px; font-weight: 700; color: #1A1A1A;
+}
+#view-square #square-body .cm-stop {
+  display: flex; gap: 10px; align-items: baseline;
+  padding: 6px 0; border-bottom: 1px solid #F6F3EE;
+  font-size: 12.5px; color: #2A2A2A;
+}
+#view-square #square-body .cm-day .cm-stop:last-child { border-bottom: 0; }
+#view-square #square-body .cm-stop b { flex: 0 0 40px; font-size: 10.5px; font-weight: 500; color: #B0ABA2; }
+#view-square #square-body .cm-stop span { font-weight: 500; }
+#view-square #square-body .cm-stop em { font-style: normal; font-size: 11.5px; color: #9A958C; }
+#view-square #square-body .cm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+#view-square #square-body .cm-main {
+  height: 42px; padding: 0 20px; border: 0; border-radius: 21px;
+  background: #FF2E4D; color: #fff;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  box-shadow: 0 8px 18px rgba(255, 46, 77, .22);
+}
+#view-square #square-body .cm-alt {
+  height: 42px; padding: 0 18px;
+  border: 1px solid #E7E2DA; border-radius: 21px;
+  background: #fff; color: #4A4A4A;
+  font-family: inherit; font-size: 13px;
+}
+#view-square #square-body .cm-danger { color: #C0392B; border-color: #F0DAD5; }
+#view-square #square-body .cm-note { margin-top: 12px; font-size: 11px; line-height: 1.65; color: #ADA89F; }
+#view-square #square-body .cm-empty-line { font-size: 12.5px; color: #A6A29A; }
+
+/* ---------- 发布页 ---------- */
+#view-square #square-body .cm-form label {
+  display: block; margin-bottom: 14px;
+  font-size: 12px; color: #8C887F;
+}
+#view-square #square-body .cm-form input,
+#view-square #square-body .cm-form select,
+#view-square #square-body .cm-form textarea {
+  display: block; width: 100%; margin-top: 7px;
+  border: 1px solid #E7E2DA; border-radius: 10px;
+  background: #fff; color: #1A1A1A;
+  font-family: inherit; font-size: 13px; line-height: 1.5;
+  padding: 0 12px; height: 42px;
+}
+#view-square #square-body .cm-form select { padding: 0 8px; }
+#view-square #square-body .cm-form textarea { height: auto; padding: 10px 12px; }
+#view-square #square-body .cm-form input::placeholder,
+#view-square #square-body .cm-form textarea::placeholder { color: #C4BFB6; }
+
+/* ---------- 底栏：广场页回到白瓷 ---------- */
+body.room-3d-ready #view-square.active ~ #tabbar {
+  left: 0 !important; right: 0 !important; bottom: 0 !important;
+  width: 100% !important; max-width: none !important; height: auto !important;
+  transform: none !important;
+  padding: 8px 0 calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  border: 0 !important; border-top: 1px solid #EDEAE4 !important;
+  border-radius: 0 !important;
+  background: rgba(255, 255, 255, .97) !important;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 -6px 20px rgba(23, 23, 23, .05) !important;
+}
+body.room-3d-ready #view-square.active ~ #tabbar button.tab { color: #A6A29A !important; background: transparent !important; }
+body.room-3d-ready #view-square.active ~ #tabbar button.tab.on {
+  color: #171717 !important; background: transparent !important;
+  font-weight: 700 !important;
+}
+body.room-3d-ready #view-square.active ~ #tabbar button.tab.on i { opacity: 1; }
+
+/* 详情页文字：压住深色皮的 `page-body > p` 与 `.cm-stop span` 继承色 */
+body.room-3d-ready #view-square.active #square-body > .cm-summary { color: #57534D !important; }
+body.room-3d-ready #view-square.active #square-body > .cm-note { color: #A19C92 !important; }
+body.room-3d-ready #view-square.active #square-body .cm-stop span { color: #1F1F1F !important; }
+body.room-3d-ready #view-square.active #square-body .cm-stop b { color: #B3AEA5 !important; }
+body.room-3d-ready #view-square.active #square-body .cm-stop em { color: #8F8A81 !important; font-size: 11.5px; }
+body.room-3d-ready #view-square.active #square-body .cm-plan h3 { color: #9A958C !important; }
+
+/* 详情页头图 */
+#view-square #square-body .cm-hero {
+  width: 100%; aspect-ratio: 4 / 3; margin: 4px 0 14px;
+  border-radius: 16px; background-color: #EFEBE3;
+  background-size: cover; background-position: center;
+  box-shadow: 0 6px 18px rgba(23, 23, 23, .07);
+}
+
+/* 发布页：压掉全局深色输入框与 sq-title/sq-sub 的 !important */
+body.room-3d-ready #view-square.active #square-body .sq-title {
+  color: #171717 !important; font-size: 24px !important; font-weight: 800 !important;
+  margin: 8px 0 6px !important; letter-spacing: -0.01em;
+}
+body.room-3d-ready #view-square.active #square-body .sq-sub {
+  color: #9A958C !important; font-size: 12px !important; line-height: 1.6;
+  margin: 0 0 18px !important;
+}
+body.room-3d-ready #view-square.active #square-body .cm-form label {
+  color: #8C887F !important; font-size: 12px !important; margin-bottom: 16px !important;
+}
+body.room-3d-ready #view-square.active #square-body .cm-form input,
+body.room-3d-ready #view-square.active #square-body .cm-form select,
+body.room-3d-ready #view-square.active #square-body .cm-form textarea {
+  background: #FFFFFF !important;
+  border: 1px solid #E7E2DA !important;
+  color: #1A1A1A !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  height: 42px !important;
+  padding: 0 12px !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+}
+body.room-3d-ready #view-square.active #square-body .cm-form select { padding: 0 8px !important; }
+body.room-3d-ready #view-square.active #square-body .cm-form textarea {
+  height: auto !important; min-height: 76px; padding: 10px 12px !important;
+}
+body.room-3d-ready #view-square.active #square-body .cm-form input::placeholder,
+body.room-3d-ready #view-square.active #square-body .cm-form textarea::placeholder {
+  color: #C4BFB6 !important;
+}
+body.room-3d-ready #view-square.active #square-body .cm-form select option {
+  background: #FFFFFF !important; color: #1A1A1A !important;
+}
+
+
+/* =====================================================================
+   相册 · 白纸照片墙
+   和广场同一套纸白语言：底 #F7F6F3、卡 #FFF、字近黑、动作一点红。
+   ===================================================================== */
+#view-album { background: #F7F6F3 !important; }
+#view-album .album-body {
+  flex: 1; overflow-y: auto;
+  padding: 16px 14px calc(112px + env(safe-area-inset-bottom, 0px));
+  color: #1A1A1A;
+}
+#view-album .album-top {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+  padding: 4px 2px 12px;
+}
+#view-album .album-kicker { display: block; font-size: 10px; letter-spacing: .14em; color: #A6A29A; }
+#view-album .album-title {
+  margin: 6px 0 0; font-family: inherit; font-weight: 800;
+  font-size: 27px; line-height: 1.1; letter-spacing: -0.02em; color: #171717;
+}
+#view-album .album-sub { margin: 6px 0 0; font-size: 12px; color: #A6A29A; }
+#view-album .album-shoot {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 16px; border: 0; border-radius: 17px;
+  background: #FF2E4D; color: #FFFFFF;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  box-shadow: 0 8px 18px rgba(255, 46, 77, .26); cursor: pointer;
+}
+#view-album .album-shoot:active { transform: scale(.96); }
+#view-album .album-shoot i { color: #FFFFFF; }
+
+#view-album .album-chips {
+  display: flex; gap: 7px; height: 32px; min-height: 32px;
+  margin: 2px 0 14px; overflow-x: auto; align-items: center;
+  scrollbar-width: none;
+}
+#view-album .album-chips::-webkit-scrollbar { display: none; }
+#view-album .album-chip {
+  flex: 0 0 auto; height: 27px; padding: 0 12px;
+  border: 1px solid #E9E5DE; border-radius: 999px;
+  background: #FFFFFF; color: #6E6B66;
+  font-family: inherit; font-size: 11.5px; cursor: pointer;
+}
+#view-album .album-chip.on { background: #171717; border-color: #171717; color: #FFFFFF; font-weight: 600; }
+
+#view-album .album-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#view-album .album-cell {
+  position: relative; display: block; padding: 0; overflow: hidden;
+  border: 1px solid #F0EDE7; border-radius: 10px;
+  background: #FFFFFF; box-shadow: 0 1px 3px rgba(23, 23, 23, .05);
+  cursor: pointer; text-align: left;
+}
+#view-album .album-cell img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+#view-album .album-cell em {
+  display: block; padding: 5px 7px 6px; font-style: normal;
+  font-size: 9.5px; letter-spacing: .01em; color: #8C887F;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#view-album .album-cell-shoot {
+  display: grid; place-items: center; align-content: center; gap: 6px;
+  aspect-ratio: 1 / 1.16;
+  border: 1px dashed #DCD7CE; background: #FBFAF7;
+  color: #A6A29A;
+}
+#view-album .album-cell-shoot span { font-size: 10.5px; letter-spacing: .04em; }
+#view-album .album-cell-shoot i { color: #A6A29A; }
+
+#view-album .album-empty {
+  margin-top: 8px; padding: 30px 22px; text-align: center;
+  border: 1px solid #F0EDE7; border-radius: 14px; background: #FFFFFF;
+}
+#view-album .album-empty-frame {
+  display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 14px;
+  border: 1px dashed #DFDAD1; border-radius: 12px; color: #B4AFA6;
+}
+#view-album .album-empty b { display: block; font-size: 14px; font-weight: 600; color: #2A2A2A; }
+#view-album .album-empty p {
+  margin: 8px auto 16px; max-width: 250px;
+  font-size: 11.5px; line-height: 1.7; color: #9A958C;
+}
+#view-album .album-shoot-lg { height: 38px; }
+
+/* 相册 / 地图：和广场一样回到白瓷通栏（这两页是纸页，不是 3D 房间） */
+body.room-3d-ready :is(#view-album.active, #view-map.active) ~ #tabbar {
+  left: 0 !important; right: 0 !important; bottom: 0 !important;
+  width: 100% !important; max-width: none !important; height: auto !important;
+  transform: none !important;
+  padding: 8px 0 calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  border: 0 !important; border-top: 1px solid #EDEAE4 !important;
+  border-radius: 0 !important;
+  background: rgba(255, 255, 255, .97) !important;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 -6px 20px rgba(23, 23, 23, .05) !important;
+}
+body.room-3d-ready :is(#view-album.active, #view-map.active) ~ #tabbar button.tab { color: #A6A29A !important; background: transparent !important; }
+body.room-3d-ready :is(#view-album.active, #view-map.active) ~ #tabbar button.tab.on { color: #171717 !important; font-weight: 700 !important; }
+body.room-3d-ready :is(#view-album.active, #view-map.active) ~ #tabbar button.tab.on i { opacity: 1; }
+
+/* ---------- 首页：那排快捷入口 ---------- */
+/* 首页回到 3D 书桌：不再用整张白色面板盖住房间，入口只留图标和文字 */
+body.room-3d-ready #view-home .home-sheet,
+body.room-3d-ready #view-home #home-mini { display: none !important; }
+
+body.room-3d-ready #view-home .home-dock {
+  display: flex !important;
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: min(420px, calc(100% - 28px));
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  z-index: 12; gap: 2px; padding: 0;
+  background: none; border: 0; box-shadow: none;
+}
+body.room-3d-ready #view-home .home-dock button {
+  flex: 1 1 0; min-width: 0; height: 58px; padding: 0 2px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  color: #FBF7E9; font-family: inherit; font-size: 11px; line-height: 1.2;
+  letter-spacing: .03em;
+  text-shadow: 0 1px 3px rgba(18, 30, 22, .72), 0 0 10px rgba(18, 30, 22, .38);
+  cursor: pointer;
+}
+body.room-3d-ready #view-home .home-dock button i {
+  color: #FBF7E9; opacity: .96;
+  filter: drop-shadow(0 1px 3px rgba(18, 30, 22, .62));
+}
+
+/* 房间里的名牌、站牌、右上角工具：同样不铺白底，只留字和图标 */
+body.room-3d-ready:has(#view-home.active) .room-identity {
+  padding: 6px 10px 6px 0;
+  background: transparent; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body.room-3d-ready:has(#view-home.active) .room-identity .room-monogram {
+  background: transparent; border-color: transparent;
+}
+body.room-3d-ready:has(#view-home.active) .room-identity b,
+body.room-3d-ready:has(#view-home.active) .room-identity div > span {
+  color: #1F3B31;
+  text-shadow: 0 1px 0 rgba(255, 253, 247, .7);
+}
+body.room-3d-ready #view-home .room-space-copy {
+  top: 252px; left: 20px;
+  padding: 0;
+  background: transparent !important; box-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+body.room-3d-ready #view-home .room-space-copy span,
+body.room-3d-ready #view-home .room-space-copy b,
+body.room-3d-ready #view-home .room-space-copy em {
+  text-shadow: 0 1px 0 rgba(255, 253, 247, .7);
+}
+body.room-3d-ready:has(#view-home.active) .room-tools button {
+  padding: 0 10px;
+  background: transparent !important; border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  color: #1F3B31;
+  text-shadow: 0 1px 0 rgba(255, 253, 247, .7);
+}
+body.room-3d-ready:has(#view-home.active) .room-tools button:hover {
+  background: transparent !important; transform: none;
+}
+body.room-3d-ready #view-home .home-dock button:active { transform: scale(.96); }
+
+/* 面板里的 AI 三个入口排成一行，别竖着占三格；也不要白底卡片，只留图标和字 */
+#view-home .home-sheet .ai-quicklinks {
+  display: flex; gap: 4px; margin-top: 10px; padding-top: 0;
+  border-top: 0;
+}
+#view-home .home-sheet .ai-quicklinks button {
+  flex: 1 1 0; min-width: 0; min-height: 34px; padding: 0 2px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  border: 0; border-radius: 0; background: transparent;
+  color: #214E40;
+  font-family: inherit; font-size: 11px; white-space: nowrap; cursor: pointer;
+}
+#view-home .home-sheet .ai-quicklinks button i { color: inherit; }
+
+/* ---------- 浮动胶囊：全站收起 ---------- */
+/* 这枚「计划一次旅行 · 去计划」是深色皮时代挂在底栏上方的常驻浮条。
+   浅色版每一页都有自己的计划入口（首页面板 / 探索页帮我安排 / 我的-行程计划），
+   它反而会压住输入框和卡片，所以统一不再出现。 */
+body .trip-pill { display: none !important; }
+
+/* ---------- 我的：镜面上的那张纸 ---------- */
+/* 原样式是「点镜子才展开」的彩蛋，但用户点「我的」时看到的应该就是自己的东西。
+   卡片贴底、留出底栏，最多占 58vh，够看两屏内容又能看见镜子。 */
+body.room-3d-ready #view-profile #profile-body {
+  top: auto !important;
+  bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+  left: 16px !important; right: 16px !important;
+  width: auto !important;
+  max-height: min(58vh, 470px) !important;
+  height: auto !important;
+  padding: 16px 16px 10px !important;
+  border-radius: 20px !important;
+  background: rgba(255, 253, 247, .96) !important;
+  border: 1px solid #E9E5DE !important;
+  box-shadow: 0 18px 44px rgba(41, 50, 28, .16) !important;
+}
+
+/* ---------- 设置：四个统计数字也放到纸上 ---------- */
+#view-settings .st-hero {
+  background: #FFFFFF !important;
+  border: 1px solid #E9E5DE !important;
+  border-radius: 16px !important;
+  padding: 14px 0 !important;
+  margin-bottom: 4px;
+}
+
+/* ---------- 讲解 / 打印：标题与第一张卡之间留一口气 ---------- */
+#view-guide .page-body, #view-print .page-body { padding-top: 26px !important; }
+
+/* ---------- 地图：离状态栏远一点 ---------- */
+#view-map .page-body { padding-top: calc(env(safe-area-inset-top, 0px) + 14px) !important; }

@@ -1,0 +1,33 @@
+# ============================================================
+#  旅行绘本 · 换行符与二进制声明
+#  仓库内统一存 LF；Windows 检出时转 CRLF，避免跨平台 diff 噪声。
+# ============================================================
+
+* text=auto eol=lf
+
+# Windows 平台检出用 CRLF
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# 二进制资源：禁止任何换行/文本转换
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.ttf  binary
+*.otf  binary
+*.mp3  binary
+*.mp4  binary
+*.webm binary
+*.wasm binary
+*.zip  binary
+*.gz   binary
+*.bundle binary
+*.apk  binary
+*.exe  binary
+
+# Gradle wrapper 二进制
+gradle-wrapper.jar binary

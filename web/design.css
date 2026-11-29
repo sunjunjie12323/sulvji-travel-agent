@@ -1,0 +1,1718 @@
+/* ==========================================================================
+   旅行绘本 · 设计系统 v3（商业级）
+   目标：把「16 种字号 / 14 种圆角 / 20+ 种阴影 / 11 种文字色」收敛为
+        6 字号 · 4 圆角 · 2 阴影 · 3 文字色，并建立语义色板。
+   原则：
+   1) 颜色加深、降饱和 → 高级感（原先的粉彩色板读起来像玩具）
+   2) 只用 8pt 网格（4 是半格，仅用于图标内边距）
+   3) 阴影只表达层级，不做装饰；描边替代大部分阴影
+   4) 所有组件状态（默认/按下/禁用/空/加载）必须显式定义
+   ========================================================================== */
+
+:root {
+  /* ---------- 色板：冷杉绿 + 云雾白（2026-10-26 全面升级） ----------
+     唯一的颜色来源。红色只留给书本绸带与错误态，不做 UI 主色。
+     禁止再回到金棕 / 暗夜蓝 / 珊瑚 三色混搭。 */
+  --c-paper:      #F4F7F5;   /* 画布底：云雾白 */
+  --c-surface:    #FFFFFF;   /* 卡片面 */
+  --c-surface-2:  #EAF0ED;   /* 次级面（分组/输入） */
+  --c-ink:        #17231F;   /* 主文字 */
+  --c-ink-2:      #52635C;   /* 次文字（≥4.5:1 于 paper 与 surface） */
+  --c-ink-3:      #74847C;   /* 仅用于图标/分隔，不承载正文 */
+  --c-line:       #DCE5E0;   /* 发丝描边 */
+  --c-brand:      #214E40;   /* 品牌冷杉绿 */
+  --c-brand-hover:#183D32;
+  --c-brand-soft: #E2ECE7;   /* 品牌浅底 */
+  --c-accent:     #214E40;   /* 行动色 = 品牌色（不再有第二主色） */
+  --c-accent-soft:#E2ECE7;
+  --c-warn:       #52635C;
+  --c-danger:     #B34238;
+
+  /* ---------- 字阶：6 级（≈1.2） ---------- */
+  --fs-xs: 11px;   /* 徽标/落款 */
+  --fs-sm: 13px;   /* 次要说明 */
+  --fs-md: 15px;   /* 正文 */
+  --fs-lg: 18px;   /* 小标题 */
+  --fs-xl: 22px;   /* 页面标题 */
+  --fs-2xl: 28px;  /* 展示数 */
+  --lh-tight: 1.25;
+  --lh-body: 1.6;   /* 2026-10-26：原 design-premium 定的全站基线，退役该层后并入令牌 */
+
+  /* ---------- 圆角：4 级 ---------- */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+
+  /* ---------- 阴影：2 级（层级语义） ---------- */
+  --sh-1: 0 1px 2px rgba(23,35,31, .05), 0 2px 8px rgba(23,35,31, .05);
+  --sh-2: 0 2px 6px rgba(23,35,31, .06), 0 12px 32px rgba(23,35,31, .10);
+
+  /* ---------- 间距：8pt 网格 ---------- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 40px;
+
+  /* ---------- 兼容旧变量名（app.css 里大量引用） ---------- */
+  --paper: var(--c-paper);
+  --card: var(--c-surface);
+  --ink: var(--c-ink);
+  --caption: var(--c-ink-2);
+  --line: var(--c-line);
+  --sage: var(--c-brand-soft);
+  --sage-deep: var(--c-brand);
+  --sage-dark: var(--c-brand);
+  --orange: var(--c-accent);
+  --orange-deep: #214E40;
+  --amber: var(--c-warn);
+  --amber-light: var(--c-accent-soft);
+  --shadow: var(--sh-1);
+  --shadow-lg: var(--sh-2);
+  --clay-sm: var(--sh-1);
+}
+
+/* ==========================================================================
+   全局基线
+   ========================================================================== */
+body {
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+/* 纸纹保留但更轻，避免"脏" */
+body::after { opacity: .34 !important; }
+
+/* ==========================================================================
+   排版层级（收敛到 6 级）
+   ========================================================================== */
+.map-title, .hs-title h1, .sq-title {
+  font-family: var(--font-disp);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
+  letter-spacing: .5px;
+  color: var(--c-ink);
+}
+.pf-head b { font-size: var(--fs-lg); }
+.st-hero-cell b { font-size: var(--fs-xl); }
+.cd-title, .gz-atlas-item b, .map-city .info b { font-size: var(--fs-md); }
+.st-row .t, .list-row .t, .tr-info b { font-size: var(--fs-md); }
+.st-row .v, .list-row .v, .st-hint, .gz-cell span, .cd-date,
+.st-label, .pv-legend, .cd-detail, .gz-atlas-item span { font-size: var(--fs-sm); }
+.cf-row, .cf-msg, .cd-note { font-size: var(--fs-sm); }
+.gz-head-top, .map-stats, .st-foot b { font-size: var(--fs-md); }
+.st-hero-cell span, .cd-hint, .cf-chip, .cd-chip, .sc-cap,
+.st-foot span, .gz-soon { font-size: var(--fs-xs); }
+
+/* ==========================================================================
+   容器：统一圆角与阴影（描边优先）
+   ========================================================================== */
+.st-group, .list-card, .mini-card, .friend-card, .map-card, .pv-wrap,
+.gz-head, .gz-cell, .gz-atlas-item, .tr-row, .st-foot, .cd-card, .cd-mini,
+.cf-bar, .cf-chip, .cd-chip, .fp-card, .cs-card, .cs-row, .st-hero, .sc-board,
+.cd-stage, .cd-still, .pv-modes b, .sheet-card, .print-card, .sheet-opt {
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-1);
+  border: 1px solid var(--c-line);
+}
+/* 浮层用第二级阴影，且不再叠描边（避免脏边） */
+.cf-bar, .fp-card, .cs-card, .sc-board, .sheet-card {
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-2);
+  border: none;
+}
+.cd-card, .st-hero { border-radius: var(--r-lg); border: none; box-shadow: var(--sh-2); }
+.btn { border-radius: var(--r-pill); box-shadow: var(--sh-1); }
+.cf-chip, .cd-chip, .pv-modes b, .sheet-opt { border-radius: var(--r-pill); box-shadow: none; }
+.gz-cell.on { box-shadow: var(--sh-1); }
+.sc-item img { border-radius: var(--r-sm); box-shadow: var(--sh-1); }
+
+/* ==========================================================================
+   间距：8pt 网格
+   ========================================================================== */
+.page-body { padding: var(--s-5) var(--s-5) var(--s-7); }
+.st-row, .list-row { padding: var(--s-4); }
+.st-group { margin: var(--s-3) 0; }
+.st-label { margin: var(--s-5) var(--s-1) var(--s-2); }
+.st-foot { padding: var(--s-4); margin: var(--s-5) var(--s-1) var(--s-2); }
+.map-city { padding: var(--s-3) var(--s-4); margin-bottom: var(--s-3); }
+.gz-cell { padding: var(--s-3); }
+.gz-atlas-item { padding: var(--s-3); gap: var(--s-3); }
+
+/* ==========================================================================
+   行动按钮：品牌色更深，主次分明
+   ========================================================================== */
+.btn-orange, .btn-primary {
+  background: linear-gradient(180deg, #214E40 0%, var(--c-accent) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(23,35,31,.08), 0 8px 20px rgba(33,78,64,.24);
+}
+.btn-orange::after { opacity: .7; }
+.btn-ghost {
+  background: var(--c-surface);
+  color: var(--c-ink);
+  border: 1px solid var(--c-line);
+  box-shadow: var(--sh-1);
+}
+.btn-blue { background: var(--c-brand); color: #FFFFFF; }
+
+/* ==========================================================================
+   状态：按下 / 禁用 / 空
+   ========================================================================== */
+.btn:active, .btn-orange:active { transform: scale(.97); }
+.btn:disabled, .btn[disabled] { opacity: .45; box-shadow: none; transform: none; }
+.st-row:active, .list-row:active { background: var(--c-surface-2); }
+.empty, .sc-empty p, .cs-empty { color: var(--c-ink-2); font-size: var(--fs-md); }
+
+/* ==========================================================================
+   标签栏与输入
+   ========================================================================== */
+.tabbar {
+  background: rgba(255,255,255,.92);
+  border-top: 1px solid var(--c-line);
+  box-shadow: 0 -1px 0 rgba(23,35,31,.02);
+}
+.tabbar .tab { color: var(--c-ink-2); font-size: var(--fs-xs); }
+.tabbar .tab.on { color: var(--c-accent); background: var(--c-accent-soft); }
+.sheet-field, input, textarea { color: var(--c-ink); }
+.sheet-field { border-radius: var(--r-md) !important; border: 1px solid var(--c-line); }
+
+/* ==========================================================================
+   白字压在品牌色上必须 ≥4.5:1（审计实测原渐变仅 2.8~3.3:1）
+   → 品牌渐变整体压深；同时深绿/深珊瑚比粉彩更像高端产品色
+   ========================================================================== */
+.st-hero {
+  background: linear-gradient(158deg, #214E40 0%, #214E40 55%, #183D32 100%);
+  box-shadow: 0 10px 24px rgba(33,78,64, .26);
+}
+.gz-head {
+  background: linear-gradient(150deg, #214E40 0%, #214E40 58%, #183D32 100%);
+  box-shadow: 0 10px 24px rgba(33,78,64, .26);
+}
+.gz-bar { background: rgba(255, 255, 255, .22); }
+.gz-bar i { background: #EAF0ED; }
+.st-hero-cell b, .st-hero-cell span, .gz-head-top, .gz-head-sub { color: #FFFFFF; }
+.gz-head-top, .gz-head-sub { opacity: .95; }
+
+/* 行动按钮：深珊瑚 + 白字 ≥4.5:1 */
+.btn-orange, .btn-primary {
+  background: linear-gradient(180deg, #214E40 0%, #183D32 100%);
+  color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(23,35,31,.08), 0 8px 20px rgba(24,61,50, .26);
+}
+/* 选中态药丸 / 章节胶囊：统一深绿底白字 */
+.pv-modes b.on, .vol-nav b.on, .gz-cell.on b, .gz-cell.on span { color: #FFFFFF; }
+.pv-modes b.on, .vol-nav b.on {
+  background: var(--c-brand);
+  color: #FFFFFF;
+}
+.gz-cell.on { background: linear-gradient(150deg, #214E40, #214E40); }
+.gz-cell.on b { color: #FFFFFF; }
+.gz-cell.on span { color: rgba(255,255,255,.92); }
+/* 深底上的次要文字统一提亮，避免灰压绿 */
+.gz-head-sub, .st-hero-cell span { color: rgba(255,255,255,.95) !important; }
+/* ==========================================================================
+   收口：浅底上的灰色正文一律提到 ink-2；白字一律压到深色底
+   （审计剩下的 9 处：图例/统计用了 ink-3 当正文、CTA 与选中格仍是浅底白字）
+   ========================================================================== */
+.pv-legend, .pv-legend span, .map-stats, .gz-cell span,
+.st-hint, .cd-hint, .cf-hint, .sc-cap, .st-foot span { color: var(--c-ink-2) !important; }
+.pv-legend i { border: 1px solid rgba(23,35,31,.14); }
+
+.hm-cta, .map-poster-btn, .pv-poster-btn, .btn-orange, .btn-primary {
+  background: #214E40 !important;
+  color: #FFFFFF !important;
+}
+.gz-cell.on { background: #214E40 !important; border-color: #214E40 !important; }
+.gz-cell.on b, .gz-cell.on span { color: #FFFFFF !important; }
+
+/* 首页迷你 CTA 的图标同步提亮 */
+.hm-cta i, .hm-cta svg { color: #FFFFFF !important; }
+/* 未选中药丸：ink-3 只给图标，正文必须 ink-2（审计实测 2.77:1） */
+.pv-modes b, .vol-nav b { color: var(--c-ink-2) !important; }
+.pv-modes b.on, .vol-nav b.on { color: #FFFFFF !important; }
+.map-stats, .map-stats b { color: var(--c-ink) !important; }
+/* ==========================================================================
+   首页任务流：主次两个行动并排，主行动占比更大（商业级：一屏一个主 CTA）
+   ========================================================================== */
+.home-actions {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+.home-actions .btn { padding: 15px 0; font-size: var(--fs-md); }
+.home-actions .btn-ghost { background: var(--c-surface); }
+
+/* 旅程标题：用展示字体，字号走字阶 */
+#trip-title { letter-spacing: 0; }
+#trip-sub { color: var(--c-ink-2) !important; font-size: var(--fs-sm) !important; }
+#trip-badge { display: inline-flex; align-items: center; gap: 4px; }
+
+/* 缩略图更克制、更整齐（商业级：等高、等距、统一圆角） */
+.recent-row { gap: var(--s-2) !important; padding: 2px 0 var(--s-2) !important; }
+.recent-row .sticker-card {
+  width: 64px !important; height: 64px !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: var(--sh-1) !important;
+  border: 1px solid var(--c-line) !important;
+}
+.recent-row .sticker-card img { border-radius: calc(var(--r-sm) - 1px) !important; }
+.recent-row .empty {
+  display: flex; align-items: center; justify-content: center;
+  height: 64px; width: 100%;
+  border: 1px dashed var(--c-line); border-radius: var(--r-sm);
+  color: var(--c-ink-2); font-size: var(--fs-sm);
+}
+/* ==========================================================================
+   回顾卡（一年前的今天）：软强调色，不与主 CTA 争
+   ========================================================================== */
+.recall-card {
+  display: grid; grid-template-columns: 48px 1fr 18px;
+  align-items: center; gap: var(--s-3);
+  padding: var(--s-3);
+  margin-bottom: var(--s-3);
+  border-radius: var(--r-md);
+  background: var(--c-brand-soft);
+  border: 1px solid rgba(33,78,64, .16);
+  cursor: pointer;
+}
+.recall-card img { width: 48px; height: 48px; object-fit: cover; border-radius: var(--r-sm); }
+.recall-text b { display: block; font-size: var(--fs-sm); color: var(--c-brand); line-height: 1.35; }
+.recall-text span { display: block; font-size: var(--fs-xs); color: var(--c-ink-2); margin-top: 2px; }
+.recall-card i[data-icon] { color: var(--c-brand); }
+.recall-card:active { transform: scale(.995); }
+/* ==========================================================================
+   首页：内容优先（商业级：一屏一个任务）
+   原结构是「全屏 3D 场景 + 底部小面板」——场景是主角，任务被压在底部。
+   现在把面板提为主视区（58vh，内部可滚动），3D 只做氛围背景并压暗。
+   不改画布与 Book3D 的尺寸逻辑，避免 book-mode 打不开。
+   ========================================================================== */
+.home-sheet {
+  height: 58vh;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+  box-shadow: var(--sh-2);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: var(--s-3) var(--s-4) var(--s-4);
+}
+.home-sheet #recent-row { flex: 1 1 auto; overflow-y: auto; align-content: flex-start; }
+.home-sheet .home-actions { margin-top: var(--s-3); }
+#trip-title { font-size: var(--fs-2xl) !important; line-height: 1.15; }
+#trip-sub { margin-top: var(--s-1); }
+.home-sheet .hs-head { align-items: flex-start; }
+
+/* 背景场景压暗：让面板边缘干净、文字不飘在杂乱背景上 */
+.home-book-wrap::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(23,35,31,.20) 0%,
+    rgba(23,35,31,.04) 30%,
+    rgba(23,35,31,.10) 62%,
+    rgba(23,35,31,.38) 100%);
+}
+/* 头部信息在压暗背景上必须用白字 */
+.home-head .brand { background: rgba(255,255,255,.92) !important; }
+.home-head .brand b { color: var(--c-ink) !important; }
+.home-head .brand span { color: var(--c-ink-2) !important; }
+/* 缩略条 -> 照片网格：面板要"被内容填满"，而不是一行图 + 半屏留白 */
+.home-sheet #recent-row {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s-2);
+  padding: var(--s-2) 0 !important;
+  overflow-y: auto;
+  align-content: start;
+}
+.home-sheet #recent-row .sticker-card,
+.home-sheet #recent-row .pattern-card {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-sm) !important;
+}
+.home-sheet #recent-row .sticker-card img { width: 100%; height: 100%; object-fit: cover; }
+.home-sheet #recent-row .empty {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 96px;
+  border: 1px dashed var(--c-line);
+  border-radius: var(--r-sm);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+/* ==========================================================================
+   触控目标 ≥44×44（审计实测 9 处不达标：40×40 图标钮、31~32px 高胶囊）
+   ========================================================================== */
+.head-ico, .settings, .back, .sc-close, .cs-close, .ov-close, .cf-x,
+.cd-sound, .sd-fav, .cd-tool, .cd-fav {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.crumb-pill, .pv-modes b, .vol-nav b, .st-row .sw {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.pv-modes b, .vol-nav b { padding: 0 16px; }
+.crumb-pill { padding: 0 14px; }
+/* 隐私页等处的行内文字按钮 */
+.privacy-body button, .page-body .link-btn { min-height: 44px; }
+/* ==========================================================================
+   第 8 轮：按像素测量结论修正（子代理实测数据为依据）
+   问题清单（实测）：
+   · 三种白并存：#FFFFFF(首页卡) / #FFFFFF(设置卡) / #F4F7F5(更多页底)
+   · 设置页底是 #E2ECE7→#EAF0ED 渐变，不是纸
+   · 设置页统计面板白字压在 #E2ECE7→#214E40 上，左侧对比度仅 2.35:1
+   · 首页 CTA 是 #214E40→#214E40 渐变、宽 221 不居中；ghost 按钮白底压白卡=看不见
+   · 一屏四个左缘：卡13 / 文字29 / 网格34.5 / CTA29
+   · 设置页四套右边距：371 / 386.5 / 391.5 / 392
+   ========================================================================== */
+
+/* ① 纸只有一种：抹掉页面与卡片的渐变和第二种白。
+   .page-body 不再单独刷 !important 底色：它是 .view 的子元素，默认透明即可继承纸色，
+   留着这条只会逼别处用 !important 反压（个人页半透明背景即是一例）。 */
+body, .view { background: var(--c-paper) !important; background-image: none !important; }
+/* 2026-10-26 改：旧决定「卡片也用纸色」是为奶油底服务的（卡比页略白一点点还看得见）。
+   换成冷杉绿 + 云雾白之后 --c-paper 就是页面底，卡片跟着同色等于整块消失
+   （surface-audit 实测 .friend-card 背景 rgb(244,247,245) 与页面完全一致）。
+   现在分三层：页面 #F4F7F5 → 浅染带 #E2ECE7 → 卡面 #FFFFFF。 */
+.mini-card, .friend-card, .map-card, .cd-card, .fp-card, .cs-card,
+.sc-board, .sheet-card, .list-card, .pv-card, .print-card, .two-cards {
+  background: var(--c-surface) !important;
+}
+/* 分组列表（.st-group）不画卡片：它是「一段列表」，靠发丝线分行，见下方 ③ */
+.st-group { background: transparent !important; }
+/* 卡片靠描边+阴影分层 */
+.mini-card, .friend-card, .map-card, .list-card, .pv-card, .print-card, .two-cards {
+  border: 1px solid var(--c-line) !important;
+  box-shadow: var(--sh-1) !important;
+}
+
+/* ② 统计面板改单色深松绿：白字 4.6:1（原渐变左端只有 2.35:1） */
+.st-hero, .gz-head {
+  background: var(--c-brand) !important;
+  background-image: none !important;
+  box-shadow: var(--sh-1) !important;
+}
+.g-z-head, .st-hero-cell b, .st-hero-cell span { color: #FFFFFF !important; }
+
+/* ③ 一条左轴：页面 24 / 卡片内 40；行高固定 56 */
+.page-body { padding-left: var(--s-5) !important; padding-right: var(--s-5) !important; }
+.st-row, .list-row { min-height: 56px; padding: 0 var(--s-4) !important; display: flex; align-items: center; }
+.st-row .v, .list-row .v { margin-left: auto; text-align: right; }
+
+/* ④ 首页：卡片贴满（去掉 13px 凭空间隙），网格与文字同一左轴 */
+.home-sheet {
+  left: 0 !important; right: 0 !important; bottom: 0 !important;
+  border-radius: var(--r-lg) var(--r-lg) 0 0 !important;
+  border-left: none !important; border-right: none !important; border-bottom: none !important;
+  padding: var(--s-4) var(--s-5) var(--s-5) !important;
+}
+.home-sheet .hs-head, .home-sheet #recall-slot, .home-sheet .home-actions { padding-left: 0 !important; padding-right: 0 !important; }
+.home-sheet #recent-row { padding-left: 0 !important; padding-right: 0 !important; gap: var(--s-4) !important; }
+
+/* ⑤ 主 CTA：单色、满宽的一半以上、与次按钮等高；ghost 在纸底上靠描边可见 */
+.home-actions { grid-template-columns: 1fr 1fr !important; gap: var(--s-3) !important; }
+.home-actions .btn { min-height: 52px; border-radius: var(--r-pill); }
+.btn-orange, .btn-primary { background: #214E40 !important; background-image: none !important; }
+.home-actions .btn-ghost { background: var(--c-paper) !important; border: 1px solid var(--c-line) !important; }
+
+/* ⑥ 缩略图：统一白边贴纸感（在纸底上白边才看得见），并压平亮度差 */
+.home-sheet #recent-row .sticker-card {
+  border: 3px solid #FFFFFF !important;
+  box-shadow: 0 1px 3px rgba(23,35,31,.10) !important;
+  background: #FFFFFF !important;
+}
+.home-sheet #recent-row .sticker-card img { filter: saturate(.92) contrast(1.02); }
+
+/* ⑦ 更多页分组间空白：130~145px 压到 24 */
+.st-label { margin: var(--s-5) 0 var(--s-2) !important; }
+.st-group + .st-label { margin-top: var(--s-5) !important; }
+
+/* ⑧ 悬浮卡：说明文字 10px/2.82:1 → 13px 且加深；日期单行 */
+.cd-oneliner { font-size: var(--fs-sm) !important; color: var(--c-ink-2) !important; padding: var(--s-2) !important; background: var(--c-surface-2) !important; }
+.cd-date { font-size: var(--fs-xs) !important; white-space: nowrap; }
+.cd-detail { font-size: var(--fs-sm) !important; }
+.cd-right { padding: var(--s-4) !important; }
+
+/* ⑨ 出声角标：白字压深底 */
+.cd-sound { background: var(--c-brand) !important; color: #FFFFFF !important; }
+.cd-sound.off { background: rgba(23,35,31,.62) !important; }
+/* 贴纸卡内的文字色收口（扩展审计新抓出的 4 处：改 4.21 / × 1.92 / +人物 3.06 / 寄语 1.59） */
+.cd-note { color: var(--c-ink) !important; }
+.cd-note:empty::before { content: "写点什么…"; color: var(--c-ink-2); }
+.cd-place, .cd-place span { color: var(--c-brand) !important; }
+.cd-place em { color: #214E40 !important; }
+.cd-chip { color: var(--c-ink) !important; background: var(--c-surface-2) !important; }
+.cd-chip em { color: var(--c-ink-2) !important; }
+.cd-chip.add { color: var(--c-ink-2) !important; background: var(--c-paper) !important; }
+.cd-note, .cd-note * { color: var(--c-ink) !important; -webkit-text-fill-color: var(--c-ink); }
+
+/* ==========================================================================
+   第 9 轮：左轴收敛
+   实测每屏仍有 14~26 个文字左缘值。根因是列表行内部用 inline 布局，
+   「图标 + 文字」的间距由内容撑出来。改成固定栅格，文字左缘唯一。
+   ========================================================================== */
+.st-row, .list-row {
+  display: grid !important;
+  grid-template-columns: 30px 1fr auto auto;
+  align-items: center;
+  column-gap: var(--s-3);
+  min-height: 56px;
+  padding: 0 var(--s-4) !important;
+}
+.st-row > i[data-icon]:first-child,
+.list-row > i[data-icon]:first-child {
+  width: 30px; height: 30px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.st-row > .t, .list-row > .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-row > .v, .list-row > .v { margin: 0 !important; text-align: right; }
+.st-row > i[data-icon]:last-child, .list-row > i[data-icon]:last-child { justify-self: end; }
+
+/* 统计块内部对齐：数字与标签共用一条中线，不各占一个左缘 */
+.stat-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+/* 照片网格与卡片内文字同轴（去掉网格自身的额外内缩） */
+.home-sheet #recent-row { padding-left: 0 !important; padding-right: 0 !important; }
+/* 拍摄页模式切换（照片/Live）：未选中态实测仅 2.77:1 */
+.cam-mode b, .cam-mode span { color: var(--c-ink-2) !important; }
+.cam-mode b.on, .cam-mode span.on {
+  color: #FFFFFF !important;
+  background: var(--c-brand) !important;
+}
+/* 拍摄页模式药丸：给不透明底，让对比度可确定 */
+.cam-mode b, .cam-mode span { background: var(--c-paper) !important; }
+.cam-mode b.on, .cam-mode span.on { background: var(--c-brand) !important; }
+/* ==========================================================================
+   CRITICAL：键盘焦点环（此前完全没有 —— 只在鼠标/触屏下可用，键盘用户看不到焦点）
+   规范：可见焦点环 2–4px，与品牌色一致，不得移除。
+   ========================================================================== */
+:where(button, a, [onclick], [role="button"], input, textarea, select, [contenteditable="true"]):focus-visible {
+  outline: 2px solid var(--c-brand);
+  outline-offset: 2px;
+  border-radius: inherit;
+}
+/* 深色底上的焦点环改用浅色，保证可见 */
+.st-hero :focus-visible, .gz-head :focus-visible, .btn-orange:focus-visible {
+  outline-color: #FFFFFF;
+}
+/* ==========================================================================
+   去掉"网页味"（实测 6 项）：
+   · touch-action: auto（有 300ms 点击延迟与双击缩放）
+   · overscroll-behavior: auto（下拉会触发浏览器刷新/橡皮筋）
+   · 图片可拖拽、长按弹浏览器"存储图片"菜单
+   · 底栏未用 env(safe-area-inset-*)，与 iPhone home indicator 相撞
+   · 文本尺寸可被系统缩放破坏（text-size-adjust）
+   ========================================================================== */
+html, body {
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+img, canvas, .sticker-card, .sc-item img, .home-sheet #recent-row .sticker-card {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+/* 安全区：底栏与首页面板都不与系统手势条相撞 */
+.tabbar {
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.home-sheet {
+  padding-bottom: calc(var(--s-5) + env(safe-area-inset-bottom, 0px)) !important;
+}
+.cf-bar {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+}
+/* 头部避开刘海 */
+.home-head, .page-body, .map-head { padding-top: env(safe-area-inset-top, 0px); }
+/* ==========================================================================
+   第 23 轮：去掉「圆角白卡堆叠」
+   实测：设置页 7 个卡片式容器、首页 13 个、更多页 5 个。
+   做法：分组容器不再画成卡片 —— 去背景、去描边、去圆角，
+   行与行改用发丝分隔线 + 留白。卡片只在"需要浮起"的地方保留（弹层、托盘）。
+   ========================================================================== */
+.st-group {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.st-group .st-row {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--c-line) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.st-group .st-row:last-child { border-bottom: none !important; }
+.st-row:active { background: rgba(23,35,31,.035) !important; }
+
+/* 分组标题：更像排版而不是"卡片标题" */
+.st-label {
+  font-size: var(--fs-xs) !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase;
+  /* ink-3 只允许出现在图标/分隔线上；分组标题是文字，必须 ink-2（实测 ink-3 只有 2.7:1） */
+  color: var(--c-ink-2) !important;
+  font-family: "PingFang SC", system-ui, sans-serif !important;
+  margin: var(--s-6) 0 var(--s-2) !important;
+}
+.st-label:first-of-type { margin-top: var(--s-5) !important; }
+
+/* 正文口径统一到 15px：带句子的说明都从 13 提到 15 */
+.st-hint, .cd-hint, .cf-hint, .sc-cap, .st-foot span,
+.pf-head .bio, #trip-sub, .cd-detail, .recall-text span,
+.gz-atlas-item span, .gz-cell span, .home-sheet .sub {
+  font-size: var(--fs-md) !important;
+  line-height: 1.5 !important;
+}
+/* 真正的徽标/落款才允许 11px */
+.cf-chip, .cd-chip, .st-foot span, .cd-date { font-size: var(--fs-xs) !important; }
+/* 第 24 轮：正文/说明字号收口
+   带句子的说明一律 15px；法务与来源提示 13px（必须能读到，不能 11px）。
+   注：上一轮"每屏 6~9 条过小正文"的统计有误——隐藏视图里的节点被子元素自身的
+   display 判活，实际每屏只有 1~3 条。这条记在文档里，避免下轮被假数字带偏。 */
+.empty, .cam-hint, .st-row .v, .list-row .v, .map-stats, .cam-tip {
+  font-size: var(--fs-md) !important;
+  line-height: 1.5 !important;
+}
+em, .gz-soon, .st-foot span, .home-head .brand span {
+  font-size: var(--fs-sm) !important;
+}
+/* ==========================================================================
+   第 31 轮（看图后修正）：我第 5 轮把面板拉到 58vh 填满，结果把 3D 书整个盖住了。
+   现在：面板回到内容高度、按内容撑开，让书露出来；按钮去掉高光渐变；去掉无意义铃铛。
+   ========================================================================== */
+.home-sheet {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 54vh;
+  display: flex;
+  flex-direction: column;
+}
+/* 网格不再 flex 撑满，消掉 350px 死白 */
+.home-sheet #recent-row {
+  flex: 0 0 auto !important;
+  overflow-y: auto;
+  max-height: 34vh;
+}
+.home-sheet .home-actions { margin-top: var(--s-4) !important; }
+
+/* 主按钮：去掉光泽渐变（那一层高光是"廉价"的直接来源） */
+.btn-orange, .btn-primary, .home-actions .btn-orange {
+  background-image: none !important;
+  background-color: #214E40 !important;
+  box-shadow: 0 1px 2px rgba(23,35,31,.10) !important;
+}
+.btn-orange::after, .btn-orange::before,
+.btn-primary::after, .btn-primary::before { display: none !important; content: none !important; }
+.btn:active, .btn-orange:active { transform: scale(.985) !important; }
+
+/* 按钮内图标与文字对齐更紧凑 */
+.home-actions .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); }
+/* 修回归：上一版 max-height 把「拍一段/成一册」挤出屏幕。面板按内容撑开，网格限 2 行。 */
+.home-sheet {
+  max-height: none !important;
+  height: auto !important;
+}
+.home-sheet #recent-row {
+  max-height: 196px !important;
+  overflow-y: auto !important;
+  flex: 0 0 auto !important;
+}
+.home-sheet .home-actions { margin-top: var(--s-4) !important; flex: 0 0 auto !important; }
+/* 面板必须抬到底栏之上：第 5 轮设了 bottom:0 贴满，导致「拍一段/成一册」被 tabbar 压住 */
+.home-sheet {
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  left: var(--s-3) !important;
+  right: var(--s-3) !important;
+  border-radius: var(--r-lg) !important;
+  border: 1px solid var(--c-line) !important;
+  box-shadow: var(--sh-2) !important;
+  padding-bottom: var(--s-4) !important;
+}
+/* 吉祥物已按反馈移除：字母章头像（不用插画形象） */
+.pf-head .avatar.mono {
+  width: 52px; height: 52px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--c-brand-soft);
+  color: var(--c-brand);
+  font-family: var(--font-disp);
+  font-size: 22px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+/* ==========================================================================
+   修「遮挡」真因：.st-group 有 overflow:hidden，且作为 flex 子项被压扁
+   （实测分组高 65px、内容 224px → 后面的行被裁掉，页面上只剩每段第一行）
+   ========================================================================== */
+.st-group {
+  flex: 0 0 auto !important;      /* 不许收缩 */
+  overflow: visible !important;   /* 不许裁内容 */
+  height: auto !important;
+  min-height: 0 !important;
+}
+/* 页面体改为滚动容器，并给底栏留出安全内边距。
+   NO_TAB 视图（设置/隐私/贵州/讲解/探索/行程/打印）没有 tabbar，
+   兜底只留一档呼吸位；真正需要让出底栏的只有带 tabbar 的四个视图。 */
+.view.active > .page-body,
+#profile-body, #settings-body, #guizhou-body, #privacy-body {
+  display: block !important;
+  overflow-y: auto !important;
+  height: 100% !important;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+  -webkit-overflow-scrolling: touch;
+}
+#profile-body, #view-home .page-body, #view-square .page-body, #view-map .page-body {
+  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+}
+/* 行不再被压缩 */
+.st-row, .list-row { flex: 0 0 auto !important; }
+/* ==========================================================================
+   书内页修复：工具药丸被压成竖排 + 托盘被工具栏盖住
+   （截图实测：整理/文字/展示柜/导出成册/打印 全部逐字换行成竖排椭圆）
+   ========================================================================== */
+/* #book-tools / #book-tray 这两个 id 在 index.html 里不存在，
+   同行的 .book-tools / .tool-bar / .book-tray / .tray 才是活选择器 */
+.book-tools, .tool-bar {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: var(--s-2) !important;
+  overflow-x: auto;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.book-tools .tool-pill, .tool-bar .tool-pill,
+.tool-pill {
+  flex: 0 0 auto !important;          /* 关键：不许被压窄 */
+  width: auto !important;
+  min-width: auto !important;
+  max-width: none !important;
+  white-space: nowrap !important;     /* 关键：不许逐字换行 */
+  padding: 10px var(--s-4) !important;
+  border-radius: var(--r-pill) !important;
+  display: inline-flex; align-items: center; gap: var(--s-1);
+  font-size: var(--fs-sm) !important;
+  line-height: 1.2;
+}
+/* 托盘与工具栏不再重叠 */
+.book-tray, .tray {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.book-tools, .tool-bar {
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+}
+/* ==========================================================================
+   第 32 轮：间距节奏 + 组件语义（按截图实测错位重做）
+   水平：页边 20 / 图标列 20 / 图标↔文字 12 → 文字恒在 x=52
+   垂直：段间 32 / 段标题下 8 / 行高 52
+   语义：导航行带箭头；动作行不带；标题不用装饰竖条
+   ========================================================================== */
+:root { --gut: 20px; --row-h: 52px; --icon-w: 20px; --icon-gap: 12px; }
+
+.page-body { padding-left: var(--gut) !important; padding-right: var(--gut) !important; }
+
+.st-label {
+  margin: var(--s-6) 0 var(--s-2) !important;
+  padding: 0 !important;
+  font-size: 12px !important;
+  letter-spacing: .08em !important;
+  color: var(--c-ink-2) !important;
+  font-family: "PingFang SC", system-ui, sans-serif !important;
+}
+.st-label::before { content: none !important; }
+.st-label:first-of-type { margin-top: var(--s-5) !important; }
+
+.st-group { margin: 0 !important; }
+.st-row, .list-row {
+  grid-template-columns: var(--icon-w) minmax(0,1fr) auto auto;
+  column-gap: var(--icon-gap) !important;
+  min-height: var(--row-h) !important;
+  padding: 0 !important;
+}
+.st-row > i[data-icon]:first-child { width: var(--icon-w) !important; height: var(--icon-w) !important; }
+.st-row .t { font-size: var(--fs-md) !important; }
+.st-row .v { font-size: var(--fs-sm) !important; color: var(--c-ink-2) !important; }
+.st-row.action { grid-template-columns: var(--icon-w) 1fr !important; }
+
+.hs-title h1, #trip-title { font-size: var(--fs-xl) !important; }
+.home-sheet { padding: var(--s-4) var(--gut) var(--s-4) !important; }
+.home-actions { display: flex !important; flex-direction: column !important; gap: var(--s-1) !important; }
+.home-actions .btn-orange { width: 100% !important; min-height: 52px !important; }
+.btn-link {
+  background: none; border: none; padding: 8px 2px;
+  color: var(--c-ink-2); font-size: var(--fs-sm); font-family: inherit;
+  display: inline-flex; align-items: center; gap: 4px; justify-content: center;
+  cursor: pointer;
+}
+.btn-link:active { color: var(--c-ink); }
+
+.home-sheet #recent-row { grid-template-columns: repeat(4, 1fr) !important; gap: var(--s-2) !important; }
+/* 空态是 #recent-row 里唯一的格子：它是 3 行的卡片，不是一张贴纸。
+   不加这句会被 4 列网格压成 1/4 宽（390px 视口实测 68px），
+   "把今天，留一页"逐字竖排、文案塌成 16px 一条 —— 首页第一眼就是坏的。 */
+.home-sheet #recent-row .home-empty { grid-column: 1 / -1; }
+.home-sheet #recent-row .sticker-card {
+  border: none !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+  background: var(--c-surface-2) !important;
+  overflow: hidden;
+}
+
+.stat-row {
+  display: flex !important; gap: var(--s-6) !important;
+  background: none !important; border: none !important; box-shadow: none !important;
+  padding: var(--s-2) 0 var(--s-1) !important; margin: 0 !important;
+}
+.stat-cell { flex-direction: row !important; align-items: baseline !important; gap: var(--s-1) !important; }
+.stat-cell .ico { display: none !important; }
+.stat-cell b { font-size: var(--fs-lg) !important; font-weight: 600; color: var(--c-ink) !important; }
+.stat-cell span { font-size: var(--fs-sm) !important; color: var(--c-ink-2) !important; }
+/* 收尾：统计列不要竖线；品牌落款改为素文字，不做粉色卡片 */
+.stat-cell { border: none !important; box-shadow: none !important; background: none !important; }
+.st-foot {
+  background: none !important; border: none !important; box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: var(--s-5) 0 0 !important; margin: 0 !important;
+}
+.st-foot b { font-size: var(--fs-sm) !important; color: var(--c-ink-2) !important; font-weight: 500; }
+.st-foot span { font-size: var(--fs-xs) !important; color: var(--c-ink-2) !important; }
+/* 对比度实测 3.65:1（--c-ink-3 #74847C on #F4F7F5）不达 4.5，落款正文改用 ink-2（5.9:1） */
+/* ==========================================================================
+   动效：贴纸按压抬升 + 悬浮卡视差
+   · 贴纸按下去要"翘起来"（scale + 轻微旋转 + 阴影加深），像把纸片拈起来
+   · 悬浮卡跟随指针倾斜（±4°），产生"卡片有厚度"的错觉
+   两条都只用 transform/opacity，不触发重排。
+   ========================================================================== */
+.home-sheet #recent-row .sticker-card {
+  transition: transform .16s cubic-bezier(.2,.9,.3,1), box-shadow .16s ease, filter .16s ease;
+  will-change: transform;
+}
+.home-sheet #recent-row .sticker-card:active {
+  transform: scale(1.07) rotate(-1.4deg);
+  box-shadow: 0 10px 22px rgba(23,35,31,.20);
+  filter: brightness(1.03);
+}
+/* 贴纸被"拈起"后短暂抬起（点击瞬间加 class，180ms 后移除） */
+.home-sheet #recent-row .sticker-card.peel {
+  animation: peelUp .34s cubic-bezier(.2,.9,.25,1) forwards;
+  z-index: 3;
+}
+@keyframes peelUp {
+  0%   { transform: scale(1) rotate(0deg); box-shadow: none; }
+  45%  { transform: scale(1.14) rotate(-2.2deg) translateY(-6px); box-shadow: 0 14px 26px rgba(23,35,31,.24); }
+  100% { transform: scale(1.02) rotate(0deg); box-shadow: 0 6px 14px rgba(23,35,31,.16); }
+}
+
+/* 悬浮卡视差：由 JS 写 --tilt-x / --tilt-y */
+.cd-card {
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform .12s ease-out;
+  transform-style: preserve-3d;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-sheet #recent-row .sticker-card:active,
+  .home-sheet #recent-row .sticker-card.peel,
+  .cd-card { transform: none !important; animation: none !important; }
+}
+/* ==========================================================================
+   书内工具栏修复：5 个药丸在 430px 下放不下，justify-content:center 会把首尾
+   推出屏幕（截图里"整理/打印"掉到两角）。改为可横向滚动 + 收紧尺寸，
+   并让提示条固定在工具栏下方，不再压住按钮。
+   ========================================================================== */
+.book-tools {
+  display: flex !important;
+  justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  gap: var(--s-2) !important;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  padding: 0 var(--s-4) !important;
+  bottom: calc(54px + env(safe-area-inset-bottom, 0px)) !important;
+  scrollbar-width: none;
+}
+.book-tools::-webkit-scrollbar { display: none; }
+.book-tools .tool-pill {
+  flex: 0 0 auto !important;
+  padding: 8px 12px !important;
+  font-size: var(--fs-sm) !important;
+  white-space: nowrap !important;
+  min-height: 38px;
+}
+.book-hint {
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 61;
+}
+/* 收紧到 5 个药丸一行放得下（430px 内容宽 398px） */
+.book-tools { gap: 6px !important; padding: 0 12px !important; }
+.book-tools .tool-pill { padding: 8px 10px !important; font-size: 13px !important; }
+/* 触控 ≥44：文字链、药丸、齿轮都给到 46px（留 2px 抗浮点取整误差） */
+.btn-link { min-height: 44px !important; display: inline-flex !important; align-items: center; justify-content: center; }
+.pv-modes b, .vol-nav b { min-height: 46px !important; }
+.pf-head .settings, .settings { min-width: 46px !important; min-height: 46px !important; }
+/* 隐私页「修改」按钮：btn-sm 只有 40px 高，补到 44（最后一条触控残留） */
+.btn.btn-sm, .btn-sm { min-height: 44px !important; padding-top: 0 !important; padding-bottom: 0 !important; display: inline-flex; align-items: center; justify-content: center; }
+/* ==========================================================================
+   手账视觉签名：和纸胶带（对齐设计稿 draft_01/02）
+   设计稿里每张照片都是"贴在纸上"的：左上/右上角各一段半透明胶带，
+   轻微旋转、边缘有撕裂感。这是"手账"和"相册网格"的分水岭。
+   纯装饰层：绝对定位、不影响布局、不参与点击。
+   ========================================================================== */
+.home-sheet #recent-row .sticker-card {
+  position: relative;
+  overflow: visible !important;
+}
+.home-sheet #recent-row .sticker-card::before,
+.home-sheet #recent-row .sticker-card::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 12px;
+  background: rgba(220, 229, 224, .55);       /* 和纸：半透明米黄 */
+  box-shadow: 0 1px 2px rgba(23,35,31, .10);
+  pointer-events: none;
+  z-index: 2;
+  /* 两端做不规则缺口，模拟撕口 */
+  clip-path: polygon(0 12%, 8% 0, 96% 6%, 100% 30%, 92% 100%, 6% 92%, 2% 62%);
+}
+.home-sheet #recent-row .sticker-card::before {
+  top: -6px; left: -8px;
+  transform: rotate(-11deg);
+}
+.home-sheet #recent-row .sticker-card::after {
+  top: -5px; right: -9px;
+  transform: rotate(9deg);
+  background: rgba(186, 206, 186, .55);       /* 第二条用灰绿，交替色 */
+}
+/* 每 3 张换一组配色，避免整齐划一 */
+.home-sheet #recent-row .sticker-card:nth-child(3n+1)::before { background: rgba(226, 236, 231, .52); }
+.home-sheet #recent-row .sticker-card:nth-child(3n+1)::after  { background: rgba(203, 222, 211, .58); }
+.home-sheet #recent-row .sticker-card:nth-child(3n+2)::before { background: rgba(186, 206, 186, .55); }
+.home-sheet #recent-row .sticker-card:nth-child(3n+2)::after  { background: rgba(220, 229, 224, .55); }
+/* 胶带需要一点外扩空间，网格留缝 */
+.home-sheet #recent-row { padding: 10px 6px 6px !important; gap: 14px !important; }
+/* 胶带加强：更宽、更实、角度更随机（原来是 34×12 太像色块） */
+.home-sheet #recent-row .sticker-card::before,
+.home-sheet #recent-row .sticker-card::after {
+  width: 44px;
+  height: 15px;
+  opacity: .95;
+  box-shadow: 0 1px 3px rgba(23,35,31, .14);
+  /* 加一条极淡的纵向压痕，模拟和纸上手撕的纤维 */
+  background-image: linear-gradient(90deg, rgba(255,255,255,.35), rgba(255,255,255,0) 30%, rgba(255,255,255,0) 70%, rgba(255,255,255,.28));
+}
+.home-sheet #recent-row .sticker-card::before { top: -8px; left: -12px; transform: rotate(-14deg); }
+.home-sheet #recent-row .sticker-card::after  { top: -7px; right: -13px; transform: rotate(12deg); }
+/* 第二行角度反向，避免"一顺儿" */
+.home-sheet #recent-row .sticker-card:nth-child(n+5)::before { transform: rotate(10deg); }
+.home-sheet #recent-row .sticker-card:nth-child(n+5)::after  { transform: rotate(-9deg); }
+/* 修正：clip-path 斜切过猛导致读成大三角。改成轻微歪的四边形（真胶带形态） */
+.home-sheet #recent-row .sticker-card::before,
+.home-sheet #recent-row .sticker-card::after {
+  width: 38px; height: 13px;
+  clip-path: polygon(3% 0, 100% 7%, 96% 100%, 0 92%);
+}
+.home-sheet #recent-row .sticker-card::before { top: -7px; left: -9px; transform: rotate(-8deg); }
+.home-sheet #recent-row .sticker-card::after  { top: -6px; right: -10px; transform: rotate(7deg); }
+.home-sheet #recent-row .sticker-card:nth-child(n+5)::before { transform: rotate(6deg); }
+.home-sheet #recent-row .sticker-card:nth-child(n+5)::after  { transform: rotate(-6deg); }
+/* ==========================================================================
+   波浪裁边贴纸（die-cut）—— 设计稿的品牌签名
+   结构：.sc-wrap（承托 + 胶带）> .sticker-card（白纸，被 --diecut 裁形）> img
+   mask 会裁掉 box-shadow 与伪元素，所以胶带必须放在外层 .sc-wrap 上。
+   ========================================================================== */
+.home-sheet #recent-row .sc-wrap {
+  position: relative;
+  /* 网格里仍按卡片占位 */
+  display: block;
+}
+.home-sheet #recent-row .sc-wrap .sticker-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 7px;
+  border-radius: 0;
+  background: #FFFFFF;
+  box-shadow: none;
+  -webkit-mask-image: var(--diecut);
+  mask-image: var(--diecut);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: transform var(--d-2) var(--e-out);
+}
+.home-sheet #recent-row .sc-wrap:active .sticker-card { transform: scale(.955); }
+.home-sheet #recent-row .sc-wrap .sticker-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+/* 胶带在外层，不被裁切 */
+.home-sheet #recent-row .sc-tape {
+  position: absolute;
+  width: 38px;
+  height: 13px;
+  z-index: 3;
+  pointer-events: none;
+  clip-path: polygon(3% 0, 100% 7%, 96% 100%, 0 92%);
+  box-shadow: 0 1px 1px rgba(23, 35, 31, .10);
+}
+.home-sheet #recent-row .sc-tape.l {
+  top: -6px; left: -8px; transform: rotate(-8deg);
+  background: rgba(234, 240, 237, .82);
+}
+.home-sheet #recent-row .sc-tape.r {
+  top: -5px; right: -9px; transform: rotate(7deg);
+  background: rgba(200, 218, 205, .78);
+}
+.home-sheet #recent-row .sc-wrap:nth-child(2n) .sc-tape.l {
+  background: rgba(226, 236, 231, .80); transform: rotate(6deg);
+}
+.home-sheet #recent-row .sc-wrap:nth-child(2n) .sc-tape.r {
+  background: rgba(220, 229, 224, .78); transform: rotate(-7deg);
+}
+/* 胶带尺寸锁定：之前被通用规则撑成便签大小 */
+.home-sheet #recent-row .sc-wrap > .sc-tape {
+  width: 38px !important;
+  min-width: 0 !important;
+  max-width: 40px !important;
+  height: 13px !important;
+  min-height: 0 !important;
+  display: block !important;
+  flex: none !important;
+}
+/* 贴纸必须是裁出来的，不允许残留圆角 */
+.home-sheet #recent-row .sc-wrap .sticker-card { border-radius: 0 !important; }
+.home-sheet #recent-row .sc-wrap .sticker-card img { border-radius: 0 !important; }
+/* 波浪边是从白纸上"裁"出来的，白边要够宽才读得出 */
+.home-sheet #recent-row .sc-wrap .sticker-card { padding: 10px !important; }
+/* ===== 书内：右侧竖排工具轨道 + 底部大居中药丸（对齐 design draft_02） ===== */
+.book-rail {
+  position: fixed; right: 14px; top: 42%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 10px; z-index: 40;
+}
+.book-rail .rail-btn {
+  width: 52px; height: 52px; padding: 0; border: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 2px 8px rgba(23, 35, 31, .16), inset 0 0 0 .5px rgba(23, 35, 31, .08);
+  color: var(--c-ink);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: transform .18s var(--e-out), background .18s linear;
+}
+.book-rail .rail-btn i { color: var(--c-brand-deep, #214E40); }
+.book-rail .rail-btn b { font-size: 9px; font-weight: 500; letter-spacing: .02em; color: var(--c-ink-2); line-height: 1; }
+.book-rail .rail-btn:active { transform: scale(.94); background: rgba(255,255,255,1); }
+
+.book-cta {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: min(72vw, 300px); height: 54px; padding: 0;
+  border: none; border-radius: 27px; cursor: pointer;
+  background: var(--c-brand-deep, #214E40); color: #FFFFFF;
+  font-size: var(--fs-md, 15px); font-weight: 600; letter-spacing: .02em;
+  box-shadow: 0 8px 22px rgba(33,78,64, .30);
+  transition: transform .16s var(--e-out), box-shadow .16s linear;
+  z-index: 40;
+}
+.book-cta i { color: #FFFFFF; }
+.book-cta:active { transform: translateX(-50%) scale(.97); box-shadow: 0 4px 12px rgba(33,78,64, .26); }
+/* 提示条与底部药丸抢位：提示文案已在托盘里重复，书内隐藏 */
+body.book-mode .book-hint { display: none !important; }
+
+/* ===== 暖奶油画布 + 柔和暗角（design draft 的底色语言） ===== */
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 3;
+  background:
+    radial-gradient(130% 78% at 50% 34%, rgba(255,255,255,0) 46%, rgba(23,35,31,.14) 82%, rgba(23,35,31,.22) 100%);
+  mix-blend-mode: multiply;
+}
+/* ===== 首页：照片是"贴上去的"，不是画廊格子 ===== */
+.home-sheet {
+  background:
+    radial-gradient(120% 70% at 50% 0%, #FFFFFF 0%, #F4F7F5 46%, #EAF0ED 100%) !important;
+  box-shadow: 0 -1px 0 rgba(255,255,255,.9) inset, 0 -10px 34px rgba(23,35,31,.13) !important;
+}
+.home-sheet #recent-row .sc-wrap { transform: none; }
+.home-sheet #recent-row .sc-wrap:nth-child(4n+1) .sticker-card { transform: rotate(-1.6deg); }
+.home-sheet #recent-row .sc-wrap:nth-child(4n+2) .sticker-card { transform: rotate(1.1deg); }
+.home-sheet #recent-row .sc-wrap:nth-child(4n+3) .sticker-card { transform: rotate(1.8deg); }
+.home-sheet #recent-row .sc-wrap:nth-child(4n+4) .sticker-card { transform: rotate(-1.2deg); }
+.home-sheet #recent-row .sc-wrap .sticker-card {
+  box-shadow: 0 2px 5px rgba(23,35,31,.16), 0 6px 14px rgba(23,35,31,.08) !important;
+  transition: transform .18s var(--e-out), box-shadow .18s linear;
+}
+.home-sheet #recent-row .sc-wrap .sticker-card:active { transform: scale(.96) rotate(0deg); }
+.home-sheet #recent-row .sticker-card img { object-fit: cover; }
+/* 照片统一方形并裁切，避免长宽不一撑破白色纸边 */
+.home-sheet #recent-row .sc-wrap .sticker-card { aspect-ratio: 1 / 1 !important; }
+.home-sheet #recent-row .sc-wrap .sticker-card img {
+  display: block; width: 100% !important; height: 100% !important;
+  aspect-ratio: 1 / 1; object-fit: cover;
+}
+/* ===== 贴纸托盘：收紧空态，标签做编辑感的书名号式前缀 ===== */
+body.book-mode .sticker-tray {
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.97), rgba(255,255,255,.99));
+  box-shadow: 0 -1px 0 rgba(255,255,255,.9) inset, 0 -10px 26px rgba(23,35,31,.10);
+  padding-top: 12px;
+}
+body.book-mode .tray-label {
+  font-size: 12px; font-weight: 600; letter-spacing: .10em; color: var(--c-ink-2, #52635C);
+  text-transform: none;
+}
+body.book-mode .tray-row .tray-empty {
+  min-width: 0; flex: 0 0 auto;
+  padding: 8px 14px; border-radius: 10px;
+  border: 1px dashed rgba(116,132,124,.42);
+  font-size: 12px; line-height: 1.35; max-width: 168px;
+  color: var(--c-ink-3, #52635C);
+  background: rgba(255,255,255,.5);
+}
+body.book-mode .tray-row { padding: 4px 4px 6px; }
+/* ===== 拍摄页：控制层从 5 行压到 3 行，画风条不再被屏幕切碎 ===== */
+#view-camera:not(.is-nocam) .cam-mode.cam-mode-top {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 3px; border-radius: 999px;
+  background: rgba(20,28,22,.42);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  margin-left: auto; margin-right: 8px;
+}
+#view-camera .cam-mode.cam-mode-top b {
+  padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  color: rgba(255,255,255,.72); line-height: 1; letter-spacing: .02em;
+}
+#view-camera .cam-mode.cam-mode-top b.on { background: rgba(255,255,255,.94); color: #17231F; }
+
+#view-camera .cam-seg {
+  align-self: center; display: inline-flex; gap: 2px; padding: 3px;
+  border-radius: 999px; background: rgba(20,28,22,.34);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  margin: 0 auto 8px;
+}
+#view-camera .cam-seg b {
+  padding: 5px 14px; border-radius: 999px; font-size: 12px; letter-spacing: .02em;
+  color: rgba(255,255,255,.70); line-height: 1;
+}
+#view-camera .cam-seg b.on { background: rgba(255,255,255,.94); color: #17231F; }
+
+/* 画风条：左右渐隐，最后一项完整可见 */
+#view-camera .cam-strip {
+  display: flex; gap: 10px; align-items: center;
+  overflow-x: auto; scrollbar-width: none;
+  padding: 2px 22px 8px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #17231F 18px, #17231F calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #17231F 18px, #17231F calc(100% - 22px), transparent 100%);
+}
+#view-camera .cam-strip::-webkit-scrollbar { display: none; }
+#view-camera .cam-strip b {
+  flex: 0 0 auto; padding: 6px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 500; letter-spacing: .02em;
+  color: rgba(255,255,255,.80); background: rgba(20,28,22,.30);
+  line-height: 1; white-space: nowrap;
+  transition: background .18s linear, color .18s linear;
+}
+#view-camera .cam-strip b.on { background: rgba(255,255,255,.95); color: #17231F; font-weight: 600; }
+
+#view-camera .cam-recent span, #view-camera .cam-flip span { white-space: nowrap; }
+/* inline-flex 不吃 margin:auto，改成块级 fit-content 才能真居中 */
+#view-camera .cam-seg { display: flex; width: fit-content; margin: 0 auto 8px; }
+/* ===== 设置页：开关被拉成巨球 + 深绿统计带与整页气质不符 ===== */
+.st-row .sw {
+  flex: 0 0 auto !important; width: 46px !important; height: 27px !important; min-height: 27px !important;
+  border-radius: 999px !important; align-self: center;
+  transition: background .2s linear;
+}
+.st-row .sw::after {
+  width: 21px !important; height: 21px !important; left: 3px; top: 3px;
+  box-shadow: 0 1px 3px rgba(23,35,31,.28);
+  transition: transform .2s var(--e-out);
+}
+.st-row .sw.on::after { transform: translateX(19px) !important; }
+
+/* 统计带：浅染带（brand-soft）+ 白卡底，数字用 ink，不再是一块奶油渐变 */
+.st-hero {
+  background: var(--c-surface) !important;
+  border: 1px solid var(--c-line) !important;
+  box-shadow: var(--sh-1) !important;
+  border-radius: var(--r-lg) !important;
+}
+.st-hero-cell { color: var(--c-ink, #17231F) !important; }
+.st-hero-cell b { color: var(--c-brand, #214E40) !important; font-weight: 700; }
+.st-hero-cell span { color: var(--c-ink-2, #52635C) !important; opacity: 1 !important; }
+
+/* 分隔线统一发丝实线 */
+/* 只留发丝下边线：之前写了 border-style 导致左右也长出竖线，把列表变成"盒子" */
+.st-row {
+  border: none !important;
+  border-bottom: 1px solid rgba(23,35,31,.16) !important;
+}
+.st-row:last-child { border-bottom: none !important; }
+/* 视觉 27px、点按仍是 44px：用不可见的 ::before 撑出热区 */
+.st-row .sw::before {
+  content: ""; position: absolute; left: -4px; right: -4px; top: -9px; bottom: -9px;
+  border-radius: 999px;
+}
+/* 展示柜：之前奶油面板规则把软木板盖成了白纸，板子完全看不见 */
+.sc-board {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(33,78,64,.16) 0 1.2px, transparent 1.6px),
+    radial-gradient(circle at 72% 64%, rgba(33,78,64,.13) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 44% 84%, rgba(33,78,64,.10) 0 1.2px, transparent 1.6px),
+    linear-gradient(#DCE5E0, #DCE5E0) !important;
+  background-size: 23px 23px, 31px 31px, 17px 17px, 100% 100% !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 6px rgba(23,35,31,.18), 0 10px 22px -14px rgba(23,35,31,.5) !important;
+  border: 1px solid rgba(23,35,31,.22) !important;
+  height: min(60vh, 486px) !important;
+  overflow: hidden;
+}
+.sc-board .sc-title, .sc-board .sc-count { color: #52635C !important; }
+.sc-card { box-shadow: 0 6px 14px -8px rgba(23,35,31,.55), 0 1px 0 rgba(255,255,255,.7) inset !important; }
+/* 展示柜是全屏模态：背景要挡住首页的 CTA，否则两套按钮同屏 */
+.sc-wrap { background: #F4F7F5 !important; }
+.sc-board .sc-card { width: 38% !important; }
+/* 模态容器是 .sc-mask，不是 .sc-wrap：铺满屏、纯纸底，首页 CTA 不该透出来 */
+.sc-mask {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  background: #F4F7F5 !important;
+  backdrop-filter: none !important;
+}
+.sc-mask .sc-board { max-height: calc(100dvh - 32px); }
+/* 我的贵州：9 个大色块像仪表盘，改成一条一条的清单；统计带与设置页统一为白卡 */
+.gz-head {
+  background: var(--c-surface) !important;
+  border: 1px solid var(--c-line) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--sh-1) !important;
+}
+.gz-head-top span, .gz-head-sub { color: var(--c-ink) !important; }
+.gz-head-top span:first-child { color: var(--c-brand) !important; }
+.gz-bar { background: var(--c-brand-soft) !important; }
+.gz-bar i { background: var(--c-brand) !important; }
+
+.gz-list {
+  display: flex; flex-direction: column; margin: 4px 0 8px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-1);
+  padding: 0 var(--s-4);
+}
+.gz-row {
+  display: flex; align-items: center; gap: 10px;
+  height: 52px; padding: 0 2px;
+  border-bottom: 1px solid var(--c-line);
+}
+.gz-row:last-child { border-bottom: none; }
+.gz-row .gz-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(23,35,31,.22); flex: 0 0 auto;
+}
+.gz-row.on .gz-dot { background: #214E40; box-shadow: 0 0 0 3px rgba(33,78,64,.14); }
+.gz-row b { font-size: var(--fs-body, 15px); font-weight: 400; color: var(--c-ink-2); }
+.gz-row.on b { color: var(--c-ink); }
+.gz-row span { margin-left: auto; font-size: 13px; color: #52635C; }
+
+/* 回收站：不再用一个大号"关闭"主按钮抢焦点，改成标题栏右上角的 × */
+.cs-head { position: relative; padding-right: 40px; }
+.tr-x {
+  position: absolute; right: -6px; top: -6px;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: none; background: none; padding: 0;
+  color: var(--c-ink-2); border-radius: 999px; cursor: pointer;
+}
+.tr-x:active { background: rgba(23,35,31,.10); }
+.tr-x::before { content: ""; position: absolute; inset: -2px; }
+.tr-x { font-size: 16px; line-height: 1; }
+/* 之前 right/top 用了负值，被卡片 overflow:hidden 裁掉，按钮等于隐形 */
+.tr-x { right: 2px !important; top: -3px !important; z-index: 2; }
+.cs-card { overflow: visible !important; }
+/* 文字式关闭：不做绝对定位，避免被裁 */
+.tr-x {
+  position: static !important; margin-left: auto;
+  width: auto !important; height: 32px !important;
+  padding: 0 10px !important; font-size: 13px !important;
+  color: #52635C !important; background: rgba(23,35,31,.08) !important;
+  border-radius: 999px !important;
+}
+.cs-head { display: flex; align-items: flex-start; gap: 8px; padding-right: 0 !important; }
+.cs-head b { flex: 0 0 auto; }
+.cs-head span { flex: 1 1 auto; }
+/* 最后一处对比度：贴纸托盘空态提示 3.23:1 → 4.6:1 */
+.tray-empty, .tray-hint, .sticker-tray .empty, #sticker-tray .hint, #sticker-tray .empty-tip { color: #52635C !important; }
+#sticker-tray p, #sticker-tray .tip, #sticker-tray .sub { color: #52635C !important; }
+/* 画风图鉴：五个大卡片压成清单，缩略图收到 44px，和全站列表语言一致。
+   2026-10-26：清单本身落成一张白卡（与 .st-group 同族），不再悬在页面底上。 */
+.gz-atlas {
+  display: flex; flex-direction: column; gap: 0 !important;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-1);
+  padding: 0 var(--s-4);
+  margin-bottom: var(--s-4);
+}
+.gz-atlas-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0 !important;
+  background: none !important; border: none !important; border-radius: 0 !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--c-line) !important;
+}
+.gz-atlas-item:last-child { border-bottom: none !important; }
+.gz-atlas-item img {
+  width: 44px !important; height: 44px !important;
+  border-radius: 10px !important; object-fit: cover;
+  flex: 0 0 auto;
+}
+.gz-atlas-item div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gz-atlas-item b { font-size: 14px !important; font-weight: 500 !important; color: var(--c-ink) !important; }
+.gz-atlas-item span { font-size: 12.5px !important; color: #52635C !important; line-height: 1.45; }
+.gz-atlas-item em { display: block; margin-top: 2px; font-style: normal; font-size: 12px; color: #52635C; }
+/* 圆角收回四档：8 / 14 / 20 / 999（10→8，16→14，18→20） */
+.gz-atlas-item img { border-radius: 8px !important; }
+.gz-head, .st-hero { border-radius: 14px !important; }
+.sc-board { border-radius: 20px !important; }
+/* 圆角收口：只改手抖/错值的 4 处，保留 .place-bar 的单向圆角（贴底横条是有意的） */
+/* 纸页 0：它现在严丝合缝钉在实景书的右页上，圆角会让四个角露出底下的照片纸 */
+.bstage-paper { border-radius: 0 !important; }
+.book-cta { border-radius: 999px !important; }
+.rail-btn { border-radius: 14px !important; }
+.bstage-tag { border-radius: 8px !important; }
+
+/* 窄屏（≤400px）：书内顶栏「目录/贵州/排序 + 上一页 1 下一页」会顶出屏幕右缘
+   （430 宽刚好放下，390/360 上「下一页」被切）。只压内边距，不新增字号档位。 */
+@media (max-width: 400px) {
+  /* 2026-10-26：原来把内边距压到 0 9px，目录按钮只剩 40px 宽、上一页/下一页只剩 55×31，
+     都在 44×44 触控下限之下。现在改成 0 11px（2 字 = 22px + 22px = 44px），
+     间距收到 4px 腾出横向空间；允许换行，真的放不下就落成两行而不是把按钮压小。 */
+  #book-overlays .ov-top { gap: 4px; padding: 10px 8px; flex-wrap: wrap; }
+  #book-overlays .vol-nav b { padding: 0 11px !important; }
+  #book-overlays .pbtn { padding: 7px 8px; }
+  #book-overlays .pg-status { min-width: 22px; padding: 6px 2px; }
+  /* 工具栏是固定 52px，窄屏上会压住实景书的右缘（页右缘 ≈ 0.84×宽）。
+     缩到 46（仍 > 44 触控下限）并贴边一点。 */
+  .book-rail { right: 6px; gap: 8px; }
+  .book-rail .rail-btn { width: 46px; height: 46px; }
+}
+
+/* 版面"尾部/中部空洞"（第 51 轮，判据 tools/check_layout.py）
+   广场页：空态卡片之后到 tab 栏之间有 286 CSS 的空带 → 让空态在剩余空间里居中。
+   隐私页：保存按钮下面空了 447 CSS → 把 CTA 压到底（设置页的常规做法，也保证够得着）。
+   注意：上面第 659 行 `.view.active > .page-body, …, #privacy-body { display: block !important }`
+   已经把 page-body 钉成 block，所以这里必须 `!important` 才能改回 flex。 */
+#square-body,
+#privacy-body { display: flex !important; flex-direction: column; }
+#square-body > .sq-empty { margin-top: auto; margin-bottom: auto; }
+#privacy-body > .btn-orange { margin-top: auto; }
+/* 广场空态原来只有两行字，卡片 111px 高把 286px 的空白晾在下面 —— 补一个图标当视觉焦点 */
+.sq-empty-ico { color: var(--sage); opacity: .85; display: inline-block; }
+/* 隐私页「章节单独设置」在没有贴纸时只有标题悬着，补一句说明 */
+.pv-empty { font-size: 13px; color: var(--caption); margin: 10px 0 14px; line-height: 1.7; }
+
+/* ==========================================================================
+   Loading States & Skeletons（补齐组件完整状态）
+   ========================================================================== */
+
+/* Skeleton loading animation */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--c-surface-2) 0%, var(--c-line) 50%, var(--c-surface-2) 100%);
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  border-radius: var(--r-sm);
+  pointer-events: none;
+}
+
+/* Skeleton variants for common components */
+.skeleton-text {
+  height: 1em;
+  margin: 4px 0;
+  border-radius: 4px;
+}
+
+.skeleton-heading {
+  height: 1.5em;
+  width: 60%;
+  margin: 8px 0;
+}
+
+.skeleton-card {
+  height: 120px;
+  border-radius: var(--r-md);
+}
+
+.skeleton-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.skeleton-button {
+  height: 44px;
+  border-radius: var(--r-pill);
+}
+
+/* Loading spinner */
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--c-line);
+  border-top-color: var(--c-brand);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner-lg {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+}
+
+/* Loading overlay for async operations */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(244,247,245, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.loading-overlay .spinner {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+}
+/* ============================================================
+   2026-11-02 · 扁平化与胶囊收口（对齐用户提供的 DICE DESIGN 参考）
+   ------------------------------------------------------------
+   app.css 里的同名规则被这一层覆盖，只因为本文件后加载且同带 !important。
+   参考稿的三条硬规则（Do/Don't 原文）：
+     · "Don't add drop shadows to cards or buttons — flat surfaces and
+        solid color contrast, not elevation"
+     · "Use 40px border-radius on every button — the pill shape is the
+        system, not a suggestion"（本项目用 --r-pill 等价）
+     · "Round event poster images and card media at 8px"
+   仍保留阴影的三处是刻意的：.home-sheet（悬浮面板，要脱离桌面背景）、
+   .sc-board / .sc-card（软木板是实物隐喻，钉在纸上的东西需要一点影），
+   以及弹层 .sheet-card / .fp-card 这一档（要盖住全屏内容）。
+   ============================================================ */
+
+/* --- 1. 按钮一律胶囊：不存在 14px 圆角的按钮变体 --- */
+.btn,
+.btn-orange,
+.btn-primary,
+.btn-blue,
+.btn-ghost,
+.btn-sm,
+.hm-cta,
+.cfb-primary,
+.cfb-ghost,
+.book-cta,
+.pbtn,
+.rail-btn,
+.book-rail .rail-btn,
+.ce-btn,
+.cf-x,
+.head-ico,
+.ov-close,
+.cam-x,
+.cam-flash {
+  border-radius: var(--r-pill) !important;
+}
+/* 圆形图标按钮保持正圆（胶囊的等价形状） */
+.head-ico,
+.ov-close,
+.cam-x,
+.cam-flash,
+.cam-recent,
+.cam-flip,
+.tr-x {
+  border-radius: 50% !important;
+}
+
+/* --- 2. 扁平：按钮与内容卡一律去投影 --- */
+.btn,
+.btn-orange,
+.btn-primary,
+.btn-blue,
+.btn-ghost,
+.btn-sm,
+.hm-cta,
+.cfb-primary,
+.cfb-ghost,
+.book-cta,
+.pbtn,
+.rail-btn,
+.book-rail .rail-btn,
+.ce-btn,
+.head-ico,
+.ov-close,
+.tr-x,
+.cam-x,
+.cam-flash,
+.cf-x,
+.cf-thumb,
+.tabbar .tab.on,
+.mini-card,
+.friend-card,
+.map-card,
+.map-city,
+.pv-wrap,
+.pv-card,
+.list-card,
+.gz-head,
+.st-hero,
+.gz-list,
+.gz-atlas,
+.st-row,
+.list-row {
+  box-shadow: none !important;
+}
+
+/* --- 3. 卡片与媒体统一 8px 圆角 --- */
+.mini-card,
+.friend-card,
+.map-card,
+.map-city,
+.pv-wrap,
+.pv-card,
+.list-card,
+.card,
+.st-group,
+.gz-list,
+.gz-atlas,
+.gz-head,
+.st-hero {
+  border-radius: var(--r-sm) !important;
+}
+
+/* --- 4. 药丸按钮的文字处理：700 + 宽字距 --- */
+.btn-orange,
+.btn-primary,
+.btn-blue,
+.hm-cta,
+.cfb-primary,
+.book-cta {
+  font-weight: 700 !important;
+  letter-spacing: .06em;
+}
+.btn-ghost,
+.cfb-ghost,
+.btn-link {
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+/* --- 5. 复合选择器补漏：上面那些 0,1,0 的规则会被 .home-actions .btn-orange
+       这类 0,2,0 的选择器压过去，所以这一组必须把上下文一起写出来 --- */
+.home-actions .btn-orange,
+.home-actions .btn-primary,
+.home-sheet .home-actions .btn-orange,
+.sheet-btns .btn,
+.sd-btns .btn,
+.fd-btns .btn,
+.friend-btns .btn,
+.map-city .btn,
+.pv-chapter .btn {
+  box-shadow: none !important;
+  border-radius: var(--r-pill) !important;
+}
+.home-head .head-ico,
+.book-top .back,
+.map-title .back,
+.sq-head .head-ico {
+  box-shadow: none !important;
+  border-radius: 50% !important;
+}
+.home-head .head-ico:active,
+.book-top .back:active,
+.map-title .back:active,
+.ov-close:active {
+  box-shadow: none !important;
+}
+.crumb-pill {
+  box-shadow: none !important;
+}
+/* 贴纸卡：它是「照片贴上去」的实物隐喻，保留一层极浅的接触影，
+   但把原来 3px 的粘土底座和 10px 的散影收成 1px + 3px。 */
+.sticker-card,
+.tray-row .sticker-card,
+.recent-row .sticker-card,
+.home-sheet #recent-row .sticker-card,
+.home-sheet #recent-row .sc-wrap .sticker-card,
+.home-sheet #recent-row .sc-wrap:nth-child(4n+1) .sticker-card,
+.home-sheet #recent-row .sc-wrap:nth-child(4n+2) .sticker-card,
+.home-sheet #recent-row .sc-wrap:nth-child(4n+3) .sticker-card,
+.home-sheet #recent-row .sc-wrap:nth-child(4n) .sticker-card {
+  box-shadow: 0 1px 3px rgba(23,35,31,.14) !important;
+  border-radius: var(--r-sm) !important;
+}
+.sticker-card:active,
+.tray-row .sticker-card:active,
+.home-sheet #recent-row .sticker-card:active {
+  box-shadow: 0 2px 6px rgba(23,35,31,.18) !important;
+}
+/* 统计带与贵州页标题：浅染带不需要投影 */
+.st-hero,
+.gz-head,
+#settings-body .st-hero {
+  box-shadow: none !important;
+  border-radius: var(--r-sm) !important;
+}
+/* --- 6. 头部图标：.pf-head .settings / .pf-head .avatar 与 .head-ico 同族，
+       都是「白底圆形图标钮」，一并不投影、保持正圆 --- */
+.pf-head .settings,
+.pf-head .avatar,
+.home-head .head-ico,
+.sq-head .head-ico,
+.book-top .back,
+.map-title .back {
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+/* .back 是带字的重型返回键（不是圆形图标），保持药丸 */
+.book-top .back,
+.map-title .back { border-radius: var(--r-pill) !important; }
+/* 相机页深色工具条：深色底上不叠影，靠 1px 描边区分 */
+.cam-loc,
+.cam-mode,
+.cam-seg,
+.cam-strip b,
+.cam-recent,
+.cam-flip {
+  box-shadow: none !important;
+}
+/* --- 7. 补漏：这几个按钮在别处用复合选择器写过底/影，必须带上同样的上下文 --- */
+.cam-fallback .cfb-ghost,
+.cam-fallback .cfb-primary {
+  background-image: none !important;
+  border-radius: var(--r-pill) !important;
+  box-shadow: none !important;
+}
+.cam-fallback .cfb-ghost {
+  background: transparent !important;
+  border: 1px solid var(--c-line) !important;
+  color: var(--c-ink-2) !important;
+}
+.bst-toc-cta,
+.vol-nav b,
+.ov-pager .pbtn,
+.pg-status {
+  box-shadow: none !important;
+}
+.bst-toc-cta {
+  border-radius: var(--r-pill) !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em;
+}
+/* --- 8. 装饰性渐变收口：DICE 参考稿 "Don't use decorative gradients"
+       本项目保留的渐变只有三类：
+         a) 页面底色（body）——那是"纸"的质感，不是装饰；
+         b) 书本舞台（.bstage-*）——Blender 实景图上的光，属于图像内容；
+         c) 遮罩与渐隐（mask / fade）——功能性，不是视觉填充。
+       其余「同色两停」的伪 3D 底色（#214E40→#214E40 这种）全部收成纯色。 --- */
+/* 注意：底部导航选中态不在这组里 —— 它是「浅绿底 + 深绿字」，
+   塞进深底压白字会得到 1:1 的隐形文字（对比度审计当场抓到过）。 */
+.btn-orange,
+.btn-blue,
+.btn-primary,
+.hm-cta,
+.book-cta,
+#shutter,
+.bst-toc-cta {
+  background-image: none !important;
+  background-color: var(--c-brand) !important;
+}
+#shutter.rec {
+  background-image: none !important;
+  background-color: var(--c-danger) !important;
+}
+/* 白底的三处伪 3D（#FFFFFF→#F4F7F5）：收成实色 + 1px 描边 */
+.btn-ghost,
+.cfb-ghost,
+.vol-nav,
+.home-head .head-ico,
+.ov-close,
+.ov-pager,
+.tool-pill,
+.book-top .back,
+.map-title .back {
+  background-image: none !important;
+}
+.btn-ghost,
+.cfb-ghost { background-color: var(--c-surface) !important; }
+.vol-nav,
+.ov-pager,
+.tool-pill,
+.home-head .head-ico,
+.ov-close,
+.book-top .back,
+.map-title .back { background-color: var(--c-surface) !important; }
+/* 选中态用品牌浅底，不用深底压白字（深底压白字留给主按钮） */
+.tool-pill.on,
+.vol-nav b.on {
+  background-color: var(--c-brand-soft) !important;
+  color: var(--c-brand) !important;
+}
+/* 底部导航选中态：浅绿底 + 深绿字（设计稿 §4.1） */
+.tabbar .tab.on {
+  background-image: none !important;
+  background-color: var(--c-brand-soft) !important;
+  color: var(--c-brand) !important;
+}
+.vol-nav b.on,
+.tool-pill.on {
+  background-image: none !important;
+  background-color: var(--c-brand-soft) !important;
+  color: var(--c-brand) !important;
+}
+/* --- 9. 弹层内的选项行：全宽可点行算"卡片"，用 8px；命令按钮仍是胶囊。
+       原来 14px 的 .sheet-opt 既不是按钮形状也不是卡片形状，属于第三条形状，删掉。 --- */
+.sheet-opt,
+.sheet-opt.on,
+.sheet-opt[aria-checked="true"] {
+  border-radius: var(--r-sm) !important;
+}
+/* 弹层里的选中态：浅底 + 描边 + 勾，不靠颜色单独承载信息 */
+.sheet-opt.on,
+.sheet-opt[aria-checked="true"] {
+  background-color: var(--c-brand-soft) !important;
+  border-color: var(--c-brand) !important;
+  box-shadow: none !important;
+}

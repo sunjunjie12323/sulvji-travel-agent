@@ -1,0 +1,23 @@
+# ============================================================
+#  web/ 局部忽略规则（根 .gitignore 为准，此处仅补充本目录约定）
+# ============================================================
+
+# 临时调试产物统一 _ 前缀：探针脚本 / 验证截图 / 构建日志
+# 例：_probe*.py、_shot*.py、_pw*.log、_e_frame.png
+_*
+
+# 打包产物（地图 dist 由 _integrate_map.js 从 Travel2 复制而来）
+*.zip
+
+# 场景模型的手工备份：只在改 GLB 顶点时用来留档，运行时不读，别把 4MB 的副本塞进仓库
+assets/room/bookroom.orig.glb
+assets/room/*.glb.bak
+
+# 旧的开发过程报告（结论已并进 docs/）
+ENHANCEMENT_REPORT.md
+
+# 注意：以下属于运行时依赖，必须入库，不要忽略
+#   server.py        静态服务 + /api/images 豆包代理（启动入口）
+#   map/             打卡地图 iframe 内容（Travel2 构建产物副本）
+#   fonts/           霞鹜文楷 / 青春体 / ZCOOL 可爱体
+#   assets/ icons/ vendor/

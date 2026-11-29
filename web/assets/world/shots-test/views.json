@@ -1,0 +1,62 @@
+{
+  "upAxis": "Z",
+  "bboxBlender": {
+    "min": [
+      -8.3,
+      -1.7,
+      -2.55
+    ],
+    "max": [
+      8.5,
+      5.3,
+      9.2
+    ]
+  },
+  "views": [
+    {
+      "file": "01-station-desk.png",
+      "name": "station-desk",
+      "posThree": [
+        -2.94,
+        4.55,
+        5.9
+      ],
+      "targetThree": [
+        -3.1,
+        1.0,
+        0.1
+      ],
+      "lens": 26.0
+    },
+    {
+      "file": "02-station-cabinet.png",
+      "name": "station-cabinet",
+      "posThree": [
+        2.4,
+        3.25,
+        7.5
+      ],
+      "targetThree": [
+        2.9,
+        1.2,
+        -0.55
+      ],
+      "lens": 26.0
+    },
+    {
+      "file": "03-station-vanity.png",
+      "name": "station-vanity",
+      "posThree": [
+        5.0,
+        2.9,
+        7.0
+      ],
+      "targetThree": [
+        6.1,
+        1.25,
+        -0.7
+      ],
+      "lens": 26.0
+    }
+  ]
+}

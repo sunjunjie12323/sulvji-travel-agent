@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏级 UI 组件展示 · 旅行绘本</title>
+<link rel="stylesheet" href="design-premium.css?v=20261024a">
+<style>
+body {
+  margin: 0;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+.demo-container {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.demo-section {
+  margin-bottom: 60px;
+}
+
+.demo-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--g-neutral-900);
+  margin-bottom: 12px;
+  background: var(--g-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.demo-desc {
+  font-size: 15px;
+  color: var(--g-neutral-600);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.component-label {
+  font-size: 13px;
+  color: var(--g-neutral-500);
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* 演示卡片 */
+.demo-card {
+  padding: 32px;
+  text-align: center;
+}
+
+.demo-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--g-neutral-800);
+  margin: 0 0 8px;
+}
+
+.demo-card p {
+  font-size: 14px;
+  color: var(--g-neutral-600);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* 颜色色板 */
+.color-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 12px;
+}
+
+.color-swatch {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  box-shadow: var(--g-shadow-sm);
+  display: flex;
+  align-items: flex-end;
+  padding: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 阴影展示 */
+.shadow-box {
+  width: 120px;
+  height: 120px;
+  background: white;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--g-neutral-600);
+}
+</style>
+</head>
+<body>
+
+<div class="demo-container">
+  
+  <header style="text-align: center; margin-bottom: 60px;">
+    <h1 style="font-size: 42px; font-weight: 800; margin: 0 0 16px; background: var(--g-gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+      游戏级 UI 设计系统
+    </h1>
+    <p style="font-size: 16px; color: var(--g-neutral-600); margin: 0;">
+      对标原神 · 3A 游戏品质 · 沉浸式体验
+    </p>
+  </header>
+
+  <!-- 按钮系统 -->
+  <section class="demo-section">
+    <h2 class="demo-title">按钮系统</h2>
+    <p class="demo-desc">流畅的光效、细腻的反馈、立体的投影</p>
+    
+    <div class="demo-row">
+      <div>
+        <button class="btn-game btn-game-primary">主要按钮</button>
+        <p class="component-label">Primary Button</p>
+      </div>
+      
+      <div>
+        <button class="btn-game btn-game-secondary">次要按钮</button>
+        <p class="component-label">Secondary Button</p>
+      </div>
+      
+      <div>
+        <button class="btn-game btn-game-ghost">幽灵按钮</button>
+        <p class="component-label">Ghost Button</p>
+      </div>
+      
+      <div>
+        <button class="btn-game btn-game-primary" disabled style="opacity: 0.5; cursor: not-allowed;">禁用状态</button>
+        <p class="component-label">Disabled State</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 卡片系统 -->
+  <section class="demo-section">
+    <h2 class="demo-title">卡片系统</h2>
+    <p class="demo-desc">多层阴影营造深度、玻璃态提升质感</p>
+    
+    <div class="demo-grid">
+      <div class="card-premium demo-card">
+        <h3>标准卡片</h3>
+        <p>悬停时有浮起动效和顶部光效</p>
+      </div>
+      
+      <div class="card-glass demo-card">
+        <h3>玻璃态卡片</h3>
+        <p>毛玻璃效果 + 渐变高光</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 输入框 -->
+  <section class="demo-section">
+    <h2 class="demo-title">输入控件</h2>
+    <p class="demo-desc">聚焦时的光环效果和微动画</p>
+    
+    <div style="max-width: 500px;">
+      <input type="text" class="input-game" placeholder="输入文本..." style="margin-bottom: 16px;">
+      <input type="text" class="input-game" placeholder="聚焦试试..." style="margin-bottom: 16px;">
+    </div>
+  </section>
+
+  <!-- 徽章标签 -->
+  <section class="demo-section">
+    <h2 class="demo-title">徽章与标签</h2>
+    <p class="demo-desc">渐变背景 + 文字阴影 + 光晕</p>
+    
+    <div class="demo-row">
+      <span class="badge-game">主题徽章</span>
+      <span class="badge-game badge-game-accent">强调徽章</span>
+      <span class="badge-game badge-game-outline">描边徽章</span>
+      <span class="badge-game breathe">呼吸动效</span>
+    </div>
+  </section>
+
+  <!-- 进度条 -->
+  <section class="demo-section">
+    <h2 class="demo-title">进度指示</h2>
+    <p class="demo-desc">流光效果 + 渐变填充</p>
+    
+    <div style="max-width: 500px;">
+      <div class="progress-game" style="margin-bottom: 16px;">
+        <div class="progress-game-bar" style="width: 35%;"></div>
+      </div>
+      
+      <div class="progress-game" style="margin-bottom: 16px;">
+        <div class="progress-game-bar" style="width: 70%;"></div>
+      </div>
+      
+      <div class="progress-game">
+        <div class="progress-game-bar" style="width: 100%;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 加载动画 -->
+  <section class="demo-section">
+    <h2 class="demo-title">加载动画</h2>
+    <p class="demo-desc">双层旋转 + 渐变色彩</p>
+    
+    <div class="demo-row" style="align-items: center;">
+      <div class="loader-game"></div>
+      <div class="spinner"></div>
+      <div class="spinner spinner-lg"></div>
+    </div>
+  </section>
+
+  <!-- 色彩系统 -->
+  <section class="demo-section">
+    <h2 class="demo-title">色彩系统</h2>
+    <p class="demo-desc">主题色：松石绿 · 强调色：暖金橙</p>
+    
+    <h3 style="font-size: 16px; font-weight: 600; margin: 24px 0 12px; color: var(--g-neutral-700);">主题色 Primary</h3>
+    <div class="color-palette">
+      <div class="color-swatch" style="background: var(--g-primary-900);">900</div>
+      <div class="color-swatch" style="background: var(--g-primary-700);">700</div>
+      <div class="color-swatch" style="background: var(--g-primary-500);">500</div>
+      <div class="color-swatch" style="background: var(--g-primary-300);">300</div>
+      <div class="color-swatch" style="background: var(--g-primary-100); color: var(--g-neutral-700);">100</div>
+    </div>
+    
+    <h3 style="font-size: 16px; font-weight: 600; margin: 24px 0 12px; color: var(--g-neutral-700);">强调色 Accent</h3>
+    <div class="color-palette">
+      <div class="color-swatch" style="background: var(--g-accent-900);">900</div>
+      <div class="color-swatch" style="background: var(--g-accent-700);">700</div>
+      <div class="color-swatch" style="background: var(--g-accent-500);">500</div>
+      <div class="color-swatch" style="background: var(--g-accent-300);">300</div>
+      <div class="color-swatch" style="background: var(--g-accent-100); color: var(--g-neutral-700);">100</div>
+    </div>
+  </section>
+
+  <!-- 阴影系统 -->
+  <section class="demo-section">
+    <h2 class="demo-title">阴影系统</h2>
+    <p class="demo-desc">多层阴影营造空间深度</p>
+    
+    <div class="demo-row">
+      <div>
+        <div class="shadow-box" style="box-shadow: var(--g-shadow-sm);">Small</div>
+        <p class="component-label">g-shadow-sm</p>
+      </div>
+      
+      <div>
+        <div class="shadow-box" style="box-shadow: var(--g-shadow-md);">Medium</div>
+        <p class="component-label">g-shadow-md</p>
+      </div>
+      
+      <div>
+        <div class="shadow-box" style="box-shadow: var(--g-shadow-lg);">Large</div>
+        <p class="component-label">g-shadow-lg</p>
+      </div>
+      
+      <div>
+        <div class="shadow-box" style="box-shadow: var(--g-shadow-xl);">XLarge</div>
+        <p class="component-label">g-shadow-xl</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 动画效果 -->
+  <section class="demo-section">
+    <h2 class="demo-title">动画效果</h2>
+    <p class="demo-desc">呼吸、浮动、脉冲光晕</p>
+    
+    <div class="demo-row">
+      <div>
+        <div class="shadow-box breathe" style="box-shadow: var(--g-shadow-md);">呼吸</div>
+        <p class="component-label">Breathe</p>
+      </div>
+      
+      <div>
+        <div class="shadow-box float" style="box-shadow: var(--g-shadow-md);">浮动</div>
+        <p class="component-label">Float</p>
+      </div>
+      
+      <div>
+        <div class="shadow-box pulse-glow">脉冲光晕</div>
+        <p class="component-label">Pulse Glow</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交互演示 -->
+  <section class="demo-section">
+    <h2 class="demo-title">交互演示</h2>
+    <p class="demo-desc">点击按钮体验反馈效果</p>
+    
+    <div class="demo-row">
+      <button class="btn-game btn-game-primary" onclick="testSuccess()">
+        显示成功提示
+      </button>
+      
+      <button class="btn-game btn-game-primary" onclick="testLoader()">
+        显示加载动画
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<script src="animations-premium.js"></script>
+<script>
+// 测试成功提示
+function testSuccess() {
+  if (window.PremiumAnimations) {
+    PremiumAnimations.showSuccess('操作成功！');
+  }
+}
+
+// 测试加载动画
+function testLoader() {
+  if (window.PremiumAnimations) {
+    const loader = PremiumAnimations.showLoader('正在处理...');
+    setTimeout(() => {
+      PremiumAnimations.hideLoader();
+      PremiumAnimations.showSuccess('处理完成！');
+    }, 2000);
+  }
+}
+</script>
+
+</body>
+</html>

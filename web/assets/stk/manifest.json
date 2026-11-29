@@ -1,0 +1,229 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "id": "travel",
+   "name": "地标交通",
+   "items": [
+    {
+     "id": "bridge",
+     "name": "风雨桥",
+     "src": "assets/stk/travel/bridge.png"
+    },
+    {
+     "id": "pagoda",
+     "name": "宝塔",
+     "src": "assets/stk/travel/pagoda.png"
+    },
+    {
+     "id": "plane",
+     "name": "飞机",
+     "src": "assets/stk/travel/plane.png"
+    },
+    {
+     "id": "train",
+     "name": "高铁",
+     "src": "assets/stk/travel/train.png"
+    },
+    {
+     "id": "suitcase",
+     "name": "行李箱",
+     "src": "assets/stk/travel/suitcase.png"
+    },
+    {
+     "id": "camera",
+     "name": "相机",
+     "src": "assets/stk/travel/camera.png"
+    },
+    {
+     "id": "compass",
+     "name": "指南针",
+     "src": "assets/stk/travel/compass.png"
+    },
+    {
+     "id": "mappin",
+     "name": "地图针",
+     "src": "assets/stk/travel/mappin.png"
+    },
+    {
+     "id": "lighthouse",
+     "name": "灯塔",
+     "src": "assets/stk/travel/lighthouse.png"
+    },
+    {
+     "id": "tent",
+     "name": "帐篷",
+     "src": "assets/stk/travel/tent.png"
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "name": "美食饮品",
+   "items": [
+    {
+     "id": "noodle",
+     "name": "米粉",
+     "src": "assets/stk/food/noodle.png"
+    },
+    {
+     "id": "sourSoup",
+     "name": "酸汤鱼",
+     "src": "assets/stk/food/sourSoup.png"
+    },
+    {
+     "id": "tea",
+     "name": "茶",
+     "src": "assets/stk/food/tea.png"
+    },
+    {
+     "id": "coffee",
+     "name": "咖啡",
+     "src": "assets/stk/food/coffee.png"
+    },
+    {
+     "id": "dumpling",
+     "name": "饺子",
+     "src": "assets/stk/food/dumpling.png"
+    },
+    {
+     "id": "skewer",
+     "name": "烤串",
+     "src": "assets/stk/food/skewer.png"
+    },
+    {
+     "id": "fruit",
+     "name": "水果",
+     "src": "assets/stk/food/fruit.png"
+    },
+    {
+     "id": "cake",
+     "name": "蛋糕",
+     "src": "assets/stk/food/cake.png"
+    },
+    {
+     "id": "icecream",
+     "name": "冰淇淋",
+     "src": "assets/stk/food/icecream.png"
+    },
+    {
+     "id": "rice",
+     "name": "饭团",
+     "src": "assets/stk/food/rice.png"
+    }
+   ]
+  },
+  {
+   "id": "nature",
+   "name": "天气自然",
+   "items": [
+    {
+     "id": "sun",
+     "name": "太阳",
+     "src": "assets/stk/nature/sun.png"
+    },
+    {
+     "id": "cloud",
+     "name": "云朵",
+     "src": "assets/stk/nature/cloud.png"
+    },
+    {
+     "id": "rain",
+     "name": "下雨",
+     "src": "assets/stk/nature/rain.png"
+    },
+    {
+     "id": "snow",
+     "name": "雪花",
+     "src": "assets/stk/nature/snow.png"
+    },
+    {
+     "id": "moon",
+     "name": "月亮",
+     "src": "assets/stk/nature/moon.png"
+    },
+    {
+     "id": "tree",
+     "name": "松树",
+     "src": "assets/stk/nature/tree.png"
+    },
+    {
+     "id": "flower",
+     "name": "小花",
+     "src": "assets/stk/nature/flower.png"
+    },
+    {
+     "id": "mountain",
+     "name": "雪山",
+     "src": "assets/stk/nature/mountain.png"
+    },
+    {
+     "id": "leaf",
+     "name": "落叶",
+     "src": "assets/stk/nature/leaf.png"
+    },
+    {
+     "id": "rainbow",
+     "name": "彩虹",
+     "src": "assets/stk/nature/rainbow.png"
+    }
+   ]
+  },
+  {
+   "id": "mood",
+   "name": "心情装饰",
+   "items": [
+    {
+     "id": "heart",
+     "name": "爱心",
+     "src": "assets/stk/mood/heart.png"
+    },
+    {
+     "id": "star",
+     "name": "星星",
+     "src": "assets/stk/mood/star.png"
+    },
+    {
+     "id": "arrow",
+     "name": "箭头",
+     "src": "assets/stk/mood/arrow.png"
+    },
+    {
+     "id": "bubble",
+     "name": "气泡",
+     "src": "assets/stk/mood/bubble.png"
+    },
+    {
+     "id": "tape",
+     "name": "胶带",
+     "src": "assets/stk/mood/tape.png"
+    },
+    {
+     "id": "stamp",
+     "name": "邮戳",
+     "src": "assets/stk/mood/stamp.png"
+    },
+    {
+     "id": "ticket",
+     "name": "车票",
+     "src": "assets/stk/mood/ticket.png"
+    },
+    {
+     "id": "ribbon",
+     "name": "丝带",
+     "src": "assets/stk/mood/ribbon.png"
+    },
+    {
+     "id": "smile",
+     "name": "笑脸",
+     "src": "assets/stk/mood/smile.png"
+    },
+    {
+     "id": "sparkle",
+     "name": "闪光",
+     "src": "assets/stk/mood/sparkle.png"
+    }
+   ]
+  }
+ ]
+}

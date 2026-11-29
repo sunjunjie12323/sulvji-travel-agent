@@ -1,0 +1,14 @@
+{
+  "slug": "camera-bag",
+  "taskId": 8476229,
+  "prompt": "一只复古黄褐色真皮相机包，黄铜搭扣和旧帆布背带，皮面有使用痕迹，写实质感，纯色背景，单体模型",
+  "style": "photorealistic",
+  "version": "G1",
+  "faces": 150000,
+  "source": "aholo-lux3d",
+  "createdAt": "2026-11-19T15:09:25Z",
+  "urls": {
+    "zip": "https://tx-qhfpm-1258830046.cos.ap-shanghai.myqcloud.com/lux3d/658922946/result.zip?sign=q-sign-algorithm%3Dsha1%26q-ak%3DAKIDTmpb6KIzPZS5RWKr76oGRKwHL8etrYw4%26q-sign-time%3D1795100953%3B1795108153%26q-key-time%3D1795100953%3B1795108153%26q-header-list%3D%26q-url-param-list%3D%26q-signature%3D0170ca449c5e0c770c39c77e60f900da5cc0d39f",
+    "glb": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/686b778298774685b105483597cac1e1/textured.glb"
+  }
+}

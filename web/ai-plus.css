@@ -1,0 +1,726 @@
+/* ==========================================================================
+   行中三件套与探索页升级的补充样式（2026-11-27）
+   按地点讲解 / 行中旅伴 / 抬眼看看 / 一句话探索 / 飞猪 AI 建议 / 高铁
+   只消费 design.css 令牌（--c-* / --r-* / --s-* / --fs-*），不新增主色。
+   ========================================================================== */
+
+#nearby-body {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   讲解 · 按地点（行前预习）
+   ========================================================================== */
+.guide-mode-note {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border: 1px dashed var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-paper);
+  color: var(--c-ink-2);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-body);
+}
+
+/* ==========================================================================
+   行中旅伴 · 一句提醒（首页卡片与「今天」面板共用）
+   ========================================================================== */
+.cp-slot:empty {
+  display: none;
+}
+
+.cp-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--c-line);
+  border-left: 3px solid var(--c-brand);
+  border-radius: var(--r-md);
+  background: linear-gradient(160deg, var(--c-brand-soft) 0%, var(--c-surface) 82%);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+}
+
+.cp-row > i {
+  flex: 0 0 auto;
+  color: var(--c-brand);
+}
+
+.cp-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cp-act {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-brand);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  color: var(--c-brand);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cp-act:active {
+  background: var(--c-brand);
+  color: var(--c-surface);
+}
+
+#tc-companion .cp-row {
+  margin-top: var(--s-3);
+}
+
+/* 首页「抬眼看看」入口：一行，拇指可点 */
+.home-eye {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  width: 100%;
+  min-height: 40px;
+  margin-top: var(--s-2);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-ink-2);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
+  text-align: left;
+  cursor: pointer;
+}
+
+.home-eye > i {
+  flex: 0 0 auto;
+  color: var(--c-brand);
+}
+
+.home-eye > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.home-eye > em {
+  flex: 0 0 auto;
+  color: var(--c-ink-3);
+  font-style: normal;
+  font-size: var(--fs-lg);
+  line-height: 1;
+}
+
+.home-eye:active {
+  background: var(--c-surface-2);
+}
+
+/* 「今天」面板：听讲解 / 附近有什么 */
+.tt-ai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px dashed var(--c-line);
+}
+
+.tt-ai-btn {
+  display: inline-flex;
+  flex: 1 1 150px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  min-height: 40px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  color: var(--c-brand);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.tt-ai-btn:active {
+  background: var(--c-brand-soft);
+}
+
+/* 行程站点旁的「讲解」：有这个按钮时站点行多一列 */
+.trip-stop.has-guide {
+  grid-template-columns: minmax(0, 1fr) auto auto 26px;
+}
+
+.trip-stop-guide {
+  align-self: center;
+  padding: 0 var(--s-1);
+  border: 0;
+  background: transparent;
+  color: var(--c-brand);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   探索 · 一句话入口
+   ========================================================================== */
+.xp-ask {
+  padding: var(--s-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(160deg, var(--c-brand-soft) 0%, var(--c-surface) 78%);
+  box-shadow: var(--sh-1);
+}
+
+.xp-ask > label {
+  display: block;
+  margin-bottom: var(--s-2);
+  color: var(--c-ink);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.xp-ask-row {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.xp-ask-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 46px;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font-family: inherit;
+  font-size: var(--fs-md);
+}
+
+.xp-ask-row input:focus {
+  outline: none;
+  border-color: var(--c-brand);
+  box-shadow: 0 0 0 3px var(--c-brand-soft);
+}
+
+.xp-ask-row .btn {
+  flex: 0 0 auto;
+  min-height: 46px;
+  white-space: nowrap;
+}
+
+.xp-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin-top: var(--s-2);
+}
+
+.xp-example {
+  min-height: 32px;
+  padding: 0 var(--s-2);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  color: var(--c-ink-2);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-tight);
+  text-align: left;
+  cursor: pointer;
+}
+
+.xp-example:active {
+  background: var(--c-brand);
+  border-color: var(--c-brand);
+  color: var(--c-surface);
+}
+
+.xp-ask-alt {
+  min-height: 32px;
+  margin-top: var(--s-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-brand);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 结果头回显「你说…」：与演示横幅一样单独占一行 */
+.xp-result-head .xp-heard {
+  order: 3;
+  flex: 0 0 100%;
+  margin: var(--s-1) 0 0;
+  color: var(--c-ink-2);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-body);
+  overflow-wrap: anywhere;
+}
+
+/* 车次类型的小标签 */
+.xp-tag {
+  display: inline-block;
+  padding: 1px var(--s-2);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: var(--c-surface-2);
+  color: var(--c-ink-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+/* 路线里每个站点的「听讲解」 */
+.xp-stop-guide {
+  min-height: 26px;
+  margin-left: var(--s-2);
+  padding: 0 var(--s-2);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  color: var(--c-brand);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   探索 · 飞猪 AI 建议
+   ========================================================================== */
+.xp-advice {
+  padding: var(--s-4);
+  border: 1px solid var(--c-line);
+  border-left: 3px solid var(--c-brand);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  box-shadow: var(--sh-1);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+}
+
+.xp-advice h3 {
+  margin: 0 0 var(--s-1);
+}
+
+.xa-q {
+  margin: 0 0 var(--s-3);
+  color: var(--c-ink-3);
+  font-size: var(--fs-xs);
+  overflow-wrap: anywhere;
+}
+
+.xa-body > * + * {
+  margin-top: var(--s-2);
+}
+
+.xa-body p,
+.xa-body ul,
+.xa-body ol {
+  margin: 0;
+}
+
+.xa-body ul,
+.xa-body ol {
+  padding-left: 1.2em;
+}
+
+.xa-body li + li {
+  margin-top: var(--s-1);
+}
+
+.xa-h {
+  color: var(--c-ink);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.xa-body a {
+  color: var(--c-brand);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.xa-empty {
+  margin: 0;
+}
+
+.xa-note {
+  margin: var(--s-3) 0 0;
+  padding-top: var(--s-2);
+  border-top: 1px dashed var(--c-line);
+  color: var(--c-ink-3);
+  font-size: var(--fs-xs);
+}
+
+/* ==========================================================================
+   抬眼看看 · 附近
+   ========================================================================== */
+.nb-sub {
+  margin: 0 0 var(--s-3);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+}
+
+.nb-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.nb-here {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.nb-dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--c-brand);
+  box-shadow: 0 0 0 5px var(--c-brand-soft);
+}
+
+.nb-here > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nb-here b {
+  color: var(--c-ink);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
+}
+
+.nb-here span {
+  color: var(--c-ink-2);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-body);
+  overflow-wrap: anywhere;
+}
+
+.nb-refresh {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  color: var(--c-brand);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nb-radii {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin-top: var(--s-3);
+}
+
+.nb-radius {
+  min-height: 34px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  color: var(--c-ink-2);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nb-radius[aria-pressed="true"] {
+  background: var(--c-brand);
+  border-color: var(--c-brand);
+  color: var(--c-surface);
+}
+
+.nb-meta {
+  margin: var(--s-2) 0 0;
+  color: var(--c-ink-3);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-body);
+}
+
+.nb-loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+  padding: var(--s-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  animation: ai-breathe 1.6s ease-in-out infinite;
+}
+
+.nb-loading p {
+  margin: 0;
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+
+.nb-empty {
+  margin-top: var(--s-4);
+  padding: var(--s-5);
+  border: 1px dashed var(--c-line);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  text-align: center;
+}
+
+.nb-empty p {
+  margin: 0;
+}
+
+/* 没认出城市时：一句话告诉它你在哪 */
+.nb-ask {
+  display: flex;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+  text-align: left;
+}
+
+.nb-ask input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+}
+
+.nb-ask .btn {
+  flex: 0 0 auto;
+  width: auto;   /* 全局 .btn 是满宽的，不收回来的话输入框会被挤没 */
+  min-height: 42px;
+  padding: 0 var(--s-4);   /* 全局 .btn 左右没有内边距，药丸形状会把字切掉 */
+}
+
+.nb-ask input::placeholder {
+  color: var(--c-ink-3, var(--c-ink-2));
+}
+
+.nb-far-title {
+  margin: var(--s-4) 0 0;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-md);
+  background: var(--c-surface-2);
+  color: var(--c-ink-2);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-body);
+}
+
+.nb-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+
+/* 无图时只剩正文：跨满整行，不留空媒体区 */
+.nb-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  padding: var(--s-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  box-shadow: var(--sh-1);
+  overflow: hidden;
+}
+
+.nb-item.has-pic {
+  grid-template-columns: 88px minmax(0, 1fr);
+}
+
+.nb-pic {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: var(--r-md);
+  background: var(--c-surface-2);
+  object-fit: cover;
+}
+
+.nb-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.nb-where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  color: var(--c-ink-2);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-tight);
+}
+
+.nb-where b {
+  color: var(--c-brand);
+  font-size: var(--fs-sm);
+}
+
+/* 方位箭头：上北下南，按方位角旋转（角度由脚本校验为数字） */
+.nb-arrow {
+  display: inline-flex;
+  color: var(--c-brand);
+}
+
+.nb-tag {
+  padding: 1px var(--s-2);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: var(--c-surface-2);
+  color: var(--c-ink-2);
+  font-style: normal;
+  font-size: var(--fs-xs);
+}
+
+.nb-body h4 {
+  margin: 0;
+  color: var(--c-ink);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-tight);
+  overflow-wrap: anywhere;
+}
+
+.nb-cat {
+  margin: 0;
+  color: var(--c-ink-3);
+  font-size: var(--fs-xs);
+}
+
+.nb-desc {
+  display: -webkit-box;
+  margin: 0;
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.nb-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin-top: var(--s-1);
+}
+
+.nb-act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  color: var(--c-brand);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nb-act-main {
+  background: var(--c-brand);
+  border-color: var(--c-brand);
+  color: var(--c-surface);
+}
+
+.nb-act[aria-pressed="true"] {
+  background: var(--c-brand-soft);
+}
+
+.nb-foot {
+  margin: var(--s-4) 0 0;
+  color: var(--c-ink-3);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-body);
+}
+
+/* ==========================================================================
+   移动端：520px 及以下单列，无横向滚动
+   ========================================================================== */
+@media (max-width: 520px) {
+  .xp-ask {
+    padding: var(--s-3);
+  }
+
+  .xp-ask-row {
+    flex-wrap: wrap;
+  }
+
+  .xp-ask-row .btn {
+    flex: 1 1 100%;
+  }
+
+  .nb-item.has-pic {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .nb-pic {
+    width: 64px;
+    height: 64px;
+  }
+
+  .tt-ai-btn {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-loading {
+    animation: none;
+  }
+}

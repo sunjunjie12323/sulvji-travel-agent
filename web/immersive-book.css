@@ -1,0 +1,131 @@
+/* ==========================================================================
+   书本模式：同一套 HUD 语言
+   翻开的书页是米色的纸，界面层用深色半透明玻璃 + 1px 细线，
+   和首页的对话条、方形按键块是同一套东西。
+   ========================================================================== */
+
+body.book-mode #book-overlays .ov-top > * {
+  background: var(--hud-glass) !important;
+  border: 1px solid var(--hud-line) !important;
+  border-radius: var(--hud-radius) !important;
+  color: var(--hud-ink) !important;
+  box-shadow: var(--hud-shadow) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+body.book-mode .ov-close,
+body.book-mode .ov-close:active {
+  background: var(--hud-glass) !important;
+}
+body.book-mode .ov-close i,
+body.book-mode .ov-close svg { color: var(--hud-ink) !important; }
+
+body.book-mode .vol-nav b {
+  color: var(--hud-dim) !important;
+  border-radius: 5px !important;
+  font-weight: 400 !important;
+  letter-spacing: .06em;
+}
+body.book-mode .vol-nav b.on {
+  background: rgba(251, 248, 239, .14) !important;
+  color: var(--hud-ink) !important;
+}
+body.book-mode .ov-pager .pbtn {
+  color: var(--hud-dim) !important;
+  background: transparent !important;
+}
+body.book-mode .ov-pager .pbtn:not(.disabled) { color: var(--hud-ink) !important; }
+body.book-mode .ov-pager .pg-status {
+  color: var(--hud-ink) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 右侧竖排工具：白圆钮 → 方形细线块 */
+body.book-mode .book-rail { gap: 7px; }
+body.book-mode .rail-btn {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: var(--hud-radius) !important;
+  background: var(--hud-glass) !important;
+  border: 1px solid var(--hud-line) !important;
+  color: var(--hud-ink) !important;
+  box-shadow: var(--hud-shadow) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+body.book-mode .rail-btn i,
+body.book-mode .rail-btn svg { color: var(--hud-ink) !important; opacity: .82; }
+body.book-mode .rail-btn b {
+  color: var(--hud-dim) !important;
+  font: 400 9px/1.2 var(--font-ui), system-ui, sans-serif !important;
+  letter-spacing: .06em;
+}
+
+/* 贴纸盘：白纸 → 深色玻璃抽屉 */
+body.book-mode .sticker-tray {
+  background: rgba(9, 16, 12, .46) !important;
+  border: 1px solid var(--hud-line) !important;
+  border-radius: var(--hud-radius) var(--hud-radius) 0 0 !important;
+  box-shadow: 0 -18px 44px -24px rgba(4, 9, 6, .8) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
+}
+body.book-mode .tray-label {
+  color: var(--hud-dim) !important;
+  letter-spacing: .16em !important;
+  font-weight: 400 !important;
+}
+body.book-mode .sticker-tray .tray-row::after,
+body.book-mode .tray-label::after { background: var(--hud-line) !important; }
+
+/* 主行动：深绿药丸 → 细线玻璃条 */
+body.book-mode .book-cta {
+  background: var(--hud-glass) !important;
+  border: 1px solid var(--hud-line-strong) !important;
+  border-radius: var(--hud-radius) !important;
+  color: var(--hud-ink) !important;
+  box-shadow: var(--hud-shadow) !important;
+  letter-spacing: .08em;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+body.book-mode .book-cta i,
+body.book-mode .book-cta svg { color: var(--hud-ink) !important; }
+
+/* 书内提示条 */
+body.book-mode #book-hint {
+  background: var(--hud-glass) !important;
+  border: 1px solid var(--hud-line) !important;
+  border-radius: var(--hud-radius) !important;
+  color: var(--hud-dim) !important;
+  box-shadow: var(--hud-shadow) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* 目录页空态按钮：深绿药丸 → 印在纸上的墨色方标签。
+   纸是米色的，所以这里不能跟着外层换成米白实心（会整个糊进纸里），
+   改成"深墨底 + 方角 + 细金线"，和封面的烫金是同一套墨色语言。 */
+body.book-mode .bst-toc-cta {
+  border-radius: 2px !important;
+  border: 1px solid rgba(196, 165, 106, .42) !important;
+  background: #16332a !important;
+  color: #F4EFDF !important;
+  box-shadow: 0 1px 0 rgba(24, 51, 42, .18), inset 0 0 0 1px rgba(244, 239, 223, .06) !important;
+  padding: .58em 1.05em !important;
+  letter-spacing: .1em !important;
+  font-weight: 400 !important;
+  transition: transform .18s ease, background .18s ease;
+}
+body.book-mode .bst-toc-cta:active {
+  transform: scale(.98) !important;
+  background: #10261f !important;
+}
+
+/* 目录页的空态小标题、页码，统一降到墨绿。
+   原来用的是 app.css 里的 #214E40 / rgba(94,110,90,...)，在米色纸上偏灰。 */
+body.book-mode .bst-toc-empty-b { color: #1b4638 !important; letter-spacing: .1em !important; }
+body.book-mode .bst-toc-empty-s { color: rgba(46, 74, 60, .62) !important; line-height: 1.75 !important; }
+body.book-mode .bst-toc-h { letter-spacing: .24em !important; }
+body.book-mode .bst-pn { color: rgba(46, 74, 60, .4) !important; }
+

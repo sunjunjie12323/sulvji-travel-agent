@@ -1,0 +1,181 @@
+/* ==========================================================================
+   动效层 CSS（2026-10-26 全面升级 · Task 5）
+   --------------------------------------------------------------------------
+   分工：web/motion.js 负责可取消的进出与错峰（WAAPI），本文件只负责
+   CSS 能表达的部分 —— 退出的命中屏蔽、弹层/托盘的常规过渡、按压反馈。
+
+   约定：
+   · 页面转场 180–240ms、位移 8–12px；子页进入与返回方向相反。
+   · 首屏列表最多前 8 项错峰，总延迟 ≤240ms。
+   · 只动画 transform / opacity；不得把内容锁在 opacity:0。
+   · 尊重 prefers-reduced-motion（app.css 已有全局兜底，这里再保一层）。
+   ========================================================================== */
+
+/* ---------- 1. 退出中的视图：立刻不可点、不可聚焦 ---------- */
+/* .view 默认 display:none，只有 .active 才 display:flex。
+   JS 在退出开始时就摘掉 .active（保证全站任何时刻只有一个 active），
+   所以要靠 .leaving 撑住那一层，否则退场动画根本看不到。
+   inert 已在 JS 里设置；这里补 pointer-events 以防旧浏览器不支持 inert。 */
+.view.leaving {
+  display: flex !important;
+  pointer-events: none !important;
+  will-change: opacity, transform;
+}
+
+/* ---------- 2. 弹层：遮罩与卡片各自的进出 ---------- */
+/* 弹层用 CSS class 切换（.on / .show），不需要可取消，交给 CSS 更省事。
+   时长统一 180ms：比页面转场（220ms）略快，观感上"弹层先落定、页面后落定"。 */
+.card-mask,
+.sheet-mask,
+.fp-mask,
+.cs-mask,
+.sc-mask,
+.pe-backdrop {
+  transition: opacity 180ms cubic-bezier(.22, .9, .3, 1),
+              visibility 180ms linear;
+}
+.sticker-dialog,
+.sheet-card,
+.fp-card,
+.cs-card,
+.sc-board {
+  transition: transform 180ms cubic-bezier(.22, .9, .3, 1),
+              opacity 180ms cubic-bezier(.22, .9, .3, 1);
+}
+
+/* ---------- 3. 贴纸托盘与工具条：滑入滑出 ---------- */
+.sticker-tray {
+  transition: transform 200ms cubic-bezier(.22, .9, .3, 1),
+              opacity 200ms cubic-bezier(.22, .9, .3, 1);
+}
+.book-rail {
+  transition: transform 200ms cubic-bezier(.22, .9, .3, 1),
+              opacity 200ms cubic-bezier(.22, .9, .3, 1);
+}
+
+/* ---------- 4. 确认条：从底部平滑进入，但不挡连续拍摄 ---------- */
+.cf-bar {
+  transition: transform 220ms cubic-bezier(.22, .9, .3, 1),
+              opacity 220ms cubic-bezier(.22, .9, .3, 1);
+}
+
+/* ---------- 5. 贴纸落页：短促缩放回弹 ---------- */
+/* .sticker-pop-in 由 sticker-premium.js 在贴纸落页时加，动画结束自己摘掉。
+   180ms + 轻微过冲：再长会显得"贴纸飘"，再短就看不出回弹。 */
+@keyframes stickerSettle {
+  0%   { transform: scale(.86); opacity: 0; }
+  60%  { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.sticker-pop-in {
+  animation: stickerSettle 180ms cubic-bezier(.22, .9, .3, 1) both;
+}
+
+/* ---------- 6. reduced-motion：全部退化为瞬时 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .view.leaving { will-change: auto; }
+  .card-mask, .sheet-mask, .fp-mask, .cs-mask, .sc-mask, .pe-backdrop,
+  .sticker-dialog, .sheet-card, .fp-card, .cs-card, .sc-board,
+  .sticker-tray, .book-rail, .cf-bar {
+    transition-duration: .001ms !important;
+  }
+  .sticker-pop-in { animation-duration: .001ms !important; }
+}
+
+/* ---------- 7. 贴纸拖拽与落页的粒子反馈 ---------- */
+/* 这一组是 2026-10-26 退役 sticker-premium.css / book-premium.css 时漏掉的：
+   JS 仍在造 .trail-particle / .burst-particle / .sticker-ripple / .sticker-bounce /
+   .bstage-leaf.is-flipping，但规则随旧层一起没了 —— 于是拖贴纸时一个粒子都不出现，
+   落页没有涟漪，翻页也没有纸面掠光。视觉语言按新色板重写：金色粒子换成冷杉绿 + 白。 */
+
+/* 拖拽轨迹：7px 圆点，拖手时沿路径散开、600ms 淡出 */
+.trail-particle {
+  position: absolute;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(33,78,64,.55));
+  box-shadow: 0 0 8px rgba(33,78,64,.32), 0 0 16px rgba(33,78,64,.18);
+  pointer-events: none;
+  animation: trail-fade-out .6s cubic-bezier(.4,0,1,1) forwards;
+}
+@keyframes trail-fade-out {
+  0%   { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(.3) translateY(20px); }
+}
+
+/* 落页爆发：12 颗粒子向外炸开（--burst-x/--burst-y 由 JS 逐颗写入） */
+.sticker-burst {
+  position: absolute;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.burst-particle {
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.95), rgba(33,78,64,.75));
+  box-shadow: 0 0 10px rgba(33,78,64,.45);
+  animation: burst-explode .8s cubic-bezier(.4,0,.6,1) forwards;
+}
+@keyframes burst-explode {
+  0%   { opacity: 1; transform: translate(0,0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--burst-x), var(--burst-y)) scale(.2); }
+}
+
+/* 落页涟漪：一圈浅绿扩散到 200px */
+.sticker-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(33,78,64,.28), rgba(226,236,231,.22), transparent);
+  pointer-events: none;
+  animation: ripple-expand .8s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes ripple-expand {
+  0%   { width: 20px; height: 20px; opacity: 1; }
+  100% { width: 200px; height: 200px; opacity: 0; }
+}
+
+/* 边界碰撞：拖出页边时的短促抖动 */
+.sticker-bounce {
+  animation: bounce-shake .3s cubic-bezier(.4,0,.2,1);
+}
+@keyframes bounce-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+/* 翻页掠光：.bstage-leaf 在翻页中被 JS 加上 .is-flipping，
+   用 ::after 做一道从右向左扫过的高光，模拟纸页受光的移动。 */
+.bstage-leaf::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0;
+  width: 25%; height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  z-index: 5;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.5) 40%, rgba(255,255,255,.8) 70%, rgba(255,255,255,.95) 100%);
+  transition: opacity .2s ease;
+}
+.bstage-leaf.is-flipping::after {
+  opacity: 1;
+  animation: page-light-sweep .46s cubic-bezier(.42,.02,.22,1);
+}
+@keyframes page-light-sweep {
+  0%   { opacity: 0; transform: translateX(20px); }
+  30%  { opacity: 1; transform: translateX(0); }
+  70%  { opacity: .8; }
+  100% { opacity: 0; transform: translateX(-10px); }
+}
+
+/* reduced-motion：粒子与掠光一律不播 */
+@media (prefers-reduced-motion: reduce) {
+  .trail-particle, .burst-particle, .sticker-ripple, .sticker-bounce,
+  .bstage-leaf.is-flipping::after { animation: none !important; }
+  .sticker-burst { display: none !important; }
+}

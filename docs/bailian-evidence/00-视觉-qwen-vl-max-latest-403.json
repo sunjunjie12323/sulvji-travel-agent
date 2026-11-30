@@ -1,0 +1,25 @@
+{
+  "tested_at": "2026-11-30T12:21:42+08:00",
+  "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "model": "qwen-vl-max-latest",
+  "input": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "ping"
+      }
+    ],
+    "max_tokens": 1
+  },
+  "status": 403,
+  "response": {
+    "error": {
+      "message": "Access denied. For details, see: https://help.aliyun.com/zh/model-studio/error-code#access-denied",
+      "type": "access_denied",
+      "param": null,
+      "code": "access_denied"
+    },
+    "id": "chatcmpl-d8d28145-c7bf-9fa5-8ce8-482e6b33652a",
+    "request_id": "d8d28145-c7bf-9fa5-8ce8-482e6b33652a"
+  }
+}

@@ -10,6 +10,7 @@
 
 | 链路 | 模型 | 结果 | 证据 |
 |---|---|---|---|
+| 视觉识图（原默认模型） | `qwen-vl-max-latest` | HTTP 403 `access_denied` | `00-视觉-qwen-vl-max-latest-403.json` |
 | 一句话解析 | `qwen-plus-latest` | HTTP 200 | `01-文本-一句话解析.json` |
 | 视觉识图（无地点线索） | `qwen3-vl-plus` | HTTP 200，但地点判断错误 | `02-视觉-无地点线索.json` |
 | 视觉识图（带「贵阳·青岩古镇」线索） | `qwen3-vl-plus` | HTTP 200，地点正确 | `03-视觉-带地点线索.json` |
@@ -17,7 +18,8 @@
 | 应用层·图片讲解 | `qwen3-vl-plus` | HTTP 200 | `05-应用-图片讲解.json` |
 | 本地服务健康检查 | — | HTTP 200，`configured=true` | `06-健康检查.json` |
 
-`qwen-vl-max-latest` 在当前账号的兼容通道返回 HTTP 403 `access_denied`；当前 `/models` 返回的视觉模型只有
+`qwen-vl-max-latest` 在当前账号的兼容通道返回 HTTP 403 `access_denied`（原始响应见
+`00-视觉-qwen-vl-max-latest-403.json`）；当前 `/models` 返回的视觉模型只有
 `qwen3-vl-plus`、`qwen-vl-ocr` 及其日期版本，见 `07-可用视觉模型.txt`。因此产品默认视觉模型已改为
 `qwen3-vl-plus`，并在 `docs/AI-TRAVEL-AGENT.md` 与测试中同步。
 

@@ -321,8 +321,8 @@ def test_load_config_selects_provider(env, name, requested, reason):
 
 def test_load_config_uses_provider_model_defaults():
     dashscope = load_config({"DASHSCOPE_API_KEY": "test-key"})
-    assert dashscope.provider.vision_model == "qwen3-vl-plus"
-    assert dashscope.provider.text_model == "qwen-plus-latest"
+    assert dashscope.provider.vision_model == "deepseek-v4.1-flash"
+    assert dashscope.provider.text_model == "deepseek-v4.1-flash"
     assert dashscope.provider.base_url.startswith("https://")
 
     ark = load_config({"ARK_KEY": "test-key"})
@@ -505,8 +505,8 @@ def test_health_reports_config_provider():
     assert body["providerReason"] == "ok"
     assert body["configured"] is True
     assert body["flyai"] is True
-    assert body["visionModel"] == "qwen3-vl-plus"
-    assert body["textModel"] == "qwen-plus-latest"
+    assert body["visionModel"] == "deepseek-v4.1-flash"
+    assert body["textModel"] == "deepseek-v4.1-flash"
     assert body["interests"] == list(ai_config.INTERESTS)
 
 

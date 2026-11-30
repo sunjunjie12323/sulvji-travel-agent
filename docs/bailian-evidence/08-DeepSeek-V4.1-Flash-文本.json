@@ -1,0 +1,44 @@
+{
+  "tested_at": "2026-11-30T12:45:00+08:00",
+  "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "model": "deepseek-v4.1-flash",
+  "request": {
+    "thinking": "disabled",
+    "temperature": 0.1,
+    "max_tokens": 400,
+    "response_format": "json_object"
+  },
+  "input": {
+    "text": "今天是 2026-11-30（星期一）。用户原话：下周六从武汉去杭州，带爸妈玩两天。"
+  },
+  "status": 200,
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"city\":\"杭州\",\"startDate\":\"2026-12-05\",\"endDate\":\"2026-12-06\",\"origin\":\"武汉\",\"interests\":[],\"notes\":\"带爸妈出行，行程两天\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1796013471,
+    "id": "chatcmpl-2f1d439b-d057-92c4-a4d1-43997b00225c",
+    "model": "deepseek-v4.1-flash",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 44,
+      "completion_tokens_details": {
+        "text_tokens": 44
+      },
+      "prompt_tokens": 57,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 0,
+        "text_tokens": 57
+      },
+      "total_tokens": 101
+    }
+  }
+}

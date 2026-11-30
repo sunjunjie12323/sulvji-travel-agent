@@ -1,0 +1,40 @@
+{
+  "tested_at": "2026-11-30T12:37:00+08:00",
+  "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "model": "deepseek-v4.1-flash",
+  "input": {
+    "prompt": "这是哪里？",
+    "image": "qingyan-live.webp",
+    "thinking": "disabled"
+  },
+  "status": 200,
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"place\": {\n    \"name\": \"青岩古镇\",\n    \"city\": \"贵阳市\",\n    \"province\": \"贵州省\"\n  },\n  \"summary\": \"画面展示了一条雨后湿润的青石板长街，两侧是典型的明清风格木结构古建筑，屋檐下悬挂着暖黄色的灯笼，远处有行人漫步，背景是朦胧的喀斯特山丘。这种依山傍水、石板铺路、古建错落的景致，高度吻合贵州贵阳的青岩古镇。\",\n  \"confidence\": 0.85\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1796013166,
+    "id": "chatcmpl-a99c7716-d56e-98a6-8e8b-cf5995a88794",
+    "model": "deepseek-v4.1-flash",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 117,
+      "completion_tokens_details": {
+        "text_tokens": 117
+      },
+      "prompt_tokens": 700,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 674,
+        "text_tokens": 26
+      },
+      "total_tokens": 817
+    }
+  }
+}

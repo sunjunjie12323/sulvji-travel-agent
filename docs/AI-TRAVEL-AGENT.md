@@ -130,8 +130,8 @@ python tools\dev_demo.py
 |------|--------|------|
 | `AI_PROVIDER` | `auto` | `auto` / `dashscope` / `ark` / `moma` / `ollama` / `none` |
 | `DASHSCOPE_API_KEY` | 空 | 阿里云百炼密钥，只在服务端读取 |
-| `DASHSCOPE_VISION_MODEL` | `qwen3-vl-plus` | 百炼识图讲解模型 |
-| `DASHSCOPE_TEXT_MODEL` | `qwen-plus-latest` | 百炼追问、一句话解析与路线编排模型 |
+| `DASHSCOPE_VISION_MODEL` | `deepseek-v4.1-flash` | 百炼识图讲解模型（DeepSeek V4.1 Flash） |
+| `DASHSCOPE_TEXT_MODEL` | `deepseek-v4.1-flash` | 百炼追问、一句话解析与路线编排模型 |
 | `DASHSCOPE_BASE` | `https://dashscope.aliyuncs.com/compatible-mode/v1` | 百炼 OpenAI 兼容接入点 |
 | `FLYAI_API_KEY` | 空 | 飞猪开放平台密钥，由飞猪 CLI 读取 |
 | `FLYAI_BUNDLE` | 自动定位 | 飞猪 CLI 单文件包路径；默认先找仓库自带副本，再找 `tools/node_modules` 里的 npm 包 |
@@ -142,6 +142,10 @@ python tools\dev_demo.py
 
 其余可调项（模型与飞猪超时、各类结果条数、每天站点数、限流窗口与次数、请求体与图片大小上限、附近检索半径、
 缓存时长）全部在 `web/ai_config.py` 的 `load_config()` 里集中定义。
+
+DeepSeek V4.1 Flash 默认带思考链，思考 token 会占用 `max_tokens`；`web/providers/dashscope.py` 在视觉与文本都走
+DeepSeek 时发送 `thinking: {"type": "disabled"}`，避免短请求被思考链吃满、`content` 返回空。该字段只在两个模型名
+都以 `deepseek` 开头时发送，改回 Qwen 不会带未知参数。
 
 ## 6. 接口
 
@@ -249,16 +253,16 @@ lang / focus / depth   这段讲解按什么口径讲的
 
 **未验证，如实声明**：
 
-- 本轮新增的能力（按地点讲解、多语言、侧重与详略、Live 多帧、一句话解析的模型分支）尚未接过真实模型，
-  只用替身服务与规则通道验证过链路与界面。
-- 百炼通道（`AI_PROVIDER=dashscope`，`qwen3-vl-plus` + `qwen-plus-latest`）已用真实百炼密钥跑通：
-  文本解析、按地点讲解、图片讲解三条应用层链路均返回 HTTP 200；`qwen-vl-max-latest` 在当前账号的兼容通道返回 403
-  `access_denied`，因此默认视觉模型改为账号可用的 `qwen3-vl-plus`。
-- 实跑证据见 [`docs/bailian-evidence/README.md`](bailian-evidence/README.md)：包含五条链路的请求/响应 JSON、
-  输入图、健康检查和当前账号可用视觉模型列表；不含 Key、Cookie 或控制台截图。
 - 非中文讲解（英 / 日 / 韩）的质量未用真实模型评估。
 - 真机上的语音识别与语音合成效果（探针用的是替身接口）。
 - 公网部署形态与真实移动设备的兼容性。
+
+**2026-11-30 百炼实跑补充**：
+
+- `AI_PROVIDER=dashscope`，视觉与文本均使用 `deepseek-v4.1-flash`；文本解析、按地点讲解、图片讲解三条应用层链路均返回 HTTP 200。
+- DeepSeek V4.1 Flash 的视觉请求在关闭思考链后能稳定返回结构化 JSON；未关闭时 300 token 会被 `reasoning_content` 占满，`content` 为空。该参数已写入 `web/providers/dashscope.py`。
+- 早期 `qwen-vl-max-latest` 在当前账号的兼容通道返回 403 `access_denied`，该结果保留在 [`docs/bailian-evidence/00-视觉-qwen-vl-max-latest-403.json`](bailian-evidence/00-视觉-qwen-vl-max-latest-403.json)，作为选型过程；最终默认模型不是它。
+- 实跑证据见 [`docs/bailian-evidence/README.md`](bailian-evidence/README.md)：包含 DeepSeek 文本/视觉、应用层、健康检查与输入图；不含 Key、Cookie 或控制台截图。
 
 ## 11. 已知限制
 

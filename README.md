@@ -121,7 +121,7 @@ node tools/webprobe/ai_travel_agent.cjs   # AI 旅行智能体全链路（行前
 
 | 项 | 结果 |
 |----|------|
-| 后端契约测试 | 181 passed |
+| AI 服务契约测试 | 60 passed（`python -m pytest tools/test_ai_service.py -q`） |
 | 浏览器回归门禁 | 15 / 15 |
 | AI 全链路探针 | 104 / 104（接口用替身，不依赖模型密钥） |
 | 真实飞猪检索 | 杭州、武汉实跑通过 |

@@ -1,0 +1,79 @@
+{
+  "endpoint": "http://127.0.0.1:4173/api/ai/health",
+  "status": 200,
+  "response": {
+    "ok": true,
+    "provider": "dashscope",
+    "providerRequested": "dashscope",
+    "providerReason": "ok",
+    "configured": true,
+    "flyai": true,
+    "visionModel": "deepseek-v4.1-flash",
+    "textModel": "deepseek-v4.1-flash",
+    "interests": [
+      "博物馆",
+      "历史古迹",
+      "地标建筑",
+      "夜游",
+      "非遗",
+      "小众街区",
+      "动漫",
+      "亲子",
+      "美食",
+      "自然风光"
+    ],
+    "maxInterests": 3,
+    "features": [
+      "guide.frames",
+      "guide.place",
+      "guide.profile",
+      "explore.trains",
+      "explore.parse",
+      "search",
+      "nearby"
+    ],
+    "guideProfile": {
+      "langs": [
+        [
+          "zh",
+          "简体中文"
+        ],
+        [
+          "en",
+          "English"
+        ],
+        [
+          "ja",
+          "日本語"
+        ],
+        [
+          "ko",
+          "한국어"
+        ]
+      ],
+      "focus": [
+        "建筑",
+        "历史",
+        "艺术",
+        "传说故事",
+        "亲子",
+        "美食"
+      ],
+      "depth": [
+        [
+          "",
+          "适中"
+        ],
+        [
+          "brief",
+          "速览"
+        ],
+        [
+          "full",
+          "细讲"
+        ]
+      ]
+    }
+  },
+  "tested_at": "2026-11-30T12:45:00+08:00"
+}

@@ -130,7 +130,7 @@ python tools\dev_demo.py
 |------|--------|------|
 | `AI_PROVIDER` | `auto` | `auto` / `dashscope` / `ark` / `moma` / `ollama` / `none` |
 | `DASHSCOPE_API_KEY` | 空 | 阿里云百炼密钥，只在服务端读取 |
-| `DASHSCOPE_VISION_MODEL` | `qwen-vl-max-latest` | 百炼识图讲解模型 |
+| `DASHSCOPE_VISION_MODEL` | `qwen3-vl-plus` | 百炼识图讲解模型 |
 | `DASHSCOPE_TEXT_MODEL` | `qwen-plus-latest` | 百炼追问、一句话解析与路线编排模型 |
 | `DASHSCOPE_BASE` | `https://dashscope.aliyuncs.com/compatible-mode/v1` | 百炼 OpenAI 兼容接入点 |
 | `FLYAI_API_KEY` | 空 | 飞猪开放平台密钥，由飞猪 CLI 读取 |
@@ -251,8 +251,11 @@ lang / focus / depth   这段讲解按什么口径讲的
 
 - 本轮新增的能力（按地点讲解、多语言、侧重与详略、Live 多帧、一句话解析的模型分支）尚未接过真实模型，
   只用替身服务与规则通道验证过链路与界面。
-- 百炼通道（`AI_PROVIDER=dashscope`，`qwen-vl-max-latest` + `qwen-plus-latest`）的代码已就绪，但**尚未用真实百炼密钥跑通**。
-  接入方式与其它通道一致（OpenAI 兼容接口），风险在于实际出网连通性与输出质量，需配置 `DASHSCOPE_API_KEY` 后实测。
+- 百炼通道（`AI_PROVIDER=dashscope`，`qwen3-vl-plus` + `qwen-plus-latest`）已用真实百炼密钥跑通：
+  文本解析、按地点讲解、图片讲解三条应用层链路均返回 HTTP 200；`qwen-vl-max-latest` 在当前账号的兼容通道返回 403
+  `access_denied`，因此默认视觉模型改为账号可用的 `qwen3-vl-plus`。
+- 实跑证据见 [`docs/bailian-evidence/README.md`](bailian-evidence/README.md)：包含五条链路的请求/响应 JSON、
+  输入图、健康检查和当前账号可用视觉模型列表；不含 Key、Cookie 或控制台截图。
 - 非中文讲解（英 / 日 / 韩）的质量未用真实模型评估。
 - 真机上的语音识别与语音合成效果（探针用的是替身接口）。
 - 公网部署形态与真实移动设备的兼容性。

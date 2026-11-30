@@ -10,7 +10,7 @@ VISION_MODEL_ENV = "DASHSCOPE_VISION_MODEL"
 TEXT_MODEL_ENV = "DASHSCOPE_TEXT_MODEL"
 
 BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
-VISION_MODEL = "qwen-vl-max-latest"
+VISION_MODEL = "qwen3-vl-plus"
 TEXT_MODEL = "qwen-plus-latest"
 
 

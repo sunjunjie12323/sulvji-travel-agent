@@ -1,0 +1,44 @@
+{
+  "tested_at": "2026-11-30T12:21:42+08:00",
+  "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "model": "qwen-plus-latest",
+  "input": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是旅行意图解析器。只输出 JSON，字段：city、start_date、end_date、origin、interests、max_price、notes。"
+      },
+      {
+        "role": "user",
+        "content": "今天日期：2026-11-30。下周六从武汉去杭州，带爸妈玩两天。"
+      }
+    ],
+    "temperature": 0.2,
+    "max_tokens": 400,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "status": 200,
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"city\": \"杭州\",\n  \"start_date\": \"2026-12-05\",\n  \"end_date\": \"2026-12-06\",\n  \"origin\": \"武汉\",\n  \"interests\": [\"文化古迹\", \"自然风光\", \"休闲放松\"],\n  \"max_price\": null,\n  \"notes\": \"同行人员为父母，需考虑交通便利性与行程节奏舒缓\"\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1796012244,
+    "id": "chatcmpl-1a0123e2-6454-91d0-8c50-8d476260872b",
+    "model": "qwen-plus-latest",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 96,
+      "prompt_tokens": 71,
+      "total_tokens": 167
+    }
+  }
+}
